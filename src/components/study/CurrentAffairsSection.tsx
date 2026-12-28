@@ -1,0 +1,137 @@
+import { useMemo, useState } from 'react';
+import { ExternalLink, Newspaper } from 'lucide-react';
+import { useLanguage } from '../../i18n/LanguageContext';
+import { usePlatformData } from '../../data/platformStore';
+import { formatShortDate } from '../../lib/format';
+import { GlassCard } from '../ui/GlassCard';
+import { Badge, SampleDataBadge } from '../ui/Badge';
+import { Tabs } from '../ui/Tabs';
+
+export function CurrentAffairsSection() {
+  const { lang } = useLanguage();
+  const { currentAffairs, questions } = usePlatformData();
+  const [period, setPeriod] = useState<'all' | 'daily' | 'monthly'>('all');
+  const [answers, setAnswers] = useState<Record<string, number>>({});
+
+  const filtered = useMemo(
+    () =>
+      period === 'all'
+        ? currentAffairs
+        : currentAffairs.filter((item) => item.periodType === period),
+    [currentAffairs, period],
+  );
+
+  const caQuiz = useMemo(
+    () => questions.filter((q) => q.questionType === 'current_affairs'),
+    [questions],
+  );
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <Newspaper className="h-5 w-5 text-[#A65F70]" aria-hidden="true" />
+          <h2 className="text-lg font-bold text-heading">
+            {lang === 'bn' ? 'সাম্প্রতিক বিষয়াবলি (দৈনিক ও মাসিক)' : 'Current Affairs (Daily & Monthly)'}
+          </h2>
+        </div>
+        <Tabs
+          ariaLabel={lang === 'bn' ? 'সময়কাল' : 'Period'}
+          value={period}
+          onChange={setPeriod}
+          items={[
+            { id: 'all', label: lang === 'bn' ? 'সব' : 'All' },
+            { id: 'daily', label: lang === 'bn' ? 'দৈনিক' : 'Daily' },
+            { id: 'monthly', label: lang === 'bn' ? 'মাসিক' : 'Monthly' },
+          ]}
+        />
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {filtered.map((item) => (
+          <GlassCard key={item.id} variant="reading" className="flex flex-col justify-between gap-3">
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <Badge variant="accent">{item.periodLabel}</Badge>
+                {item.isSample ? (
+                  <SampleDataBadge label={lang === 'bn' ? 'নমুনা তথ্য' : 'Sample Data'} />
+                ) : null}
+              </div>
+              <h3 className="text-base font-bold text-ink">
+                {lang === 'bn' ? item.titleBn : item.titleEn}
+              </h3>
+              <p className="text-sm leading-relaxed text-ink-muted">
+                {lang === 'bn' ? item.summaryBn : item.summaryEn}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line-subtle pt-2.5 text-[11px] text-ink-muted">
+              {item.sourceUrl ? (
+                <a
+                  href={item.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-brand-secondary-text hover:underline"
+                >
+                  {item.sourceLabel}
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+              ) : (
+                <span>{item.sourceLabel}</span>
+              )}
+              <span>
+                {lang === 'bn' ? 'হালনাগাদ' : 'Updated'}: {formatShortDate(item.updatedAt, lang)}
+              </span>
+            </div>
+          </GlassCard>
+        ))}
+      </div>
+
+      {caQuiz.length > 0 ? (
+        <GlassCard variant="reading" className="space-y-3">
+          <h3 className="text-base font-bold text-heading">
+            {lang === 'bn' ? 'সাম্প্রতিক কুইজ' : 'Current Affairs Quick Quiz'}
+          </h3>
+          {caQuiz.map((q) => {
+            const picked = answers[q.id];
+            return (
+              <div key={q.id} className="space-y-2">
+                <p className="text-sm font-semibold text-ink">
+                  {lang === 'bn' ? q.promptBn : q.promptEn}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {q.options.map((opt, idx) => {
+                    const correct = idx === q.correctOptionIndex;
+                    const chosen = picked === idx;
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: idx }))}
+                        className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                          picked === undefined
+                            ? 'border-line bg-surface hover:bg-brand-accent-soft'
+                            : correct
+                              ? 'border-success bg-success-bg text-success'
+                              : chosen
+                                ? 'border-danger bg-danger-bg text-danger'
+                                : 'border-line-subtle opacity-60'
+                        }`}
+                      >
+                        {lang === 'bn' ? opt.bn : opt.en}
+                      </button>
+                    );
+                  })}
+                </div>
+                {picked !== undefined ? (
+                  <p className="text-xs text-ink-muted">
+                    {lang === 'bn' ? q.explanationBn : q.explanationEn}
+                  </p>
+                ) : null}
+              </div>
+            );
+          })}
+        </GlassCard>
+      ) : null}
+    </div>
+  );
+}

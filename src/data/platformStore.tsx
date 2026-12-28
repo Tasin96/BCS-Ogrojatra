@@ -1,0 +1,667 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
+import type {
+  CurrentAffairsItem,
+  ExamStage,
+  ExamSubject,
+  FlashcardConfidence,
+  FlashcardItem,
+  NoteAnnotation,
+  NoticeItem,
+  QuestionItem,
+  ReminderSettings,
+  RoutineBlock,
+  StudyNote,
+  SubjectProgress,
+  SyllabusNode,
+  TestAttempt,
+  VivaQuestion,
+  VocabItem,
+  WrittenPrompt,
+  WrittenSubmission,
+} from '../types/domain';
+import {
+  SAMPLE_EXAM_STAGES,
+  SAMPLE_EXAM_SUBJECTS,
+  SAMPLE_NOTICES,
+  SAMPLE_TEST_ATTEMPTS,
+} from './sampleSeed';
+import {
+  INITIAL_COMPLETED_SYLLABUS_IDS,
+  SEED_CURRENT_AFFAIRS,
+  SEED_FLASHCARDS,
+  SEED_QUESTIONS,
+  SEED_ROUTINE_BLOCKS,
+  SEED_STUDY_NOTES,
+  SEED_SYLLABUS_NODES,
+  SEED_VIVA_QUESTIONS,
+  SEED_VOCAB,
+  SEED_WRITTEN_PROMPTS,
+} from './contentSeed';
+import {
+  clearAllOfflineData,
+  enqueueSyncMutation,
+  getSyncQueue,
+  listOfflinePacks,
+  saveOfflinePack,
+  type CachedPackRecord,
+} from './offline/indexedDb';
+
+const STORE_KEY = 'bcs_ogrojatra_platform_state_v1';
+
+interface PersistedPlatformState {
+  stages: ExamStage[];
+  subjects: ExamSubject[];
+  notices: NoticeItem[];
+  attempts: TestAttempt[];
+  syllabusNodes: SyllabusNode[];
+  completedSyllabusIds: string[];
+  notes: StudyNote[];
+  noteAnnotations: Record<string, NoteAnnotation>;
+  questions: QuestionItem[];
+  bookmarkedQuestionIds: string[];
+  writtenPrompts: WrittenPrompt[];
+  writtenSubmissions: Record<string, WrittenSubmission>;
+  vivaQuestions: VivaQuestion[];
+  vivaChecklist: string[];
+  currentAffairs: CurrentAffairsItem[];
+  routineBlocks: RoutineBlock[];
+  flashcards: FlashcardItem[];
+  vocabItems: VocabItem[];
+  reminder: ReminderSettings;
+  lastSyncedAt: string | null;
+}
+
+function createInitialState(): PersistedPlatformState {
+  return {
+    stages: SAMPLE_EXAM_STAGES,
+    subjects: SAMPLE_EXAM_SUBJECTS,
+    notices: SAMPLE_NOTICES,
+    attempts: SAMPLE_TEST_ATTEMPTS,
+    syllabusNodes: SEED_SYLLABUS_NODES,
+    completedSyllabusIds: INITIAL_COMPLETED_SYLLABUS_IDS,
+    notes: SEED_STUDY_NOTES,
+    noteAnnotations: {},
+    questions: SEED_QUESTIONS,
+    bookmarkedQuestionIds: ['q-bn-1', 'q-ict-1'],
+    writtenPrompts: SEED_WRITTEN_PROMPTS,
+    writtenSubmissions: {},
+    vivaQuestions: SEED_VIVA_QUESTIONS,
+    vivaChecklist: ['docs'],
+    currentAffairs: SEED_CURRENT_AFFAIRS,
+    routineBlocks: SEED_ROUTINE_BLOCKS,
+    flashcards: SEED_FLASHCARDS,
+    vocabItems: SEED_VOCAB,
+    reminder: { enabled: false, time: '20:00', lastNotifiedDate: null },
+    lastSyncedAt: null,
+  };
+}
+
+function loadState(): PersistedPlatformState {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return createInitialState();
+    const parsed = JSON.parse(raw) as Partial<PersistedPlatformState>;
+    return { ...createInitialState(), ...parsed };
+  } catch {
+    return createInitialState();
+  }
+}
+
+interface PlatformContextValue extends PersistedPlatformState {
+  derivedSubjectProgress: SubjectProgress[];
+  offlinePacks: CachedPackRecord[];
+  pendingSyncCount: number;
+  toggleSyllabusNode: (nodeId: string) => void;
+  addSyllabusNode: (node: Omit<SyllabusNode, 'id' | 'updatedAt'>) => void;
+  deleteSyllabusNode: (nodeId: string) => void;
+  toggleNoteBookmark: (noteId: string) => void;
+  toggleNoteHighlight: (noteId: string, paragraphText: string) => void;
+  upsertNote: (note: Omit<StudyNote, 'id' | 'updatedAt'> & { id?: string }) => void;
+  deleteNote: (noteId: string) => void;
+  toggleQuestionBookmark: (questionId: string) => void;
+  upsertQuestion: (question: Omit<QuestionItem, 'id' | 'updatedAt'> & { id?: string }) => void;
+  bulkImportQuestions: (items: QuestionItem[]) => void;
+  deleteQuestion: (questionId: string) => void;
+  recordTestAttempt: (attempt: Omit<TestAttempt, 'id' | 'takenAt'>) => TestAttempt;
+  saveWrittenSubmission: (submission: Omit<WrittenSubmission, 'updatedAt'>) => void;
+  toggleVivaChecklist: (itemKey: string) => void;
+  upsertNotice: (notice: Omit<NoticeItem, 'id' | 'updatedAt'> & { id?: string }) => void;
+  deleteNotice: (noticeId: string) => void;
+  updateExamStage: (stage: ExamStage) => void;
+  updateExamSubject: (subject: ExamSubject) => void;
+  addRoutineBlock: (block: Omit<RoutineBlock, 'id'>) => void;
+  deleteRoutineBlock: (blockId: string) => void;
+  addFlashcard: (card: Omit<FlashcardItem, 'id' | 'confidence' | 'reviewCount' | 'nextReviewAt'>) => void;
+  rateFlashcard: (cardId: string, confidence: FlashcardConfidence) => void;
+  deleteFlashcard: (cardId: string) => void;
+  addVocab: (item: Omit<VocabItem, 'id' | 'isBookmarked'>) => void;
+  toggleVocabBookmark: (vocabId: string) => void;
+  deleteVocab: (vocabId: string) => void;
+  updateReminder: (next: Partial<ReminderSettings>) => void;
+  downloadOfflineStudyPack: () => Promise<number>;
+  syncNow: () => Promise<void>;
+  clearOfflineCache: () => Promise<void>;
+  resetAllDemoContent: () => void;
+}
+
+const PlatformContext = createContext<PlatformContextValue | null>(null);
+
+function makeId(prefix: string): string {
+  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+}
+
+export function PlatformProvider({ children }: { children: ReactNode }) {
+  const [state, setState] = useState<PersistedPlatformState>(loadState);
+  const [offlinePacks, setOfflinePacks] = useState<CachedPackRecord[]>([]);
+  const [pendingSyncCount, setPendingSyncCount] = useState(0);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [state]);
+
+  const refreshOfflineMeta = useCallback(async () => {
+    try {
+      const [packs, queue] = await Promise.all([listOfflinePacks(), getSyncQueue()]);
+      setOfflinePacks(packs);
+      setPendingSyncCount(queue.length);
+    } catch {
+      // ignore in restricted environments
+    }
+  }, []);
+
+  useEffect(() => {
+    void refreshOfflineMeta();
+  }, [refreshOfflineMeta]);
+
+  const queueSync = useCallback(
+    async (entityType: string, action: 'upsert' | 'delete', payload: Record<string, unknown>) => {
+      try {
+        await enqueueSyncMutation({
+          idempotencyKey: makeId(`${entityType}-${action}`),
+          entityType,
+          action,
+          payload,
+        });
+        await refreshOfflineMeta();
+      } catch {
+        // offline queue is best-effort in browser demo mode
+      }
+    },
+    [refreshOfflineMeta],
+  );
+
+  // Derived O(n) SubjectProgress directly driven by syllabus checkboxes & test attempts
+  const derivedSubjectProgress = useMemo<SubjectProgress[]>(() => {
+    const completedSet = new Set(state.completedSyllabusIds);
+    const countsBySubject = new Map<string, { completed: number; total: number }>();
+
+    for (const node of state.syllabusNodes) {
+      if (node.level !== 'subtopic') continue;
+      const bucket = countsBySubject.get(node.subjectId) ?? { completed: 0, total: 0 };
+      bucket.total += 1;
+      if (completedSet.has(node.id)) bucket.completed += 1;
+      countsBySubject.set(node.subjectId, bucket);
+    }
+
+    const accuracyBySubject = new Map<string, { correct: number; attempted: number }>();
+    for (const attempt of state.attempts) {
+      if (attempt.subjectId) {
+        const b = accuracyBySubject.get(attempt.subjectId) ?? { correct: 0, attempted: 0 };
+        b.correct += attempt.correctCount;
+        b.attempted += attempt.correctCount + attempt.wrongCount;
+        accuracyBySubject.set(attempt.subjectId, b);
+      } else if (attempt.subjectBreakdown) {
+        for (const sub of attempt.subjectBreakdown) {
+          const b = accuracyBySubject.get(sub.subjectId) ?? { correct: 0, attempted: 0 };
+          b.correct += sub.correct;
+          b.attempted += sub.correct + sub.wrong;
+          accuracyBySubject.set(sub.subjectId, b);
+        }
+      }
+    }
+
+    const now = new Date().toISOString();
+    return state.subjects.map((subject) => {
+      const counts = countsBySubject.get(subject.id) ?? { completed: 0, total: 0 };
+      const acc = accuracyBySubject.get(subject.id);
+      return {
+        subjectId: subject.id,
+        completedTopics: counts.completed,
+        totalTopics: counts.total,
+        accuracyPct:
+          acc && acc.attempted > 0 ? Math.round((acc.correct / acc.attempted) * 100) : null,
+        updatedAt: now,
+      };
+    });
+  }, [state.syllabusNodes, state.completedSyllabusIds, state.subjects, state.attempts]);
+
+  const toggleSyllabusNode = useCallback(
+    (nodeId: string) => {
+      setState((prev) => {
+        const exists = prev.completedSyllabusIds.includes(nodeId);
+        return {
+          ...prev,
+          completedSyllabusIds: exists
+            ? prev.completedSyllabusIds.filter((id) => id !== nodeId)
+            : [...prev.completedSyllabusIds, nodeId],
+        };
+      });
+      void queueSync('syllabus_progress', 'upsert', { nodeId });
+    },
+    [queueSync],
+  );
+
+  const addSyllabusNode = useCallback((node: Omit<SyllabusNode, 'id' | 'updatedAt'>) => {
+    const next: SyllabusNode = { ...node, id: makeId('syl'), updatedAt: new Date().toISOString() };
+    setState((prev) => ({ ...prev, syllabusNodes: [...prev.syllabusNodes, next] }));
+  }, []);
+
+  const deleteSyllabusNode = useCallback((nodeId: string) => {
+    setState((prev) => ({
+      ...prev,
+      syllabusNodes: prev.syllabusNodes.filter((n) => n.id !== nodeId && n.parentId !== nodeId),
+      completedSyllabusIds: prev.completedSyllabusIds.filter((id) => id !== nodeId),
+    }));
+  }, []);
+
+  const toggleNoteBookmark = useCallback(
+    (noteId: string) => {
+      setState((prev) => {
+        const existing = prev.noteAnnotations[noteId] ?? {
+          noteId,
+          isBookmarked: false,
+          highlights: [],
+          updatedAt: new Date().toISOString(),
+        };
+        return {
+          ...prev,
+          noteAnnotations: {
+            ...prev.noteAnnotations,
+            [noteId]: {
+              ...existing,
+              isBookmarked: !existing.isBookmarked,
+              updatedAt: new Date().toISOString(),
+            },
+          },
+        };
+      });
+      void queueSync('note_bookmark', 'upsert', { noteId });
+    },
+    [queueSync],
+  );
+
+  const toggleNoteHighlight = useCallback(
+    (noteId: string, paragraphText: string) => {
+      setState((prev) => {
+        const existing = prev.noteAnnotations[noteId] ?? {
+          noteId,
+          isBookmarked: false,
+          highlights: [],
+          updatedAt: new Date().toISOString(),
+        };
+        const has = existing.highlights.includes(paragraphText);
+        return {
+          ...prev,
+          noteAnnotations: {
+            ...prev.noteAnnotations,
+            [noteId]: {
+              ...existing,
+              highlights: has
+                ? existing.highlights.filter((h) => h !== paragraphText)
+                : [...existing.highlights, paragraphText],
+              updatedAt: new Date().toISOString(),
+            },
+          },
+        };
+      });
+      void queueSync('note_highlight', 'upsert', { noteId });
+    },
+    [queueSync],
+  );
+
+  const upsertNote = useCallback((note: Omit<StudyNote, 'id' | 'updatedAt'> & { id?: string }) => {
+    const now = new Date().toISOString();
+    setState((prev) => {
+      if (note.id) {
+        return {
+          ...prev,
+          notes: prev.notes.map((n) => (n.id === note.id ? { ...note, id: note.id, updatedAt: now } : n)),
+        };
+      }
+      return { ...prev, notes: [{ ...note, id: makeId('note'), updatedAt: now }, ...prev.notes] };
+    });
+  }, []);
+
+  const deleteNote = useCallback((noteId: string) => {
+    setState((prev) => ({ ...prev, notes: prev.notes.filter((n) => n.id !== noteId) }));
+  }, []);
+
+  const toggleQuestionBookmark = useCallback(
+    (questionId: string) => {
+      setState((prev) => {
+        const exists = prev.bookmarkedQuestionIds.includes(questionId);
+        return {
+          ...prev,
+          bookmarkedQuestionIds: exists
+            ? prev.bookmarkedQuestionIds.filter((id) => id !== questionId)
+            : [...prev.bookmarkedQuestionIds, questionId],
+        };
+      });
+      void queueSync('question_bookmark', 'upsert', { questionId });
+    },
+    [queueSync],
+  );
+
+  const upsertQuestion = useCallback(
+    (question: Omit<QuestionItem, 'id' | 'updatedAt'> & { id?: string }) => {
+      const now = new Date().toISOString();
+      setState((prev) => {
+        if (question.id) {
+          return {
+            ...prev,
+            questions: prev.questions.map((q) =>
+              q.id === question.id ? { ...question, id: question.id, updatedAt: now } : q,
+            ),
+          };
+        }
+        return {
+          ...prev,
+          questions: [{ ...question, id: makeId('q'), updatedAt: now }, ...prev.questions],
+        };
+      });
+    },
+    [],
+  );
+
+  const bulkImportQuestions = useCallback((items: QuestionItem[]) => {
+    setState((prev) => ({ ...prev, questions: [...items, ...prev.questions] }));
+  }, []);
+
+  const deleteQuestion = useCallback((questionId: string) => {
+    setState((prev) => ({
+      ...prev,
+      questions: prev.questions.filter((q) => q.id !== questionId),
+      bookmarkedQuestionIds: prev.bookmarkedQuestionIds.filter((id) => id !== questionId),
+    }));
+  }, []);
+
+  const recordTestAttempt = useCallback(
+    (attempt: Omit<TestAttempt, 'id' | 'takenAt'>): TestAttempt => {
+      const full: TestAttempt = {
+        ...attempt,
+        id: makeId('attempt'),
+        takenAt: new Date().toISOString(),
+      };
+      setState((prev) => ({ ...prev, attempts: [...prev.attempts, full] }));
+      void queueSync('test_attempt', 'upsert', { id: full.id, score: full.score });
+      return full;
+    },
+    [queueSync],
+  );
+
+  const saveWrittenSubmission = useCallback(
+    (submission: Omit<WrittenSubmission, 'updatedAt'>) => {
+      const full: WrittenSubmission = { ...submission, updatedAt: new Date().toISOString() };
+      setState((prev) => ({
+        ...prev,
+        writtenSubmissions: { ...prev.writtenSubmissions, [full.promptId]: full },
+      }));
+      void queueSync('written_submission', 'upsert', { promptId: full.promptId });
+    },
+    [queueSync],
+  );
+
+  const toggleVivaChecklist = useCallback((itemKey: string) => {
+    setState((prev) => {
+      const exists = prev.vivaChecklist.includes(itemKey);
+      return {
+        ...prev,
+        vivaChecklist: exists
+          ? prev.vivaChecklist.filter((k) => k !== itemKey)
+          : [...prev.vivaChecklist, itemKey],
+      };
+    });
+  }, []);
+
+  const upsertNotice = useCallback((notice: Omit<NoticeItem, 'id' | 'updatedAt'> & { id?: string }) => {
+    const now = new Date().toISOString();
+    setState((prev) => {
+      if (notice.id) {
+        return {
+          ...prev,
+          notices: prev.notices.map((n) => (n.id === notice.id ? { ...notice, id: notice.id, updatedAt: now } : n)),
+        };
+      }
+      return { ...prev, notices: [{ ...notice, id: makeId('notice'), updatedAt: now }, ...prev.notices] };
+    });
+  }, []);
+
+  const deleteNotice = useCallback((noticeId: string) => {
+    setState((prev) => ({ ...prev, notices: prev.notices.filter((n) => n.id !== noticeId) }));
+  }, []);
+
+  const updateExamStage = useCallback((stage: ExamStage) => {
+    const updated = { ...stage, updatedAt: new Date().toISOString() };
+    setState((prev) => ({
+      ...prev,
+      stages: prev.stages.map((s) => (s.id === updated.id ? updated : s)),
+    }));
+  }, []);
+
+  const updateExamSubject = useCallback((subject: ExamSubject) => {
+    const updated = { ...subject, updatedAt: new Date().toISOString() };
+    setState((prev) => ({
+      ...prev,
+      subjects: prev.subjects.map((s) => (s.id === updated.id ? updated : s)),
+    }));
+  }, []);
+
+  const addRoutineBlock = useCallback((block: Omit<RoutineBlock, 'id'>) => {
+    setState((prev) => ({
+      ...prev,
+      routineBlocks: [...prev.routineBlocks, { ...block, id: makeId('rt') }].sort((a, b) =>
+        a.startTime.localeCompare(b.startTime),
+      ),
+    }));
+  }, []);
+
+  const deleteRoutineBlock = useCallback((blockId: string) => {
+    setState((prev) => ({
+      ...prev,
+      routineBlocks: prev.routineBlocks.filter((b) => b.id !== blockId),
+    }));
+  }, []);
+
+  const addFlashcard = useCallback(
+    (card: Omit<FlashcardItem, 'id' | 'confidence' | 'reviewCount' | 'nextReviewAt'>) => {
+      const next: FlashcardItem = {
+        ...card,
+        id: makeId('fc'),
+        confidence: 'new',
+        reviewCount: 0,
+        nextReviewAt: new Date().toISOString(),
+      };
+      setState((prev) => ({ ...prev, flashcards: [next, ...prev.flashcards] }));
+    },
+    [],
+  );
+
+  const rateFlashcard = useCallback((cardId: string, confidence: FlashcardConfidence) => {
+    const delayDays = confidence === 'again' ? 0 : confidence === 'good' ? 3 : 7;
+    const nextDate = new Date(Date.now() + delayDays * 86_400_000).toISOString();
+    setState((prev) => ({
+      ...prev,
+      flashcards: prev.flashcards.map((fc) =>
+        fc.id === cardId
+          ? { ...fc, confidence, reviewCount: fc.reviewCount + 1, nextReviewAt: nextDate }
+          : fc,
+      ),
+    }));
+  }, []);
+
+  const deleteFlashcard = useCallback((cardId: string) => {
+    setState((prev) => ({ ...prev, flashcards: prev.flashcards.filter((fc) => fc.id !== cardId) }));
+  }, []);
+
+  const addVocab = useCallback((item: Omit<VocabItem, 'id' | 'isBookmarked'>) => {
+    setState((prev) => ({
+      ...prev,
+      vocabItems: [{ ...item, id: makeId('vc'), isBookmarked: false }, ...prev.vocabItems],
+    }));
+  }, []);
+
+  const toggleVocabBookmark = useCallback((vocabId: string) => {
+    setState((prev) => ({
+      ...prev,
+      vocabItems: prev.vocabItems.map((v) =>
+        v.id === vocabId ? { ...v, isBookmarked: !v.isBookmarked } : v,
+      ),
+    }));
+  }, []);
+
+  const deleteVocab = useCallback((vocabId: string) => {
+    setState((prev) => ({ ...prev, vocabItems: prev.vocabItems.filter((v) => v.id !== vocabId) }));
+  }, []);
+
+  const updateReminder = useCallback((next: Partial<ReminderSettings>) => {
+    setState((prev) => ({ ...prev, reminder: { ...prev.reminder, ...next } }));
+  }, []);
+
+  const downloadOfflineStudyPack = useCallback(async () => {
+    const pack = {
+      stages: state.stages,
+      subjects: state.subjects,
+      syllabusNodes: state.syllabusNodes,
+      notes: state.notes,
+      questions: state.questions,
+      savedQuestionIds: state.bookmarkedQuestionIds,
+    };
+    const record = await saveOfflinePack('study_core_pack_v1', pack);
+    await refreshOfflineMeta();
+    return record.sizeBytes;
+  }, [state, refreshOfflineMeta]);
+
+  const syncNow = useCallback(async () => {
+    await saveOfflinePack('study_core_pack_v1', {
+      stages: state.stages,
+      subjects: state.subjects,
+      syllabusNodes: state.syllabusNodes,
+      notes: state.notes,
+      questions: state.questions,
+      completedSyllabusIds: state.completedSyllabusIds,
+      noteAnnotations: state.noteAnnotations,
+      bookmarkedQuestionIds: state.bookmarkedQuestionIds,
+    });
+    // In live Supabase mode, outbox mutations replay with idempotency keys via sync_idempotency_log.
+    setState((prev) => ({ ...prev, lastSyncedAt: new Date().toISOString() }));
+    await refreshOfflineMeta();
+  }, [state, refreshOfflineMeta]);
+
+  const clearOfflineCache = useCallback(async () => {
+    await clearAllOfflineData();
+    await refreshOfflineMeta();
+  }, [refreshOfflineMeta]);
+
+  const resetAllDemoContent = useCallback(() => {
+    setState(createInitialState());
+  }, []);
+
+  const value = useMemo<PlatformContextValue>(
+    () => ({
+      ...state,
+      derivedSubjectProgress,
+      offlinePacks,
+      pendingSyncCount,
+      toggleSyllabusNode,
+      addSyllabusNode,
+      deleteSyllabusNode,
+      toggleNoteBookmark,
+      toggleNoteHighlight,
+      upsertNote,
+      deleteNote,
+      toggleQuestionBookmark,
+      upsertQuestion,
+      bulkImportQuestions,
+      deleteQuestion,
+      recordTestAttempt,
+      saveWrittenSubmission,
+      toggleVivaChecklist,
+      upsertNotice,
+      deleteNotice,
+      updateExamStage,
+      updateExamSubject,
+      addRoutineBlock,
+      deleteRoutineBlock,
+      addFlashcard,
+      rateFlashcard,
+      deleteFlashcard,
+      addVocab,
+      toggleVocabBookmark,
+      deleteVocab,
+      updateReminder,
+      downloadOfflineStudyPack,
+      syncNow,
+      clearOfflineCache,
+      resetAllDemoContent,
+    }),
+    [
+      state,
+      derivedSubjectProgress,
+      offlinePacks,
+      pendingSyncCount,
+      toggleSyllabusNode,
+      addSyllabusNode,
+      deleteSyllabusNode,
+      toggleNoteBookmark,
+      toggleNoteHighlight,
+      upsertNote,
+      deleteNote,
+      toggleQuestionBookmark,
+      upsertQuestion,
+      bulkImportQuestions,
+      deleteQuestion,
+      recordTestAttempt,
+      saveWrittenSubmission,
+      toggleVivaChecklist,
+      upsertNotice,
+      deleteNotice,
+      updateExamStage,
+      updateExamSubject,
+      addRoutineBlock,
+      deleteRoutineBlock,
+      addFlashcard,
+      rateFlashcard,
+      deleteFlashcard,
+      addVocab,
+      toggleVocabBookmark,
+      deleteVocab,
+      updateReminder,
+      downloadOfflineStudyPack,
+      syncNow,
+      clearOfflineCache,
+      resetAllDemoContent,
+    ],
+  );
+
+  return <PlatformContext.Provider value={value}>{children}</PlatformContext.Provider>;
+}
+
+export function usePlatformData(): PlatformContextValue {
+  const ctx = useContext(PlatformContext);
+  if (!ctx) {
+    throw new Error('usePlatformData must be used within PlatformProvider');
+  }
+  return ctx;
+}

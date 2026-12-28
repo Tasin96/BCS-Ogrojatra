@@ -1,0 +1,552 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import {
+  AlertTriangle,
+  CheckCircle2,
+  Clock,
+  Flag,
+  Play,
+  RotateCcw,
+  XCircle,
+} from 'lucide-react';
+import type { QuestionItem, TestAttempt } from '../../types/domain';
+import { useLanguage } from '../../i18n/LanguageContext';
+import { useAuth } from '../../auth/AuthContext';
+import { usePlatformData } from '../../data/platformStore';
+import { formatNumber, formatPercent } from '../../lib/format';
+import { cn } from '../../lib/cn';
+import { GlassCard } from '../ui/GlassCard';
+import { GlassButton } from '../ui/GlassButton';
+import { Badge, SampleDataBadge } from '../ui/Badge';
+import { Modal } from '../ui/Modal';
+
+const OPTION_BN = ['ক', 'খ', 'গ', 'ঘ'] as const;
+const OPTION_EN = ['A', 'B', 'C', 'D'] as const;
+
+type Phase = 'setup' | 'running' | 'result';
+
+export function ModelTestSection() {
+  const { lang } = useLanguage();
+  const { user } = useAuth();
+  const { stages, subjects, questions, recordTestAttempt } = usePlatformData();
+
+  const prelimStage = stages.find((s) => s.id === 'preliminary') ?? stages[0]!;
+  const negativeMark = prelimStage.negativeMarkPerWrong;
+
+  const [mode, setMode] = useState<'full' | 'subject'>('full');
+  const [selectedSubjectId, setSelectedSubjectId] = useState<string>(subjects[0]?.id ?? '');
+  const [phase, setPhase] = useState<Phase>('setup');
+  const [activeQuestions, setActiveQuestions] = useState<QuestionItem[]>([]);
+  const [currentIdx, setCurrentIdx] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [flagged, setFlagged] = useState<Set<string>>(new Set());
+  const [secondsLeft, setSecondsLeft] = useState(0);
+  const [totalSeconds, setTotalSeconds] = useState(0);
+  const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
+  const [lastResult, setLastResult] = useState<TestAttempt | null>(null);
+
+  const subjectMap = useMemo(() => {
+    const map = new Map<string, (typeof subjects)[number]>();
+    for (const s of subjects) map.set(s.id, s);
+    return map;
+  }, [subjects]);
+
+  function finishTest(elapsedOverride?: number) {
+    const breakdownMap = new Map<
+      string,
+      { subjectId: string; total: number; correct: number; wrong: number; skipped: number; score: number }
+    >();
+    let correct = 0;
+    let wrong = 0;
+    let skipped = 0;
+
+    for (const q of activeQuestions) {
+      const bucket = breakdownMap.get(q.subjectId) ?? {
+        subjectId: q.subjectId,
+        total: 0,
+        correct: 0,
+        wrong: 0,
+        skipped: 0,
+        score: 0,
+      };
+      bucket.total += 1;
+
+      const picked = answers[q.id];
+      if (picked === undefined) {
+        skipped += 1;
+        bucket.skipped += 1;
+      } else if (picked === q.correctOptionIndex) {
+        correct += 1;
+        bucket.correct += 1;
+        bucket.score += 1;
+      } else {
+        wrong += 1;
+        bucket.wrong += 1;
+        bucket.score -= negativeMark;
+      }
+      breakdownMap.set(q.subjectId, bucket);
+    }
+
+    const netScore = Number((correct - wrong * negativeMark).toFixed(2));
+    const maxScore = activeQuestions.length;
+    const durationSeconds = elapsedOverride ?? Math.max(0, totalSeconds - secondsLeft);
+    const subj = mode === 'subject' ? subjectMap.get(selectedSubjectId) : undefined;
+
+    const saved = recordTestAttempt({
+      userId: user?.id ?? 'demo-local-user',
+      stageId: prelimStage.id,
+      subjectId: mode === 'subject' ? selectedSubjectId : null,
+      titleBn: subj ? `${subj.nameBn} টেস্ট (নমুনা)` : 'পূর্ণাঙ্গ মডেল টেস্ট (নমুনা)',
+      titleEn: subj ? `${subj.nameEn} Test (Sample)` : 'Full Model Test (Sample)',
+      totalQuestions: activeQuestions.length,
+      correctCount: correct,
+      wrongCount: wrong,
+      skippedCount: skipped,
+      score: netScore,
+      maxScore,
+      durationSeconds,
+      subjectBreakdown: Array.from(breakdownMap.values()).map((b) => ({
+        ...b,
+        score: Number(b.score.toFixed(2)),
+      })),
+      isSample: activeQuestions.some((q) => q.isSample),
+    });
+
+    setLastResult(saved);
+    setConfirmSubmitOpen(false);
+    setPhase('result');
+  }
+
+  // Countdown timer
+  useEffect(() => {
+    if (phase !== 'running') return;
+    if (secondsLeft <= 0) {
+      finishTest(totalSeconds);
+      return;
+    }
+    const id = window.setTimeout(() => setSecondsLeft((s) => s - 1), 1000);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, secondsLeft, totalSeconds]);
+
+  function startTest() {
+    const pool =
+      mode === 'subject'
+        ? questions.filter((q) => q.subjectId === selectedSubjectId)
+        : questions;
+    if (pool.length === 0) return;
+
+    // Proportional duration based on DB stage ratio (e.g. 120 min / 200 MCQ = 36s per MCQ)
+    const perQuestionSec =
+      prelimStage.durationMinutes && prelimStage.totalQuestions
+        ? Math.max(30, Math.round((prelimStage.durationMinutes * 60) / prelimStage.totalQuestions))
+        : 36;
+    const duration = pool.length * perQuestionSec;
+
+    setActiveQuestions(pool);
+    setCurrentIdx(0);
+    setAnswers({});
+    setFlagged(new Set());
+    setTotalSeconds(duration);
+    setSecondsLeft(duration);
+    setLastResult(null);
+    setPhase('running');
+  }
+
+  function formatClock(total: number): string {
+    const mins = Math.floor(total / 60);
+    const secs = total % 60;
+    const text = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    return lang === 'bn' ? formatNumber(mins, 'bn', { minimumFractionDigits: 0 }).padStart(2, '০') + ':' + String(secs).padStart(2, '0').replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)] ?? d) : text;
+  }
+
+  if (phase === 'running') {
+    const q = activeQuestions[currentIdx]!;
+    const labels = lang === 'bn' ? OPTION_BN : OPTION_EN;
+    const picked = answers[q.id];
+    const isFlagged = flagged.has(q.id);
+    const answeredCount = Object.keys(answers).length;
+    const lowTime = secondsLeft <= 60;
+
+    return (
+      <div className="space-y-4">
+        {/* Timer bar */}
+        <GlassCard variant="reading" padding="sm" className="sticky top-16 z-20 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <Badge variant={lowTime ? 'danger' : 'accent'}>
+              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+              <span className="tabular-nums">{formatClock(secondsLeft)}</span>
+            </Badge>
+            <span className="text-xs font-medium text-ink-muted">
+              {formatNumber(answeredCount, lang)}/{formatNumber(activeQuestions.length, lang)}{' '}
+              {lang === 'bn' ? 'উত্তর দেওয়া হয়েছে' : 'answered'}
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Badge variant="danger">
+              −{formatNumber(negativeMark, lang, { minimumFractionDigits: 2 })}
+            </Badge>
+            <GlassButton variant="primary" size="sm" onClick={() => setConfirmSubmitOpen(true)}>
+              {lang === 'bn' ? 'পরীক্ষা শেষ করুন' : 'Submit Test'}
+            </GlassButton>
+          </div>
+        </GlassCard>
+
+        {/* Active question on 95% opaque NO-BLUR reading surface */}
+        <GlassCard variant="reading" padding="lg" className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="primary">
+                {lang === 'bn' ? 'প্রশ্ন' : 'Q'} {formatNumber(currentIdx + 1, lang)} /{' '}
+                {formatNumber(activeQuestions.length, lang)}
+              </Badge>
+              {q.isSample ? (
+                <SampleDataBadge label={lang === 'bn' ? 'নমুনা প্রশ্ন' : 'Sample'} />
+              ) : null}
+            </div>
+            <GlassButton
+              variant={isFlagged ? 'accent' : 'secondary'}
+              size="sm"
+              onClick={() =>
+                setFlagged((prev) => {
+                  const next = new Set(prev);
+                  if (next.has(q.id)) next.delete(q.id);
+                  else next.add(q.id);
+                  return next;
+                })
+              }
+              leftIcon={<Flag className="h-3.5 w-3.5" aria-hidden="true" />}
+            >
+              {isFlagged
+                ? lang === 'bn' ? 'চিহ্নিত' : 'Flagged'
+                : lang === 'bn' ? 'চিহ্নিত করুন' : 'Flag'}
+            </GlassButton>
+          </div>
+
+          <h2 className="text-lg font-bold leading-relaxed text-ink">
+            {lang === 'bn' ? q.promptBn : q.promptEn}
+          </h2>
+
+          <div className="space-y-2.5">
+            {q.options.map((opt, idx) => {
+              const selected = picked === idx;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: idx }))}
+                  className={cn(
+                    'flex w-full cursor-pointer items-center gap-3 rounded-2xl border px-4 py-3 text-left text-sm transition-colors sm:text-base',
+                    selected
+                      ? 'border-[#713B4B] bg-[#DDAEAD]/55 font-semibold text-[#2B1D21]'
+                      : 'border-line-subtle bg-surface-elevated text-ink hover:border-brand-secondary',
+                  )}
+                >
+                  <span
+                    className={cn(
+                      'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold',
+                      selected ? 'bg-[#713B4B] text-white' : 'border border-line text-ink-muted',
+                    )}
+                  >
+                    {labels[idx]}
+                  </span>
+                  <span>{lang === 'bn' ? opt.bn : opt.en}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line-subtle pt-4">
+            <GlassButton
+              variant="secondary"
+              size="sm"
+              disabled={currentIdx === 0}
+              onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
+            >
+              {lang === 'bn' ? 'পূর্ববর্তী' : 'Previous'}
+            </GlassButton>
+            {picked !== undefined ? (
+              <GlassButton
+                variant="ghost"
+                size="sm"
+                onClick={() =>
+                  setAnswers((prev) => {
+                    const next = { ...prev };
+                    delete next[q.id];
+                    return next;
+                  })
+                }
+              >
+                {lang === 'bn' ? 'উত্তর বাদ দিন' : 'Clear choice'}
+              </GlassButton>
+            ) : null}
+            <GlassButton
+              variant="primary"
+              size="sm"
+              disabled={currentIdx === activeQuestions.length - 1}
+              onClick={() => setCurrentIdx((i) => Math.min(activeQuestions.length - 1, i + 1))}
+            >
+              {lang === 'bn' ? 'পরবর্তী' : 'Next'}
+            </GlassButton>
+          </div>
+        </GlassCard>
+
+        {/* Question Palette */}
+        <GlassCard variant="reading" padding="sm">
+          <p className="mb-2 text-xs font-semibold text-ink-muted">
+            {lang === 'bn' ? 'প্রশ্ন নেভিগেটর' : 'Question Palette'}
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {activeQuestions.map((item, idx) => {
+              const isCurrent = idx === currentIdx;
+              const isAnswered = answers[item.id] !== undefined;
+              const isItemFlagged = flagged.has(item.id);
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setCurrentIdx(idx)}
+                  className={cn(
+                    'flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-xs font-bold transition-transform',
+                    isCurrent && 'ring-2 ring-[#713B4B] ring-offset-1',
+                    isItemFlagged
+                      ? 'bg-warning-bg text-warning border border-warning/40'
+                      : isAnswered
+                        ? 'bg-[#713B4B] text-white'
+                        : 'bg-surface-elevated text-ink-muted border border-line-subtle',
+                  )}
+                >
+                  {formatNumber(idx + 1, lang)}
+                </button>
+              );
+            })}
+          </div>
+        </GlassCard>
+
+        <Modal
+          open={confirmSubmitOpen}
+          onClose={() => setConfirmSubmitOpen(false)}
+          title={lang === 'bn' ? 'পরীক্ষা জমা দেবেন?' : 'Submit your test?'}
+          closeLabel={lang === 'bn' ? 'বন্ধ করুন' : 'Close'}
+        >
+          <div className="space-y-4">
+            <p className="text-sm text-ink">
+              {lang === 'bn'
+                ? `আপনি ${formatNumber(activeQuestions.length, lang)}টির মধ্যে ${formatNumber(answeredCount, lang)}টি প্রশ্নের উত্তর দিয়েছেন এবং ${formatNumber(activeQuestions.length - answeredCount, lang)}টি বাদ দিয়েছেন। ভুল উত্তরের জন্য −${formatNumber(negativeMark, lang, { minimumFractionDigits: 2 })} নম্বর কাটা যাবে।`
+                : `You answered ${answeredCount} of ${activeQuestions.length} questions (${activeQuestions.length - answeredCount} skipped). Negative mark: −${negativeMark.toFixed(2)} per wrong answer.`}
+            </p>
+            <div className="flex justify-end gap-2">
+              <GlassButton variant="ghost" size="sm" onClick={() => setConfirmSubmitOpen(false)}>
+                {lang === 'bn' ? 'ফিরে যান' : 'Keep Going'}
+              </GlassButton>
+              <GlassButton variant="primary" size="sm" onClick={() => finishTest()}>
+                {lang === 'bn' ? 'নিশ্চিত ও জমা দিন' : 'Confirm Submit'}
+              </GlassButton>
+            </div>
+          </div>
+        </Modal>
+      </div>
+    );
+  }
+
+  if (phase === 'result' && lastResult) {
+    const pct = lastResult.maxScore > 0 ? Math.max(0, (lastResult.score / lastResult.maxScore) * 100) : 0;
+    const attempted = lastResult.correctCount + lastResult.wrongCount;
+    const accuracy = attempted > 0 ? (lastResult.correctCount / attempted) * 100 : 0;
+    const weakTopics = (lastResult.subjectBreakdown ?? []).filter((b) => {
+      const att = b.correct + b.wrong;
+      const acc = att > 0 ? (b.correct / att) * 100 : 0;
+      return b.skipped === b.total || acc < 60;
+    });
+    const labels = lang === 'bn' ? OPTION_BN : OPTION_EN;
+
+    return (
+      <div className="space-y-5">
+        <GlassCard variant="tinted" padding="lg" className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <Badge variant="accent">
+                {lang === 'bn' ? 'মডেল টেস্ট ফলাফল' : 'Model Test Result'}
+              </Badge>
+              <h2 className="mt-2 text-3xl font-bold text-white tabular-nums">
+                {formatNumber(lastResult.score, lang, { maximumFractionDigits: 2 })} /{' '}
+                {formatNumber(lastResult.maxScore, lang)} ({formatPercent(pct, lang)})
+              </h2>
+            </div>
+            <GlassButton
+              variant="accent"
+              size="sm"
+              onClick={() => setPhase('setup')}
+              leftIcon={<RotateCcw className="h-4 w-4" aria-hidden="true" />}
+            >
+              {lang === 'bn' ? 'আবার পরীক্ষা দিন' : 'New Test'}
+            </GlassButton>
+          </div>
+          <div className="flex flex-wrap gap-4 text-sm text-[#F7EEE5]/95">
+            <span>✓ {lang === 'bn' ? 'সঠিক' : 'Correct'}: {formatNumber(lastResult.correctCount, lang)}</span>
+            <span>✕ {lang === 'bn' ? 'ভুল' : 'Wrong'}: {formatNumber(lastResult.wrongCount, lang)} (−{formatNumber(Number((lastResult.wrongCount * negativeMark).toFixed(2)), lang)})</span>
+            <span>○ {lang === 'bn' ? 'বাদ' : 'Skipped'}: {formatNumber(lastResult.skippedCount, lang)}</span>
+            <span>{lang === 'bn' ? 'নির্ভুলতা' : 'Accuracy'}: {formatPercent(accuracy, lang)}</span>
+          </div>
+        </GlassCard>
+
+        {weakTopics.length > 0 ? (
+          <GlassCard variant="reading" className="space-y-3 border-warning/40">
+            <div className="flex items-center gap-2 text-warning">
+              <AlertTriangle className="h-5 w-5" aria-hidden="true" />
+              <h3 className="text-base font-bold">
+                {lang === 'bn' ? 'দুর্বল বিষয় শনাক্ত হয়েছে (রিভিশন পরামর্শ)' : 'Weak Topics Detected'}
+              </h3>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {weakTopics.map((b) => {
+                const subj = subjectMap.get(b.subjectId);
+                return (
+                  <Link
+                    key={b.subjectId}
+                    to="/study?tab=syllabus"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-warning/35 bg-warning-bg px-3 py-1 text-xs font-semibold text-warning hover:underline"
+                  >
+                    {subj ? (lang === 'bn' ? subj.nameBn : subj.nameEn) : b.subjectId} (
+                    {formatNumber(b.score, lang)}/{formatNumber(b.total, lang)})
+                  </Link>
+                );
+              })}
+            </div>
+          </GlassCard>
+        ) : null}
+
+        <div className="space-y-3">
+          <h3 className="text-lg font-bold text-heading">
+            {lang === 'bn' ? 'বিস্তারিত উত্তর ও ব্যাখ্যা পর্যালোচনা' : 'Answer Review & Explanations'}
+          </h3>
+          {activeQuestions.map((q, idx) => {
+            const picked = answers[q.id];
+            const isCorrect = picked === q.correctOptionIndex;
+            return (
+              <GlassCard key={q.id} variant="reading" padding="sm" className="space-y-2">
+                <div className="flex items-start gap-2">
+                  {picked === undefined ? (
+                    <Badge variant="neutral">{lang === 'bn' ? 'বাদ' : 'Skipped'}</Badge>
+                  ) : isCorrect ? (
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" />
+                  ) : (
+                    <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-danger" />
+                  )}
+                  <p className="text-sm font-bold text-ink">
+                    {formatNumber(idx + 1, lang)}. {lang === 'bn' ? q.promptBn : q.promptEn}
+                  </p>
+                </div>
+                <p className="text-xs text-ink-muted">
+                  {lang === 'bn' ? 'সঠিক উত্তর' : 'Correct'}:{' '}
+                  <strong className="text-success">
+                    {labels[q.correctOptionIndex]}) {lang === 'bn' ? q.options[q.correctOptionIndex].bn : q.options[q.correctOptionIndex].en}
+                  </strong>
+                  {picked !== undefined && !isCorrect ? (
+                    <>
+                      {' '}• {lang === 'bn' ? 'আপনার উত্তর' : 'Yours'}:{' '}
+                      <strong className="text-danger">{labels[picked]}</strong>
+                    </>
+                  ) : null}
+                </p>
+                <p className="text-xs text-ink">
+                  {lang === 'bn' ? q.explanationBn : q.explanationEn}
+                </p>
+              </GlassCard>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <GlassCard className="space-y-5">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 className="text-xl font-bold text-heading">
+            {lang === 'bn' ? 'সময়বদ্ধ মডেল টেস্ট' : 'Timed Model Test'}
+          </h2>
+          <p className="mt-1 text-sm text-ink-muted">
+            {lang === 'bn'
+              ? `ডাটাবেস-নিয়ন্ত্রিত নেগেটিভ মার্কিং: প্রতিটি ভুল উত্তরে −${formatNumber(negativeMark, lang, { minimumFractionDigits: 2 })} নম্বর কাটা যাবে।`
+              : `DB-driven negative marking: −${negativeMark.toFixed(2)} deducted per wrong answer.`}
+          </p>
+        </div>
+        <SampleDataBadge label={lang === 'bn' ? 'নমুনা প্রশ্ন সেট' : 'Sample Question Set'} />
+      </div>
+
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <button
+          type="button"
+          onClick={() => setMode('full')}
+          className={cn(
+            'cursor-pointer rounded-2xl border p-4 text-left transition-all',
+            mode === 'full' ? 'glass-chip-accent shadow-sm' : 'glass-compact hover:border-line',
+          )}
+        >
+          <p className="text-base font-bold">
+            {lang === 'bn' ? 'পূর্ণাঙ্গ মডেল টেস্ট' : 'Full Mixed Model Test'}
+          </p>
+          <p className="mt-1 text-xs opacity-85">
+            {formatNumber(questions.length, lang)}{' '}
+            {lang === 'bn' ? 'টি সকল বিষয়ের নমুনা MCQ' : 'sample MCQs across all subjects'}
+          </p>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setMode('subject')}
+          className={cn(
+            'cursor-pointer rounded-2xl border p-4 text-left transition-all',
+            mode === 'subject' ? 'glass-chip-accent shadow-sm' : 'glass-compact hover:border-line',
+          )}
+        >
+          <p className="text-base font-bold">
+            {lang === 'bn' ? 'বিষয়ভিত্তিক টেস্ট' : 'Subject-Wise Test'}
+          </p>
+          <p className="mt-1 text-xs opacity-85">
+            {lang === 'bn' ? 'নির্দিষ্ট একটি বিষয়ে মনোযোগ দিয়ে অনুশীলন করুন।' : 'Drill down into a single subject.'}
+          </p>
+        </button>
+      </div>
+
+      {mode === 'subject' ? (
+        <div className="max-w-sm space-y-1.5">
+          <label htmlFor="model-test-subject" className="text-sm font-medium text-ink">
+            {lang === 'bn' ? 'বিষয় নির্বাচন করুন' : 'Select Subject'}
+          </label>
+          <select
+            id="model-test-subject"
+            value={selectedSubjectId}
+            onChange={(e) => setSelectedSubjectId(e.target.value)}
+            style={{ backgroundColor: 'var(--glass-input-bg)' }}
+            className="min-h-11 w-full rounded-xl border border-line px-3.5 text-sm text-ink"
+          >
+            {subjects.map((s) => (
+              <option key={s.id} value={s.id}>
+                {lang === 'bn' ? s.nameBn : s.nameEn}
+              </option>
+            ))}
+          </select>
+        </div>
+      ) : null}
+
+      <div className="flex flex-wrap items-center gap-3">
+        <GlassButton
+          variant="primary"
+          size="lg"
+          onClick={startTest}
+          leftIcon={<Play className="h-4 w-4" aria-hidden="true" />}
+        >
+          {lang === 'bn' ? 'পরীক্ষা শুরু করুন' : 'Start Timed Test'}
+        </GlassButton>
+        <p className="text-xs text-ink-muted">
+          {lang === 'bn'
+            ? 'পরীক্ষার স্ক্রিন পড়ার সুবিধার্থে ৯৫% সলিড সারফেসে (ব্লারবিহীন) চালু হবে।'
+            : 'Exam view uses a 95% opaque no-blur surface for crisp readability.'}
+        </p>
+      </div>
+    </GlassCard>
+  );
+}

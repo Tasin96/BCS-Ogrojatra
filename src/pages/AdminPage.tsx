@@ -1,0 +1,537 @@
+import { useMemo, useState, type ChangeEvent, type FormEvent } from 'react';
+import {
+  Download,
+  FileSpreadsheet,
+  Plus,
+  Save,
+  ShieldCheck,
+  Trash2,
+} from 'lucide-react';
+import type { ExamStage, ExamSubject } from '../types/domain';
+import { useLanguage } from '../i18n/LanguageContext';
+import { usePlatformData } from '../data/platformStore';
+import { parseQuestionsCsv, QUESTION_CSV_TEMPLATE } from '../lib/csv';
+import { formatNumber, formatShortDate } from '../lib/format';
+import { GlassCard } from '../components/ui/GlassCard';
+import { GlassButton } from '../components/ui/GlassButton';
+import { Badge, SampleDataBadge } from '../components/ui/Badge';
+import { Tabs } from '../components/ui/Tabs';
+import { useToast } from '../components/ui/Toast';
+
+type AdminTab = 'structure' | 'questions' | 'csv' | 'notices';
+
+export function AdminPage() {
+  const { lang } = useLanguage();
+  const { showToast } = useToast();
+  const {
+    stages,
+    subjects,
+    questions,
+    notices,
+    updateExamStage,
+    updateExamSubject,
+    upsertQuestion,
+    bulkImportQuestions,
+    deleteQuestion,
+    upsertNotice,
+    deleteNotice,
+  } = usePlatformData();
+
+  const [tab, setTab] = useState<AdminTab>('structure');
+
+  // Exam stage editing drafts
+  const [stageDrafts, setStageDrafts] = useState<Record<string, ExamStage>>({});
+  const [subjectDrafts, setSubjectDrafts] = useState<Record<string, ExamSubject>>({});
+
+  // Quick Add MCQ form
+  const [qSubjectId, setQSubjectId] = useState(subjects[0]?.id ?? '');
+  const [qPrompt, setQPrompt] = useState('');
+  const [qOptA, setQOptA] = useState('');
+  const [qOptB, setQOptB] = useState('');
+  const [qOptC, setQOptC] = useState('');
+  const [qOptD, setQOptD] = useState('');
+  const [qCorrect, setQCorrect] = useState<0 | 1 | 2 | 3>(0);
+  const [qExplain, setQExplain] = useState('');
+  const [qSource, setQSource] = useState('অ্যাডমিন এন্ট্রি');
+
+  // CSV bulk import state
+  const [csvText, setCsvText] = useState('');
+  const [csvErrors, setCsvErrors] = useState<Array<{ rowNumber: number; message: string }>>([]);
+  const [csvPreviewCount, setCsvPreviewCount] = useState<number | null>(null);
+
+  // Notice form
+  const [nTitleBn, setNTitleBn] = useState('');
+  const [nTitleEn, setNTitleEn] = useState('');
+  const [nUrl, setNUrl] = useState('https://bpsc.gov.bd');
+
+  const subjectCodeMap = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const s of subjects) map.set(s.code, s.id);
+    return map;
+  }, [subjects]);
+
+  function downloadTemplate() {
+    const blob = new Blob([QUESTION_CSV_TEMPLATE], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'bcs-ogrojatra-questions-template.csv';
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function handleCsvFile(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => setCsvText(String(reader.result ?? ''));
+    reader.readAsText(file, 'utf-8');
+  }
+
+  function handleImportCsv() {
+    const res = parseQuestionsCsv(csvText, subjectCodeMap);
+    setCsvErrors(res.errors);
+    setCsvPreviewCount(res.items.length);
+    if (res.items.length > 0) {
+      bulkImportQuestions(res.items);
+      showToast(
+        lang === 'bn'
+          ? `${formatNumber(res.items.length, lang)}টি প্রশ্ন সফলভাবে আমদানি হয়েছে।`
+          : `Imported ${res.items.length} questions successfully.`,
+        'success',
+      );
+      setCsvText('');
+    } else if (res.errors.length > 0) {
+      showToast(lang === 'bn' ? 'CSV ফাইলে ত্রুটি পাওয়া গেছে।' : 'CSV contains validation errors.', 'error');
+    }
+  }
+
+  function handleAddQuestion(e: FormEvent) {
+    e.preventDefault();
+    if (!qPrompt.trim() || !qOptA.trim() || !qOptB.trim() || !qOptC.trim() || !qOptD.trim()) {
+      showToast(lang === 'bn' ? 'সবগুলো আবশ্যক ঘর পূরণ করুন।' : 'Fill all required fields.', 'error');
+      return;
+    }
+    upsertQuestion({
+      subjectId: qSubjectId || subjects[0]!.id,
+      topicNodeId: null,
+      questionType: 'practice',
+      examYearLabel: '',
+      difficulty: 'medium',
+      promptBn: qPrompt.trim(),
+      promptEn: qPrompt.trim(),
+      options: [
+        { bn: qOptA.trim(), en: qOptA.trim() },
+        { bn: qOptB.trim(), en: qOptB.trim() },
+        { bn: qOptC.trim(), en: qOptC.trim() },
+        { bn: qOptD.trim(), en: qOptD.trim() },
+      ],
+      correctOptionIndex: qCorrect,
+      explanationBn: qExplain.trim(),
+      explanationEn: qExplain.trim(),
+      sourceLabel: qSource.trim() || 'Admin Verified Entry',
+      sourceUrl: null,
+      isSample: false,
+    });
+    setQPrompt('');
+    setQOptA('');
+    setQOptB('');
+    setQOptC('');
+    setQOptD('');
+    setQExplain('');
+    showToast(lang === 'bn' ? 'নতুন প্রশ্ন যুক্ত হয়েছে।' : 'Question added.', 'success');
+  }
+
+  function handleAddNotice(e: FormEvent) {
+    e.preventDefault();
+    if (!nTitleBn.trim() || !/^https?:\/\//.test(nUrl.trim())) {
+      showToast(lang === 'bn' ? 'সঠিক শিরোনাম ও https লিংক দিন।' : 'Enter title and valid http(s) URL.', 'error');
+      return;
+    }
+    upsertNotice({
+      titleBn: nTitleBn.trim(),
+      titleEn: nTitleEn.trim() || nTitleBn.trim(),
+      summaryBn: '',
+      summaryEn: '',
+      category: 'circular',
+      sourceLabel: 'Bangladesh Public Service Commission',
+      sourceUrl: nUrl.trim(),
+      publishedAt: new Date().toISOString(),
+      isSample: false,
+    });
+    setNTitleBn('');
+    setNTitleEn('');
+    showToast(lang === 'bn' ? 'নোটিশ প্রকাশিত হয়েছে।' : 'Notice published.', 'success');
+  }
+
+  return (
+    <div className="space-y-5 animate-fade-in-up">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold text-heading sm:text-3xl">
+            {lang === 'bn' ? 'অ্যাডমিন প্যানেল' : 'Admin Panel'}
+          </h1>
+          <p className="mt-1 text-sm text-ink-muted">
+            {lang === 'bn'
+              ? 'পরীক্ষার কাঠামো সম্পাদনা, প্রশ্ন ও নোটিশ পরিচালনা এবং CSV বাল্ক ইম্পোর্ট।'
+              : 'Edit exam structure, manage questions & notices, and bulk-import via CSV.'}
+          </p>
+        </div>
+        <Badge variant="accent">
+          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+          {lang === 'bn' ? 'রোল-ভিত্তিক RLS সুরক্ষিত' : 'Role-protected RLS'}
+        </Badge>
+      </div>
+
+      <div className="overflow-x-auto pb-1">
+        <Tabs
+          ariaLabel="Admin sections"
+          value={tab}
+          onChange={setTab}
+          items={[
+            { id: 'structure', label: lang === 'bn' ? 'পরীক্ষার কাঠামো' : 'Exam Structure' },
+            { id: 'questions', label: lang === 'bn' ? 'প্রশ্ন পরিচালনা' : 'Questions' },
+            { id: 'csv', label: lang === 'bn' ? 'CSV ইম্পোর্ট' : 'CSV Import' },
+            { id: 'notices', label: lang === 'bn' ? 'নোটিশ' : 'Notices' },
+          ]}
+        />
+      </div>
+
+      {/* Editable DB-driven Exam Structure */}
+      {tab === 'structure' ? (
+        <div className="space-y-4">
+          <GlassCard className="space-y-3">
+            <h2 className="text-lg font-bold text-heading">
+              {lang === 'bn' ? 'পরীক্ষার ধাপসমূহ (সম্পাদনাযোগ্য)' : 'Exam Stages (Editable)'}
+            </h2>
+            {stages.map((stage) => {
+              const draft = stageDrafts[stage.id] ?? stage;
+              return (
+                <div
+                  key={stage.id}
+                  className="glass-compact grid grid-cols-1 gap-2.5 p-3 sm:grid-cols-12 sm:items-end"
+                >
+                  <div className="sm:col-span-4">
+                    <p className="text-sm font-bold text-ink">
+                      {lang === 'bn' ? stage.nameBn : stage.nameEn}
+                    </p>
+                    <p className="text-[11px] text-ink-muted">
+                      {stage.sourceLabel} • {formatShortDate(stage.updatedAt, lang)}
+                    </p>
+                  </div>
+                  <label className="text-xs text-ink-muted sm:col-span-2">
+                    {lang === 'bn' ? 'মোট নম্বর' : 'Marks'}
+                    <input
+                      type="number"
+                      value={draft.totalMarks}
+                      onChange={(e) =>
+                        setStageDrafts((prev) => ({
+                          ...prev,
+                          [stage.id]: { ...draft, totalMarks: Number(e.target.value) },
+                        }))
+                      }
+                      style={{ backgroundColor: 'var(--glass-input-bg)' }}
+                      className="mt-1 min-h-9 w-full rounded-lg border border-line px-2 text-sm text-ink"
+                    />
+                  </label>
+                  <label className="text-xs text-ink-muted sm:col-span-2">
+                    {lang === 'bn' ? 'সময় (মিনিট)' : 'Duration (min)'}
+                    <input
+                      type="number"
+                      value={draft.durationMinutes ?? ''}
+                      onChange={(e) =>
+                        setStageDrafts((prev) => ({
+                          ...prev,
+                          [stage.id]: {
+                            ...draft,
+                            durationMinutes: e.target.value ? Number(e.target.value) : null,
+                          },
+                        }))
+                      }
+                      style={{ backgroundColor: 'var(--glass-input-bg)' }}
+                      className="mt-1 min-h-9 w-full rounded-lg border border-line px-2 text-sm text-ink"
+                    />
+                  </label>
+                  <label className="text-xs text-ink-muted sm:col-span-2">
+                    {lang === 'bn' ? 'নেগেটিভ' : 'Negative'}
+                    <input
+                      type="number"
+                      step="0.05"
+                      value={draft.negativeMarkPerWrong}
+                      onChange={(e) =>
+                        setStageDrafts((prev) => ({
+                          ...prev,
+                          [stage.id]: { ...draft, negativeMarkPerWrong: Number(e.target.value) },
+                        }))
+                      }
+                      style={{ backgroundColor: 'var(--glass-input-bg)' }}
+                      className="mt-1 min-h-9 w-full rounded-lg border border-line px-2 text-sm text-ink"
+                    />
+                  </label>
+                  <GlassButton
+                    size="sm"
+                    leftIcon={<Save className="h-3.5 w-3.5" />}
+                    onClick={() => {
+                      updateExamStage(draft);
+                      showToast(lang === 'bn' ? 'কাঠামো সংরক্ষিত হয়েছে।' : 'Stage updated.', 'success');
+                    }}
+                    className="sm:col-span-2"
+                  >
+                    {lang === 'bn' ? 'সংরক্ষণ' : 'Save'}
+                  </GlassButton>
+                </div>
+              );
+            })}
+          </GlassCard>
+
+          <GlassCard className="space-y-3">
+            <h2 className="text-lg font-bold text-heading">
+              {lang === 'bn' ? 'বিষয়ভিত্তিক নম্বর বণ্টন' : 'Subject Allocations'}
+            </h2>
+            <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+              {subjects.map((subj) => {
+                const draft = subjectDrafts[subj.id] ?? subj;
+                return (
+                  <div key={subj.id} className="glass-compact flex items-center gap-2 p-2.5">
+                    <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">
+                      {lang === 'bn' ? subj.nameBn : subj.nameEn}
+                    </span>
+                    <input
+                      type="number"
+                      value={draft.marks}
+                      aria-label={`${subj.nameEn} marks`}
+                      onChange={(e) =>
+                        setSubjectDrafts((prev) => ({
+                          ...prev,
+                          [subj.id]: { ...draft, marks: Number(e.target.value) },
+                        }))
+                      }
+                      style={{ backgroundColor: 'var(--glass-input-bg)' }}
+                      className="min-h-8 w-20 rounded-lg border border-line px-2 text-sm text-ink"
+                    />
+                    <GlassButton
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => {
+                        updateExamSubject(draft);
+                        showToast(lang === 'bn' ? 'বিষয়ের নম্বর আপডেট হয়েছে।' : 'Subject saved.', 'success');
+                      }}
+                    >
+                      {lang === 'bn' ? 'সেভ' : 'Save'}
+                    </GlassButton>
+                  </div>
+                );
+              })}
+            </div>
+          </GlassCard>
+        </div>
+      ) : null}
+
+      {/* Add / Delete Questions */}
+      {tab === 'questions' ? (
+        <div className="space-y-4">
+          <GlassCard>
+            <h2 className="mb-3 text-lg font-bold text-heading">
+              {lang === 'bn' ? 'নতুন MCQ যুক্ত করুন' : 'Add New MCQ'}
+            </h2>
+            <form onSubmit={handleAddQuestion} className="space-y-3">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <select
+                  value={qSubjectId}
+                  onChange={(e) => setQSubjectId(e.target.value)}
+                  style={{ backgroundColor: 'var(--glass-input-bg)' }}
+                  className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink"
+                >
+                  {subjects.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {lang === 'bn' ? s.nameBn : s.nameEn}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  value={qSource}
+                  onChange={(e) => setQSource(e.target.value)}
+                  placeholder={lang === 'bn' ? 'তথ্যসূত্র (Source)' : 'Source label'}
+                  style={{ backgroundColor: 'var(--glass-input-bg)' }}
+                  className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink"
+                />
+              </div>
+              <textarea
+                rows={2}
+                value={qPrompt}
+                onChange={(e) => setQPrompt(e.target.value)}
+                placeholder={lang === 'bn' ? 'প্রশ্ন লিখুন...' : 'Question prompt...'}
+                style={{ backgroundColor: 'var(--glass-input-bg)' }}
+                className="w-full rounded-xl border border-line p-3 text-sm text-ink"
+              />
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <input value={qOptA} onChange={(e) => setQOptA(e.target.value)} placeholder="Option A / ক" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-9 rounded-xl border border-line px-3 text-sm text-ink" />
+                <input value={qOptB} onChange={(e) => setQOptB(e.target.value)} placeholder="Option B / খ" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-9 rounded-xl border border-line px-3 text-sm text-ink" />
+                <input value={qOptC} onChange={(e) => setQOptC(e.target.value)} placeholder="Option C / গ" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-9 rounded-xl border border-line px-3 text-sm text-ink" />
+                <input value={qOptD} onChange={(e) => setQOptD(e.target.value)} placeholder="Option D / ঘ" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-9 rounded-xl border border-line px-3 text-sm text-ink" />
+              </div>
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                <select
+                  value={qCorrect}
+                  onChange={(e) => setQCorrect(Number(e.target.value) as 0 | 1 | 2 | 3)}
+                  style={{ backgroundColor: 'var(--glass-input-bg)' }}
+                  className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink"
+                >
+                  <option value={0}>{lang === 'bn' ? 'সঠিক: ক / A' : 'Correct: A'}</option>
+                  <option value={1}>{lang === 'bn' ? 'সঠিক: খ / B' : 'Correct: B'}</option>
+                  <option value={2}>{lang === 'bn' ? 'সঠিক: গ / C' : 'Correct: C'}</option>
+                  <option value={3}>{lang === 'bn' ? 'সঠিক: ঘ / D' : 'Correct: D'}</option>
+                </select>
+                <input
+                  value={qExplain}
+                  onChange={(e) => setQExplain(e.target.value)}
+                  placeholder={lang === 'bn' ? 'ব্যাখ্যা...' : 'Explanation...'}
+                  style={{ backgroundColor: 'var(--glass-input-bg)' }}
+                  className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink sm:col-span-2"
+                />
+              </div>
+              <GlassButton type="submit" leftIcon={<Plus className="h-4 w-4" />}>
+                {lang === 'bn' ? 'প্রশ্ন সংরক্ষণ করুন' : 'Add Question'}
+              </GlassButton>
+            </form>
+          </GlassCard>
+
+          <GlassCard variant="reading" className="space-y-2.5">
+            <p className="text-sm font-bold text-heading">
+              {lang === 'bn' ? 'বর্তমান প্রশ্নসমূহ' : 'Current Questions'} ({formatNumber(questions.length, lang)})
+            </p>
+            <div className="divide-y divide-line-subtle">
+              {questions.slice(0, 15).map((q) => (
+                <div key={q.id} className="flex items-start justify-between gap-3 py-2.5">
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium text-ink">
+                      {lang === 'bn' ? q.promptBn : q.promptEn}
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-ink-muted">
+                      {q.sourceLabel} • {formatShortDate(q.updatedAt, lang)}
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    {q.isSample ? <SampleDataBadge label={lang === 'bn' ? 'নমুনা' : 'Sample'} /> : null}
+                    <button
+                      type="button"
+                      aria-label="Delete question"
+                      onClick={() => deleteQuestion(q.id)}
+                      className="cursor-pointer rounded-full p-1.5 text-ink-muted hover:bg-danger-bg hover:text-danger"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </GlassCard>
+        </div>
+      ) : null}
+
+      {/* CSV Bulk Import */}
+      {tab === 'csv' ? (
+        <GlassCard className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <FileSpreadsheet className="h-5 w-5 text-[#A65F70]" aria-hidden="true" />
+              <h2 className="text-lg font-bold text-heading">
+                {lang === 'bn' ? 'CSV বাল্ক প্রশ্ন ইম্পোর্ট' : 'Bulk Question Import (CSV)'}
+              </h2>
+            </div>
+            <GlassButton
+              variant="secondary"
+              size="sm"
+              onClick={downloadTemplate}
+              leftIcon={<Download className="h-4 w-4" />}
+            >
+              {lang === 'bn' ? 'টেমপ্লেট ডাউনলোড' : 'Download Template'}
+            </GlassButton>
+          </div>
+
+          <label className="glass-btn-secondary inline-flex min-h-10 cursor-pointer items-center gap-2 px-4 text-sm font-semibold">
+            <FileSpreadsheet className="h-4 w-4 text-[#A65F70]" />
+            <span>{lang === 'bn' ? 'CSV ফাইল নির্বাচন করুন' : 'Choose CSV File'}</span>
+            <input type="file" accept=".csv,text/csv" onChange={handleCsvFile} className="sr-only" />
+          </label>
+
+          <textarea
+            rows={7}
+            value={csvText}
+            onChange={(e) => setCsvText(e.target.value)}
+            placeholder={QUESTION_CSV_TEMPLATE}
+            style={{ backgroundColor: 'var(--glass-input-bg)' }}
+            className="w-full rounded-xl border border-line p-3 font-mono text-xs text-ink"
+          />
+
+          <GlassButton variant="primary" onClick={handleImportCsv}>
+            {lang === 'bn' ? 'যাচাই ও আমদানি করুন' : 'Validate & Import CSV'}
+          </GlassButton>
+
+          {csvPreviewCount !== null ? (
+            <p className="text-sm font-medium text-success">
+              {lang === 'bn'
+                ? `আমদানিকৃত সারি: ${formatNumber(csvPreviewCount, lang)}`
+                : `Imported rows: ${csvPreviewCount}`}
+            </p>
+          ) : null}
+
+          {csvErrors.length > 0 ? (
+            <div className="rounded-xl border border-danger/35 bg-danger-bg p-3 text-xs text-danger">
+              <p className="font-bold">Validation Errors:</p>
+              <ul className="mt-1 list-disc pl-4">
+                {csvErrors.map((err, i) => (
+                  <li key={i}>
+                    Row {err.rowNumber}: {err.message}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </GlassCard>
+      ) : null}
+
+      {/* Notices Management */}
+      {tab === 'notices' ? (
+        <div className="space-y-4">
+          <GlassCard>
+            <h2 className="mb-3 text-lg font-bold text-heading">
+              {lang === 'bn' ? 'নতুন বিজ্ঞপ্তি যুক্ত করুন' : 'Publish Notice'}
+            </h2>
+            <form onSubmit={handleAddNotice} className="grid grid-cols-1 gap-2.5 sm:grid-cols-12">
+              <input value={nTitleBn} onChange={(e) => setNTitleBn(e.target.value)} placeholder="শিরোনাম (বাংলা)" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink sm:col-span-4" />
+              <input value={nTitleEn} onChange={(e) => setNTitleEn(e.target.value)} placeholder="Title (English)" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink sm:col-span-4" />
+              <input value={nUrl} onChange={(e) => setNUrl(e.target.value)} placeholder="https://bpsc.gov.bd" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink sm:col-span-2" />
+              <GlassButton type="submit" size="sm" className="sm:col-span-2">
+                {lang === 'bn' ? 'প্রকাশ করুন' : 'Publish'}
+              </GlassButton>
+            </form>
+          </GlassCard>
+
+          <GlassCard variant="reading" className="divide-y divide-line-subtle">
+            {notices.map((n) => (
+              <div key={n.id} className="flex items-center justify-between gap-3 py-3">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-ink">
+                    {lang === 'bn' ? n.titleBn : n.titleEn}
+                  </p>
+                  <p className="text-[11px] text-ink-muted">
+                    {n.sourceLabel} • {formatShortDate(n.updatedAt, lang)}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Delete notice"
+                  onClick={() => deleteNotice(n.id)}
+                  className="cursor-pointer rounded-full p-1.5 text-ink-muted hover:bg-danger-bg hover:text-danger"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              </div>
+            ))}
+          </GlassCard>
+        </div>
+      ) : null}
+    </div>
+  );
+}

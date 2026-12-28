@@ -3,14 +3,20 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { ThemeProvider } from './theme/ThemeContext';
 import { AuthProvider, useAuth } from './auth/AuthContext';
+import { PlatformProvider } from './data/platformStore';
 import { ToastProvider } from './components/ui/Toast';
 import { SplashScreen } from './components/brand/SplashScreen';
 import { AppShell } from './components/layout/AppShell';
 import { AuthPage } from './pages/AuthPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { StudyPage } from './pages/StudyPage';
+import { TestPage } from './pages/TestPage';
+import { ProgressPage } from './pages/ProgressPage';
+import { ToolsPage } from './pages/ToolsPage';
+import { NoticesPage } from './pages/NoticesPage';
+import { AdminPage } from './pages/AdminPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { DesignSystemPage } from './pages/DesignSystemPage';
-import { PhasePlaceholderPage } from './pages/PhasePlaceholderPage';
 
 function ProtectedShell({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
@@ -48,7 +54,7 @@ function AppRoutes() {
         path="/study"
         element={
           <ProtectedShell>
-            <PhasePlaceholderPage section="study" />
+            <StudyPage />
           </ProtectedShell>
         }
       />
@@ -56,7 +62,7 @@ function AppRoutes() {
         path="/test"
         element={
           <ProtectedShell>
-            <PhasePlaceholderPage section="test" />
+            <TestPage />
           </ProtectedShell>
         }
       />
@@ -64,7 +70,31 @@ function AppRoutes() {
         path="/progress"
         element={
           <ProtectedShell>
-            <PhasePlaceholderPage section="progress" />
+            <ProgressPage />
+          </ProtectedShell>
+        }
+      />
+      <Route
+        path="/tools"
+        element={
+          <ProtectedShell>
+            <ToolsPage />
+          </ProtectedShell>
+        }
+      />
+      <Route
+        path="/notices"
+        element={
+          <ProtectedShell>
+            <NoticesPage />
+          </ProtectedShell>
+        }
+      />
+      <Route
+        path="/admin"
+        element={
+          <ProtectedShell>
+            <AdminPage />
           </ProtectedShell>
         }
       />
@@ -98,10 +128,12 @@ export function App() {
       <LanguageProvider>
         <ToastProvider>
           <AuthProvider>
-            {showSplash ? <SplashScreen onComplete={dismissSplash} /> : null}
-            <BrowserRouter>
-              <AppRoutes />
-            </BrowserRouter>
+            <PlatformProvider>
+              {showSplash ? <SplashScreen onComplete={dismissSplash} /> : null}
+              <BrowserRouter>
+                <AppRoutes />
+              </BrowserRouter>
+            </PlatformProvider>
           </AuthProvider>
         </ToastProvider>
       </LanguageProvider>

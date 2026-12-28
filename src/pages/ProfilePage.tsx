@@ -1,19 +1,24 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  CloudDownload,
   Database,
   Globe,
   LogOut,
   Moon,
   Palette,
+  RefreshCw,
   RotateCcw,
   Sun,
+  Trash2,
   UserCircle,
 } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useTheme } from '../theme/ThemeContext';
+import { usePlatformData } from '../data/platformStore';
 import { updateProfileSchema } from '../lib/validation';
+import { formatNumber, formatShortDate } from '../lib/format';
 import type { TranslationKey } from '../i18n/translations';
 import { LocalDemoRepository } from '../data/repositories/localDemoRepository';
 import { GlassCard } from '../components/ui/GlassCard';
@@ -28,11 +33,21 @@ export function ProfilePage() {
   const { lang, setLang, t } = useLanguage();
   const { theme, setTheme } = useTheme();
   const { showToast } = useToast();
+  const {
+    offlinePacks,
+    pendingSyncCount,
+    lastSyncedAt,
+    downloadOfflineStudyPack,
+    syncNow,
+    clearOfflineCache,
+    resetAllDemoContent,
+  } = usePlatformData();
 
   const [fullName, setFullName] = useState(user?.fullName ?? '');
   const [targetBcsLabel, setTargetBcsLabel] = useState(user?.targetBcsLabel ?? '');
   const [targetExamDate, setTargetExamDate] = useState(user?.targetExamDate ?? '');
   const [saving, setSaving] = useState(false);
+  const [syncing, setSyncing] = useState(false);
   const [errors, setErrors] = useState<Record<string, TranslationKey>>({});
 
   async function handleSave(event: FormEvent) {
@@ -68,12 +83,41 @@ export function ProfilePage() {
     }
   }
 
+  async function handleDownloadOffline() {
+    setSyncing(true);
+    try {
+      const bytes = await downloadOfflineStudyPack();
+      const kb = Math.max(1, Math.round(bytes / 1024));
+      showToast(
+        lang === 'bn'
+          ? `অফলাইন প্যাক সংরক্ষিত (${formatNumber(kb, lang)} KB)`
+          : `Offline pack saved (${kb} KB)`,
+        'success',
+      );
+    } finally {
+      setSyncing(false);
+    }
+  }
+
+  async function handleSync() {
+    setSyncing(true);
+    try {
+      await syncNow();
+      showToast(
+        lang === 'bn' ? 'অফলাইন ডেটা সিঙ্ক সম্পন্ন হয়েছে।' : 'Offline data synced.',
+        'success',
+      );
+    } finally {
+      setSyncing(false);
+    }
+  }
+
   function handleResetDemo() {
     const repo = new LocalDemoRepository();
     repo.resetDemoData();
+    resetAllDemoContent();
     refreshDemoProfile();
-    const freshName = 'ডেমো পরীক্ষার্থী';
-    setFullName(freshName);
+    setFullName('ডেমো পরীক্ষার্থী');
     setTargetBcsLabel('নমুনা লক্ষ্য ব্যাচ');
     setTargetExamDate('');
     showToast(t('profile.resetDemoDone'), 'info');
@@ -85,6 +129,8 @@ export function ProfilePage() {
       : user?.role === 'editor'
         ? t('profile.roleEditor')
         : t('profile.roleLearner');
+
+  const cachedBytes = offlinePacks.reduce((sum, p) => sum + p.sizeBytes, 0);
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 animate-fade-in-up">
@@ -157,6 +203,77 @@ export function ProfilePage() {
             ) : null}
           </div>
         </form>
+      </GlassCard>
+
+      {/* Offline Storage & Sync Manager (IndexedDB) */}
+      <GlassCard className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <CloudDownload className="h-5 w-5 text-[#A65F70]" aria-hidden="true" />
+            <div>
+              <h2 className="text-lg font-bold text-heading">
+                {lang === 'bn' ? 'অফলাইন মোড ও সিঙ্ক ব্যবস্থাপনা' : 'Offline Mode & Sync'}
+              </h2>
+              <p className="text-xs text-ink-muted">
+                {lang === 'bn'
+                  ? 'ইন্টারনেট ছাড়াই নোট, সিলেবাস ও সংরক্ষিত প্রশ্ন পড়ুন (IndexedDB)।'
+                  : 'Cache notes, syllabus & saved questions in IndexedDB for offline reading.'}
+              </p>
+            </div>
+          </div>
+          <Badge variant={offlinePacks.length > 0 ? 'success' : 'neutral'}>
+            {formatNumber(Math.round(cachedBytes / 1024), lang)} KB
+          </Badge>
+        </div>
+
+        <div className="flex flex-wrap gap-3 text-xs text-ink-muted">
+          <span>
+            {lang === 'bn' ? 'সংরক্ষিত প্যাক' : 'Cached packs'}:{' '}
+            <strong className="text-ink">{formatNumber(offlinePacks.length, lang)}</strong>
+          </span>
+          <span>
+            {lang === 'bn' ? 'অপেক্ষমাণ সিঙ্ক' : 'Pending sync items'}:{' '}
+            <strong className="text-ink">{formatNumber(pendingSyncCount, lang)}</strong>
+          </span>
+          {lastSyncedAt ? (
+            <span>
+              {lang === 'bn' ? 'সর্বশেষ সিঙ্ক' : 'Last sync'}:{' '}
+              <strong className="text-ink">{formatShortDate(lastSyncedAt, lang)}</strong>
+            </span>
+          ) : null}
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          <GlassButton
+            variant="primary"
+            size="sm"
+            loading={syncing}
+            leftIcon={<CloudDownload className="h-4 w-4" />}
+            onClick={() => void handleDownloadOffline()}
+          >
+            {lang === 'bn' ? 'অফলাইন প্যাক ডাউনলোড' : 'Download Study Pack'}
+          </GlassButton>
+          <GlassButton
+            variant="secondary"
+            size="sm"
+            loading={syncing}
+            leftIcon={<RefreshCw className="h-4 w-4" />}
+            onClick={() => void handleSync()}
+          >
+            {lang === 'bn' ? 'এখনই সিঙ্ক করুন' : 'Sync Now'}
+          </GlassButton>
+          <GlassButton
+            variant="ghost"
+            size="sm"
+            leftIcon={<Trash2 className="h-4 w-4" />}
+            onClick={() => {
+              void clearOfflineCache();
+              showToast(lang === 'bn' ? 'অফলাইন ক্যাশ মুছে ফেলা হয়েছে।' : 'Offline cache cleared.', 'info');
+            }}
+          >
+            {lang === 'bn' ? 'ক্যাশ পরিষ্কার' : 'Clear Cache'}
+          </GlassButton>
+        </div>
       </GlassCard>
 
       {/* Preferences: Language & Theme */}
@@ -250,7 +367,7 @@ export function ProfilePage() {
         </div>
 
         <p className="text-xs text-ink-muted">
-          {t('app.name')} • {t('app.tagline')} • {t('profile.appVersion')}
+          {t('app.name')} • {t('app.tagline')} • v1.0 (Phases 1–5)
         </p>
       </GlassCard>
     </div>

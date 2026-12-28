@@ -1,11 +1,14 @@
 import { NavLink } from 'react-router-dom';
 import {
   BarChart3,
+  Bell,
   BookOpen,
   ClipboardCheck,
   Home,
   Palette,
+  ShieldCheck,
   UserCircle,
+  Wrench,
 } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { cn } from '../../lib/cn';
@@ -21,7 +24,14 @@ const PRIMARY_ITEMS = [
 ] as const;
 
 export function SidebarNav() {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
+
+  const secondaryItems = [
+    { to: '/tools', label: lang === 'bn' ? 'টুলস ও ফ্ল্যাশকার্ড' : 'Study Tools', icon: Wrench },
+    { to: '/notices', label: lang === 'bn' ? 'নোটিশ বোর্ড' : 'Notices', icon: Bell },
+    { to: '/admin', label: lang === 'bn' ? 'অ্যাডমিন প্যানেল' : 'Admin Panel', icon: ShieldCheck },
+    { to: '/design-system', label: t('nav.designSystem'), icon: Palette },
+  ] as const;
 
   return (
     <aside
@@ -68,39 +78,44 @@ export function SidebarNav() {
           </NavLink>
         ))}
 
-        <div className="my-3 border-t border-line-subtle pt-3">
-          <NavLink
-            to="/design-system"
-            className={({ isActive }) =>
-              cn(
-                'flex min-h-10 items-center gap-3 rounded-full px-4 py-2 text-sm font-medium transition-all duration-150',
-                isActive
-                  ? 'glass-chip-accent font-semibold shadow-sm'
-                  : 'border border-transparent text-ink-muted hover:bg-surface-hover hover:text-ink',
-              )
-            }
-          >
-            {({ isActive }) => (
-              <>
-                <Palette
-                  className={cn(
-                    'h-4 w-4 shrink-0',
-                    isActive ? 'text-[#2B1D21]' : 'text-brand-secondary',
-                  )}
-                  aria-hidden="true"
-                />
-                <span>{t('nav.designSystem')}</span>
-              </>
-            )}
-          </NavLink>
+        <div className="my-3 space-y-1 border-t border-line-subtle pt-3">
+          {secondaryItems.map(({ to, label, icon: Icon }) => (
+            <NavLink
+              key={to}
+              to={to}
+              className={({ isActive }) =>
+                cn(
+                  'flex min-h-10 items-center gap-3 rounded-full px-4 py-2 text-sm font-medium transition-all duration-150',
+                  isActive
+                    ? 'glass-chip-accent font-semibold shadow-sm'
+                    : 'border border-transparent text-ink-muted hover:bg-surface-hover hover:text-ink',
+                )
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <Icon
+                    className={cn(
+                      'h-4 w-4 shrink-0',
+                      isActive ? 'text-[#2B1D21]' : 'text-brand-secondary',
+                    )}
+                    aria-hidden="true"
+                  />
+                  <span>{label}</span>
+                </>
+              )}
+            </NavLink>
+          ))}
         </div>
       </nav>
 
       <div className="shrink-0 border-t border-line-subtle p-4">
         <div className="glass-compact p-3">
           <div className="flex items-center justify-between gap-2">
-            <Badge variant="accent">{t('app.phaseBadge')}</Badge>
-            <span className="text-[11px] font-medium text-ink-muted">v0.1.0</span>
+            <Badge variant="accent">v1.0</Badge>
+            <span className="text-[11px] font-medium text-ink-muted">
+              {lang === 'bn' ? 'পর্ব ১–৫' : 'Phases 1–5'}
+            </span>
           </div>
           <p className="mt-2 text-xs text-ink-muted">{t('app.tagline')}</p>
         </div>

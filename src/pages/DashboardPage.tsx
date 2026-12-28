@@ -1,22 +1,28 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
-  AlertTriangle,
   Award,
+  Bell,
+  BookOpen,
   BookOpenCheck,
   CheckSquare,
+  ClipboardCheck,
   Flame,
   FlaskConical,
+  ShieldCheck,
   Target,
+  Wrench,
 } from 'lucide-react';
-import type { DashboardSnapshot, TaskPriority } from '../types/domain';
+import type { DailyTask, TaskPriority } from '../types/domain';
 import { useAuth } from '../auth/AuthContext';
 import { useLanguage } from '../i18n/LanguageContext';
+import { usePlatformData } from '../data/platformStore';
 import { createDashboardRepository } from '../data/repositories';
+import { SAMPLE_STREAK } from '../data/sampleSeed';
 import { formatNumber, formatPercent } from '../lib/format';
 import { GlassCard } from '../components/ui/GlassCard';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { Skeleton } from '../components/ui/Skeleton';
-import { EmptyState } from '../components/ui/EmptyState';
 import { useToast } from '../components/ui/Toast';
 import { ExamCountdownCard } from '../components/dashboard/ExamCountdownCard';
 import { ExamStructureCard } from '../components/dashboard/ExamStructureCard';
@@ -36,49 +42,37 @@ export function DashboardPage() {
   const { user, updateProfile } = useAuth();
   const { lang, t } = useLanguage();
   const { showToast } = useToast();
+  const { stages, subjects, derivedSubjectProgress, attempts, notices } = usePlatformData();
 
-  const [snapshot, setSnapshot] = useState<DashboardSnapshot | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [tasks, setTasks] = useState<DailyTask[]>([]);
+  const [loadingTasks, setLoadingTasks] = useState(true);
 
   const repository = useMemo(
     () => createDashboardRepository(Boolean(user?.isDemo)),
     [user?.isDemo],
   );
 
-  const loadSnapshot = useCallback(async () => {
-    if (!user) return;
-    setLoading(true);
-    setError(null);
-    try {
-      const data = await repository.getDashboardSnapshot(user.id);
-      setSnapshot(data);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t('dash.loadErrorDesc'));
-    } finally {
-      setLoading(false);
-    }
-  }, [repository, user, t]);
-
   useEffect(() => {
-    void loadSnapshot();
-  }, [loadSnapshot]);
+    let active = true;
+    async function load() {
+      if (!user) return;
+      try {
+        const snap = await repository.getDashboardSnapshot(user.id);
+        if (active) setTasks(snap.tasks);
+      } finally {
+        if (active) setLoadingTasks(false);
+      }
+    }
+    void load();
+    return () => {
+      active = false;
+    };
+  }, [repository, user]);
 
   const metrics = useMemo(() => {
-    if (!snapshot) {
-      return {
-        completedTopics: 0,
-        totalTopics: 0,
-        overallPct: 0,
-        avgScorePct: 0,
-        tasksDone: 0,
-        tasksTotal: 0,
-      };
-    }
-
     let completedTopics = 0;
     let totalTopics = 0;
-    for (const p of snapshot.progress) {
+    for (const p of derivedSubjectProgress) {
       completedTopics += p.completedTopics;
       totalTopics += p.totalTopics;
     }
@@ -86,7 +80,7 @@ export function DashboardPage() {
 
     let pctSum = 0;
     let validAttempts = 0;
-    for (const attempt of snapshot.attempts) {
+    for (const attempt of attempts) {
       if (attempt.maxScore > 0) {
         pctSum += (attempt.score / attempt.maxScore) * 100;
         validAttempts += 1;
@@ -95,7 +89,7 @@ export function DashboardPage() {
     const avgScorePct = validAttempts > 0 ? pctSum / validAttempts : 0;
 
     let tasksDone = 0;
-    for (const task of snapshot.tasks) {
+    for (const task of tasks) {
       if (task.isCompleted) tasksDone += 1;
     }
 
@@ -105,18 +99,16 @@ export function DashboardPage() {
       overallPct,
       avgScorePct,
       tasksDone,
-      tasksTotal: snapshot.tasks.length,
+      tasksTotal: tasks.length,
     };
-  }, [snapshot]);
+  }, [derivedSubjectProgress, attempts, tasks]);
 
   const handleCreateTask = useCallback(
     async (input: { title: string; subjectId: string | null; priority: TaskPriority }) => {
       if (!user) return;
       try {
         const created = await repository.createTask(user.id, input);
-        setSnapshot((prev) =>
-          prev ? { ...prev, tasks: [created, ...prev.tasks] } : prev,
-        );
+        setTasks((prev) => [created, ...prev]);
         showToast(t('tasks.addedToast'), 'success');
       } catch (err) {
         showToast(err instanceof Error ? err.message : t('dash.loadErrorTitle'), 'error');
@@ -130,14 +122,7 @@ export function DashboardPage() {
       if (!user) return;
       try {
         const updated = await repository.toggleTask(user.id, taskId, isCompleted);
-        setSnapshot((prev) =>
-          prev
-            ? {
-                ...prev,
-                tasks: prev.tasks.map((item) => (item.id === taskId ? updated : item)),
-              }
-            : prev,
-        );
+        setTasks((prev) => prev.map((item) => (item.id === taskId ? updated : item)));
       } catch (err) {
         showToast(err instanceof Error ? err.message : t('dash.loadErrorTitle'), 'error');
       }
@@ -150,11 +135,7 @@ export function DashboardPage() {
       if (!user) return;
       try {
         await repository.deleteTask(user.id, taskId);
-        setSnapshot((prev) =>
-          prev
-            ? { ...prev, tasks: prev.tasks.filter((item) => item.id !== taskId) }
-            : prev,
-        );
+        setTasks((prev) => prev.filter((item) => item.id !== taskId));
         showToast(t('tasks.deletedToast'), 'info');
       } catch (err) {
         showToast(err instanceof Error ? err.message : t('dash.loadErrorTitle'), 'error');
@@ -176,38 +157,21 @@ export function DashboardPage() {
     [updateProfile, user, showToast, t],
   );
 
-  if (loading) {
-    return (
-      <div className="space-y-5" aria-busy="true" aria-label={t('app.loading')}>
-        <Skeleton className="h-24 w-full" />
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <Skeleton className="h-28" />
-          <Skeleton className="h-28" />
-          <Skeleton className="h-28" />
-          <Skeleton className="h-28" />
-        </div>
-        <Skeleton className="h-44 w-full" />
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <Skeleton className="h-80" />
-          <Skeleton className="h-80" />
-        </div>
-      </div>
-    );
-  }
-
-  if (error || !snapshot) {
-    return (
-      <EmptyState
-        icon={<AlertTriangle className="h-6 w-6 text-danger" aria-hidden="true" />}
-        title={t('dash.loadErrorTitle')}
-        description={error ?? t('dash.loadErrorDesc')}
-        actionLabel={t('app.retry')}
-        onAction={() => void loadSnapshot()}
-      />
-    );
-  }
+  const usesSampleData =
+    Boolean(user?.isDemo) ||
+    notices.some((n) => n.isSample) ||
+    attempts.some((a) => a.isSample);
 
   const displayName = user?.fullName?.trim() || t('dash.defaultName');
+
+  const quickLinks = [
+    { to: '/study?tab=syllabus', label: lang === 'bn' ? 'সিলেবাস' : 'Syllabus', icon: BookOpenCheck },
+    { to: '/study?tab=questions', label: lang === 'bn' ? 'প্রশ্নব্যাংক' : 'Q-Bank', icon: BookOpen },
+    { to: '/test?tab=model', label: lang === 'bn' ? 'মডেল টেস্ট' : 'Model Test', icon: ClipboardCheck },
+    { to: '/tools', label: lang === 'bn' ? 'টুলস ও ফ্ল্যাশকার্ড' : 'Tools', icon: Wrench },
+    { to: '/notices', label: lang === 'bn' ? 'নোটিশ' : 'Notices', icon: Bell },
+    { to: '/admin', label: lang === 'bn' ? 'অ্যাডমিন' : 'Admin', icon: ShieldCheck },
+  ];
 
   return (
     <div className="space-y-6 animate-fade-in-up">
@@ -219,8 +183,22 @@ export function DashboardPage() {
         <p className="text-sm text-ink-muted">{t('dash.subtitle')}</p>
       </div>
 
+      {/* Quick Navigation Shortcut Pills (great on mobile where sidebar is hidden) */}
+      <div className="flex gap-2 overflow-x-auto pb-1">
+        {quickLinks.map(({ to, label, icon: Icon }) => (
+          <Link
+            key={to}
+            to={to}
+            className="glass-btn-secondary inline-flex shrink-0 items-center gap-1.5 px-3.5 py-2 text-xs font-semibold transition-all duration-150 hover:-translate-y-0.5 active:scale-[0.97]"
+          >
+            <Icon className="h-3.5 w-3.5 text-[#A65F70]" aria-hidden="true" />
+            <span>{label}</span>
+          </Link>
+        ))}
+      </div>
+
       {/* Clear Sample Data notice */}
-      {snapshot.usesSampleData ? (
+      {usesSampleData ? (
         <div
           role="note"
           className="flex items-start gap-3 rounded-[20px] border border-warning/35 bg-warning-bg px-4 py-3 text-warning shadow-sm"
@@ -228,7 +206,11 @@ export function DashboardPage() {
           <FlaskConical className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
           <div className="text-xs sm:text-sm">
             <p className="font-bold">{t('dash.sampleBannerTitle')}</p>
-            <p className="mt-0.5 opacity-95">{t('dash.sampleBannerDesc')}</p>
+            <p className="mt-0.5 opacity-95">
+              {lang === 'bn'
+                ? 'প্রদর্শিত নমুনা প্রশ্ন, স্কোর ও নোটিশ কেবল প্রদর্শনের জন্য। কোনো কাল্পনিক তারিখ বা পাইরেটেড বই ব্যবহৃত হয়নি।'
+                : 'Sample questions, scores, and notices are clearly labeled. No invented dates or pirated books are included.'}
+            </p>
           </div>
         </div>
       ) : null}
@@ -273,7 +255,7 @@ export function DashboardPage() {
           </p>
           <p className="text-xs text-ink-muted">
             {t('dash.statTestsTaken')}:{' '}
-            <strong className="text-ink">{formatNumber(snapshot.attempts.length, lang)}</strong>
+            <strong className="text-ink">{formatNumber(attempts.length, lang)}</strong>
           </p>
         </GlassCard>
 
@@ -298,41 +280,45 @@ export function DashboardPage() {
             <Flame className="h-4 w-4 shrink-0 text-[#A65F70]" aria-hidden="true" />
           </div>
           <p className="text-2xl font-bold text-heading tabular-nums">
-            {formatNumber(snapshot.streak.currentStreak, lang)}{' '}
+            {formatNumber(SAMPLE_STREAK.currentStreak, lang)}{' '}
             <span className="text-sm font-medium text-ink-muted">{t('dash.daysUnit')}</span>
           </p>
           <p className="inline-flex items-center gap-1 text-xs text-ink-muted">
             <Award className="h-3.5 w-3.5 text-[#A65F70]" aria-hidden="true" />
-            {t('dash.bestStreak')}: {formatNumber(snapshot.streak.longestStreak, lang)}{' '}
+            {t('dash.bestStreak')}: {formatNumber(SAMPLE_STREAK.longestStreak, lang)}{' '}
             {t('dash.daysUnit')}
           </p>
         </GlassCard>
       </section>
 
-      {/* Dynamic DB-driven Exam Structure (Preliminary 200 / Written 900 / Viva 100) */}
-      <ExamStructureCard stages={snapshot.stages} />
+      {/* Dynamic DB-driven Exam Structure */}
+      <ExamStructureCard stages={stages} />
 
       {/* Score Trend + Today's Tasks */}
       <section className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <ScoreTrendChart attempts={snapshot.attempts} />
+          <ScoreTrendChart attempts={attempts} />
         </div>
         <div className="lg:col-span-6">
-          <DailyTasksCard
-            tasks={snapshot.tasks}
-            subjects={snapshot.subjects}
-            onCreateTask={handleCreateTask}
-            onToggleTask={handleToggleTask}
-            onDeleteTask={handleDeleteTask}
-          />
+          {loadingTasks ? (
+            <Skeleton className="h-80 w-full" />
+          ) : (
+            <DailyTasksCard
+              tasks={tasks}
+              subjects={subjects}
+              onCreateTask={handleCreateTask}
+              onToggleTask={handleToggleTask}
+              onDeleteTask={handleDeleteTask}
+            />
+          )}
         </div>
       </section>
 
-      {/* Subject-wise progress (all 10 Preliminary subjects from DB) */}
-      <SubjectProgressList subjects={snapshot.subjects} progress={snapshot.progress} />
+      {/* Subject-wise progress synced with Syllabus checkboxes */}
+      <SubjectProgressList subjects={subjects} progress={derivedSubjectProgress} />
 
       {/* Notices & Official PSC Source Links */}
-      <NoticesPreviewCard notices={snapshot.notices} />
+      <NoticesPreviewCard notices={notices} />
     </div>
   );
 }
