@@ -18,8 +18,9 @@ import { useTheme } from '../theme/ThemeContext';
 import type { TranslationKey } from '../i18n/translations';
 import { forgotPasswordSchema, signInSchema, signUpSchema } from '../lib/validation';
 import { AppLogo } from '../components/brand/AppLogo';
-import { Button } from '../components/ui/Button';
-import { Card } from '../components/ui/Card';
+import { GlowBackdrop } from '../components/layout/GlowBackdrop';
+import { GlassButton } from '../components/ui/GlassButton';
+import { GlassCard } from '../components/ui/GlassCard';
 import { Input } from '../components/ui/Input';
 import { Tabs } from '../components/ui/Tabs';
 import { Badge } from '../components/ui/Badge';
@@ -141,22 +142,24 @@ export function AuthPage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-canvas text-ink">
+    <div className="relative flex min-h-dvh flex-col text-ink">
+      <GlowBackdrop />
+
       {/* Top utility bar */}
       <header className="flex items-center justify-end gap-2 px-4 py-3 sm:px-6 pt-safe">
-        <button
-          type="button"
+        <GlassButton
+          variant="secondary"
+          size="sm"
           onClick={toggleLang}
-          className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-heading transition-colors hover:bg-brand-accent-soft sm:text-sm"
+          leftIcon={<Globe className="h-4 w-4" aria-hidden="true" />}
         >
-          <Globe className="h-4 w-4" aria-hidden="true" />
-          <span>{t('app.langToggle')}</span>
-        </button>
+          {t('app.langToggle')}
+        </GlassButton>
         <button
           type="button"
           onClick={toggleTheme}
           aria-label={theme === 'light' ? t('app.themeToDark') : t('app.themeToLight')}
-          className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-line bg-surface text-heading transition-colors hover:bg-brand-accent-soft"
+          className="glass-btn-secondary inline-flex h-9 w-9 cursor-pointer items-center justify-center transition-all duration-150 hover:-translate-y-0.5 active:scale-[0.97]"
         >
           {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
         </button>
@@ -164,25 +167,35 @@ export function AuthPage() {
 
       <main className="mx-auto flex w-full max-w-5xl flex-1 items-center px-4 pt-2 pb-10 sm:px-6">
         <div className="grid w-full grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
-          {/* Brand panel */}
-          <section className="relative flex flex-col justify-between overflow-hidden rounded-3xl bg-[#713B4B] p-6 text-white shadow-xl sm:p-8 lg:col-span-5">
+          {/* Frosted Burgundy Brand Panel */}
+          <GlassCard
+            variant="tinted"
+            padding="lg"
+            className="relative flex flex-col justify-between overflow-hidden rounded-[24px] p-6 sm:p-8 lg:col-span-5"
+          >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-[#A65F70]/35 blur-3xl"
+              className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full"
+              style={{
+                background: 'radial-gradient(circle, rgba(221,174,173,0.34) 0%, transparent 70%)',
+              }}
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-[#DDAEAD]/20 blur-3xl"
+              className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full"
+              style={{
+                background: 'radial-gradient(circle, rgba(166,95,112,0.45) 0%, transparent 70%)',
+              }}
             />
 
             <div className="relative">
               <div className="flex items-center gap-3.5">
-                <div className="rounded-2xl border border-[#DDAEAD]/40 bg-white/10 p-1.5">
+                <div className="rounded-2xl border border-[#DDAEAD]/45 bg-white/12 p-1.5">
                   <AppLogo size={52} />
                 </div>
                 <div>
                   <h1 className="text-2xl font-bold leading-tight text-white">{t('app.name')}</h1>
-                  <p className="text-xs font-medium text-[#F7EEE5]/85">{t('app.nameEn')}</p>
+                  <p className="text-xs font-medium text-[#F7EEE5]/90">{t('app.nameEn')}</p>
                 </div>
               </div>
 
@@ -193,7 +206,7 @@ export function AuthPage() {
               <h2 className="mt-5 text-2xl font-bold leading-snug text-white sm:text-3xl">
                 {t('auth.welcomeTitle')}
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#F7EEE5]/90">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#F7EEE5]/92">
                 {t('auth.welcomeSubtitle')}
               </p>
 
@@ -210,19 +223,19 @@ export function AuthPage() {
               </ul>
             </div>
 
-            <div className="relative mt-8 hidden border-t border-white/15 pt-4 text-xs text-[#F7EEE5]/80 lg:block">
+            <div className="relative mt-8 hidden border-t border-white/18 pt-4 text-xs text-[#F7EEE5]/82 lg:block">
               {t('app.name')} • {t('app.phaseBadge')} • {t('app.tagline')}
             </div>
-          </section>
+          </GlassCard>
 
-          {/* Auth form card */}
-          <Card padding="lg" elevated className="flex flex-col justify-center lg:col-span-7">
+          {/* Glass Auth form card */}
+          <GlassCard padding="lg" className="flex flex-col justify-center lg:col-span-7">
             {mode === 'forgot' ? (
               <div className="mb-5">
                 <button
                   type="button"
                   onClick={() => switchMode('signin')}
-                  className="mb-3 inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-brand-secondary-text hover:underline"
+                  className="mb-3 inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-brand-secondary-text hover:underline"
                 >
                   <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   {t('auth.backToSignIn')}
@@ -234,7 +247,7 @@ export function AuthPage() {
               <div className="mb-6">
                 <Tabs
                   fullWidth
-                  ariaLabel="Authentication mode"
+                  ariaLabel={lang === 'bn' ? 'প্রবেশের ধরন' : 'Authentication mode'}
                   value={mode}
                   onChange={switchMode}
                   items={[
@@ -248,7 +261,7 @@ export function AuthPage() {
             {bannerError ? (
               <div
                 role="alert"
-                className="mb-4 rounded-xl border border-danger/30 bg-danger-bg px-3.5 py-2.5 text-sm font-medium text-danger"
+                className="mb-4 rounded-2xl border border-danger/30 bg-danger-bg px-3.5 py-2.5 text-sm font-medium text-danger"
               >
                 {bannerError}
               </div>
@@ -257,7 +270,7 @@ export function AuthPage() {
             {bannerSuccess ? (
               <div
                 role="status"
-                className="mb-4 rounded-xl border border-success/30 bg-success-bg px-3.5 py-2.5 text-sm font-medium text-success"
+                className="mb-4 rounded-2xl border border-success/30 bg-success-bg px-3.5 py-2.5 text-sm font-medium text-success"
               >
                 {bannerSuccess}
               </div>
@@ -266,6 +279,8 @@ export function AuthPage() {
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
               {mode === 'signup' ? (
                 <Input
+                  id="auth-fullname"
+                  name="fullName"
                   label={t('auth.fullName')}
                   placeholder={t('auth.fullNamePlaceholder')}
                   value={fullName}
@@ -277,6 +292,8 @@ export function AuthPage() {
               ) : null}
 
               <Input
+                id="auth-email"
+                name="email"
                 label={t('auth.email')}
                 type="email"
                 placeholder={t('auth.emailPlaceholder')}
@@ -289,6 +306,8 @@ export function AuthPage() {
 
               {mode !== 'forgot' ? (
                 <Input
+                  id="auth-password"
+                  name="password"
                   label={t('auth.password')}
                   type={showPassword ? 'text' : 'password'}
                   placeholder={t('auth.passwordPlaceholder')}
@@ -302,8 +321,16 @@ export function AuthPage() {
                     <button
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
-                      aria-label={showPassword ? 'Hide password' : 'Show password'}
-                      className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-ink-muted hover:bg-surface-hover hover:text-ink"
+                      aria-label={
+                        lang === 'bn'
+                          ? showPassword
+                            ? 'পাসওয়ার্ড লুকান'
+                            : 'পাসওয়ার্ড দেখুন'
+                          : showPassword
+                            ? 'Hide password'
+                            : 'Show password'
+                      }
+                      className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-ink-muted hover:bg-surface-hover hover:text-ink"
                     >
                       {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
@@ -314,6 +341,8 @@ export function AuthPage() {
               {mode === 'signup' ? (
                 <>
                   <Input
+                    id="auth-confirm-password"
+                    name="confirmPassword"
                     label={t('auth.confirmPassword')}
                     type={showPassword ? 'text' : 'password'}
                     value={confirmPassword}
@@ -325,6 +354,8 @@ export function AuthPage() {
                     }
                   />
                   <Input
+                    id="auth-target-bcs"
+                    name="targetBcsLabel"
                     label={t('auth.targetBcs')}
                     placeholder={t('auth.targetBcsPlaceholder')}
                     value={targetBcsLabel}
@@ -346,13 +377,13 @@ export function AuthPage() {
                 </div>
               ) : null}
 
-              <Button type="submit" fullWidth size="lg" loading={submitting}>
+              <GlassButton type="submit" variant="primary" fullWidth size="lg" loading={submitting}>
                 {mode === 'signin'
                   ? t('auth.signInBtn')
                   : mode === 'signup'
                     ? t('auth.signUpBtn')
                     : t('auth.sendResetBtn')}
-              </Button>
+              </GlassButton>
             </form>
 
             <div className="my-5 flex items-center gap-3 text-xs text-ink-muted">
@@ -362,20 +393,20 @@ export function AuthPage() {
             </div>
 
             <div className="space-y-2.5">
-              <Button
-                variant="accent"
+              <GlassButton
+                variant="secondary"
                 fullWidth
                 size="md"
                 onClick={enterDemoMode}
-                leftIcon={<Sparkles className="h-4 w-4" aria-hidden="true" />}
+                leftIcon={<Sparkles className="h-4 w-4 text-brand-secondary" aria-hidden="true" />}
               >
                 {t('auth.demoBtn')}
-              </Button>
+              </GlassButton>
               <p className="text-center text-xs leading-relaxed text-ink-muted">
                 {isSupabaseConfigured ? t('auth.demoNoteConfigured') : t('auth.demoNote')}
               </p>
             </div>
-          </Card>
+          </GlassCard>
         </div>
       </main>
     </div>

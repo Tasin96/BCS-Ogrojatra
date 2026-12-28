@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import type { ExamSubject, SubjectProgress } from '../../types/domain';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { formatNumber, formatPercent } from '../../lib/format';
-import { Card } from '../ui/Card';
+import { GlassCard } from '../ui/GlassCard';
 import { Badge } from '../ui/Badge';
 import { ProgressBar } from '../ui/ProgressBar';
 
@@ -31,13 +31,13 @@ export function SubjectProgressList({ subjects, progress }: SubjectProgressListP
   );
 
   return (
-    <Card>
+    <GlassCard>
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-bold text-heading">{t('dash.subjectProgressTitle')}</h2>
           <p className="text-xs text-ink-muted sm:text-sm">{t('dash.subjectProgressSubtitle')}</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <Badge variant="accent">
             {t('dash.totalMarksSum')}: {formatNumber(totalMarks, lang)}
           </Badge>
@@ -51,6 +51,7 @@ export function SubjectProgressList({ subjects, progress }: SubjectProgressListP
         </div>
       </div>
 
+      {/* Uses lightweight compact variant (no blur) inside long lists for smooth Android scrolling */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {subjects.map((subject) => {
           const item = progressMap.get(subject.id);
@@ -60,13 +61,15 @@ export function SubjectProgressList({ subjects, progress }: SubjectProgressListP
           const name = lang === 'bn' ? subject.nameBn : subject.nameEn;
 
           return (
-            <div
+            <GlassCard
               key={subject.id}
-              className="rounded-xl border border-line-subtle bg-surface-elevated p-3.5 transition-colors hover:border-line"
+              variant="compact"
+              padding="sm"
+              className="transition-colors hover:border-line"
             >
               <div className="flex items-start justify-between gap-2">
-                <h3 className="text-sm font-semibold text-ink leading-snug">{name}</h3>
-                <Badge variant="soft" className="shrink-0">
+                <h3 className="text-sm font-semibold leading-snug text-ink">{name}</h3>
+                <Badge variant="accent" className="shrink-0">
                   {formatNumber(subject.marks, lang)} {t('dash.marksBadge')}
                 </Badge>
               </div>
@@ -81,15 +84,15 @@ export function SubjectProgressList({ subjects, progress }: SubjectProgressListP
                   {t('dash.statTopicsDone')} ({formatPercent(pct, lang)})
                 </span>
                 {item?.accuracyPct !== null && item?.accuracyPct !== undefined ? (
-                  <span className="font-medium text-brand-secondary-text">
+                  <span className="font-semibold text-brand-secondary-text">
                     {t('dash.accuracyLabel')}: {formatPercent(item.accuracyPct, lang)}
                   </span>
                 ) : null}
               </div>
-            </div>
+            </GlassCard>
           );
         })}
       </div>
-    </Card>
+    </GlassCard>
   );
 }

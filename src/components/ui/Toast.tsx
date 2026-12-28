@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
 import { cn } from '../../lib/cn';
+import { useLanguage } from '../../i18n/LanguageContext';
 
 type ToastTone = 'success' | 'error' | 'info';
 
@@ -19,10 +20,11 @@ const ToastContext = createContext<ToastContextValue | null>(null);
 const TONE_CLASSES: Record<ToastTone, string> = {
   success: 'border-success/35 bg-success-bg text-success',
   error: 'border-danger/35 bg-danger-bg text-danger',
-  info: 'border-line bg-surface text-ink',
+  info: 'glass-modal text-ink',
 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
+  const { lang } = useLanguage();
   const [items, setItems] = useState<ToastItem[]>([]);
 
   const dismiss = useCallback((id: string) => {
@@ -53,7 +55,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             key={item.id}
             role="status"
             className={cn(
-              'pointer-events-auto flex w-full max-w-sm items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm font-medium shadow-lg animate-fade-in-up',
+              'pointer-events-auto flex w-full max-w-sm items-center gap-2.5 rounded-2xl border px-3.5 py-2.5 text-sm font-medium shadow-lg animate-fade-in-up',
               TONE_CLASSES[item.tone],
             )}
           >
@@ -67,9 +69,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             <span className="flex-1">{item.message}</span>
             <button
               type="button"
-              aria-label="Dismiss notification"
+              aria-label={lang === 'bn' ? 'বার্তা বন্ধ করুন' : 'Dismiss notification'}
               onClick={() => dismiss(item.id)}
-              className="cursor-pointer rounded p-0.5 opacity-80 hover:opacity-100"
+              className="cursor-pointer rounded-full p-0.5 opacity-80 hover:opacity-100"
             >
               <X className="h-4 w-4" />
             </button>

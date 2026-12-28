@@ -2,8 +2,8 @@ import { useState, type FormEvent } from 'react';
 import { CalendarClock, Edit3 } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { computeExamCountdown, formatNumber, formatShortDate } from '../../lib/format';
-import { Card } from '../ui/Card';
-import { Button } from '../ui/Button';
+import { GlassCard } from '../ui/GlassCard';
+import { GlassButton } from '../ui/GlassButton';
 import { Modal } from '../ui/Modal';
 import { Input } from '../ui/Input';
 
@@ -55,25 +55,28 @@ export function ExamCountdownCard({
 
   return (
     <>
-      <Card className="relative overflow-hidden border-line/60 bg-gradient-to-br from-[#713B4B] to-[#562938] text-white">
+      <GlassCard variant="tinted" className="relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-10 -right-10 h-36 w-36 rounded-full bg-[#DDAEAD]/20 blur-2xl"
+          className="pointer-events-none absolute -top-12 -right-12 h-40 w-40 rounded-full"
+          style={{
+            background: 'radial-gradient(circle, rgba(221,174,173,0.34) 0%, transparent 70%)',
+          }}
         />
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/15 text-[#DDAEAD]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/14 text-[#DDAEAD]">
               <CalendarClock className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-xs font-semibold tracking-wide text-[#F7EEE5]/85 uppercase">
+              <p className="text-xs font-semibold tracking-wide text-[#F7EEE5]/88 uppercase">
                 {t('dash.countdownTitle')}
                 {targetBcsLabel ? ` • ${targetBcsLabel}` : ''}
               </p>
               {countdown.status === 'unset' ? (
                 <>
                   <p className="mt-1 text-lg font-bold text-white">{t('dash.countdownUnset')}</p>
-                  <p className="mt-0.5 text-xs text-[#F7EEE5]/85">{t('dash.countdownUnsetHint')}</p>
+                  <p className="mt-0.5 text-xs text-[#F7EEE5]/88">{t('dash.countdownUnsetHint')}</p>
                 </>
               ) : countdown.status === 'upcoming' ? (
                 <div className="mt-1 flex flex-wrap items-baseline gap-2">
@@ -83,7 +86,7 @@ export function ExamCountdownCard({
                   <span className="text-sm font-medium text-[#DDAEAD]">
                     {t('dash.countdownDaysLeft')}
                   </span>
-                  <span className="text-xs text-[#F7EEE5]/80">
+                  <span className="text-xs text-[#F7EEE5]/85">
                     ({formatShortDate(targetExamDate, lang)})
                   </span>
                 </div>
@@ -100,17 +103,17 @@ export function ExamCountdownCard({
             </div>
           </div>
 
-          <Button
+          <GlassButton
             variant="accent"
             size="sm"
             onClick={openEditor}
             leftIcon={<Edit3 className="h-4 w-4" aria-hidden="true" />}
-            className="self-start sm:self-center shrink-0"
+            className="shrink-0 self-start sm:self-center"
           >
             {t('dash.countdownSetBtn')}
-          </Button>
+          </GlassButton>
         </div>
-      </Card>
+      </GlassCard>
 
       <Modal
         open={modalOpen}
@@ -120,6 +123,8 @@ export function ExamCountdownCard({
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           <Input
+            id="countdown-label"
+            name="targetBcsLabel"
             label={t('dash.countdownLabelField')}
             placeholder={t('auth.targetBcsPlaceholder')}
             value={labelDraft}
@@ -127,6 +132,8 @@ export function ExamCountdownCard({
             maxLength={60}
           />
           <Input
+            id="countdown-date"
+            name="targetExamDate"
             label={t('dash.countdownDateField')}
             type="date"
             value={dateDraft}
@@ -134,21 +141,17 @@ export function ExamCountdownCard({
             error={error ?? undefined}
           />
           <div className="flex justify-end gap-2 pt-2">
-            <Button variant="ghost" size="sm" onClick={() => setModalOpen(false)}>
+            <GlassButton variant="ghost" size="sm" onClick={() => setModalOpen(false)}>
               {t('app.cancel')}
-            </Button>
+            </GlassButton>
             {dateDraft ? (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setDateDraft('')}
-              >
+              <GlassButton variant="secondary" size="sm" onClick={() => setDateDraft('')}>
                 {t('profile.clearDate')}
-              </Button>
+              </GlassButton>
             ) : null}
-            <Button type="submit" variant="primary" size="sm" loading={saving}>
+            <GlassButton type="submit" variant="primary" size="sm" loading={saving}>
               {t('app.save')}
-            </Button>
+            </GlassButton>
           </div>
         </form>
       </Modal>

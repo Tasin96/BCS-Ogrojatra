@@ -16,8 +16,8 @@ import { useTheme } from '../theme/ThemeContext';
 import { updateProfileSchema } from '../lib/validation';
 import type { TranslationKey } from '../i18n/translations';
 import { LocalDemoRepository } from '../data/repositories/localDemoRepository';
-import { Card } from '../components/ui/Card';
-import { Button } from '../components/ui/Button';
+import { GlassCard } from '../components/ui/GlassCard';
+import { GlassButton } from '../components/ui/GlassButton';
 import { Input } from '../components/ui/Input';
 import { Badge } from '../components/ui/Badge';
 import { Tabs } from '../components/ui/Tabs';
@@ -94,9 +94,9 @@ export function ProfilePage() {
       </div>
 
       {/* Account header */}
-      <Card>
+      <GlassCard>
         <div className="flex flex-wrap items-center gap-4">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-brand-primary text-white">
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#713B4B]/92 text-white shadow-md">
             <UserCircle className="h-9 w-9" aria-hidden="true" />
           </div>
           <div className="min-w-0 flex-1">
@@ -112,13 +112,15 @@ export function ProfilePage() {
             <p className="truncate text-sm text-ink-muted">{user?.email}</p>
           </div>
         </div>
-      </Card>
+      </GlassCard>
 
       {/* Edit Account Form */}
-      <Card>
+      <GlassCard>
         <h2 className="mb-4 text-lg font-bold text-heading">{t('profile.accountSection')}</h2>
         <form onSubmit={handleSave} className="space-y-4">
           <Input
+            id="profile-fullname"
+            name="fullName"
             label={t('auth.fullName')}
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
@@ -126,6 +128,8 @@ export function ProfilePage() {
           />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Input
+              id="profile-target-bcs"
+              name="targetBcsLabel"
               label={t('auth.targetBcs')}
               placeholder={t('auth.targetBcsPlaceholder')}
               value={targetBcsLabel}
@@ -133,6 +137,8 @@ export function ProfilePage() {
               error={errors.targetBcsLabel ? t(errors.targetBcsLabel) : undefined}
             />
             <Input
+              id="profile-target-date"
+              name="targetExamDate"
               label={t('profile.targetDateLabel')}
               type="date"
               value={targetExamDate}
@@ -141,25 +147,25 @@ export function ProfilePage() {
             />
           </div>
           <div className="flex flex-wrap items-center gap-2 pt-1">
-            <Button type="submit" loading={saving}>
+            <GlassButton type="submit" loading={saving}>
               {t('app.save')}
-            </Button>
+            </GlassButton>
             {targetExamDate ? (
-              <Button variant="ghost" onClick={() => setTargetExamDate('')}>
+              <GlassButton variant="secondary" onClick={() => setTargetExamDate('')}>
                 {t('profile.clearDate')}
-              </Button>
+              </GlassButton>
             ) : null}
           </div>
         </form>
-      </Card>
+      </GlassCard>
 
       {/* Preferences: Language & Theme */}
-      <Card className="space-y-5">
+      <GlassCard className="space-y-5">
         <h2 className="text-lg font-bold text-heading">{t('profile.prefsSection')}</h2>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
-            <Globe className="mt-0.5 h-5 w-5 shrink-0 text-brand-secondary" aria-hidden="true" />
+            <Globe className="mt-0.5 h-5 w-5 shrink-0 text-[#A65F70]" aria-hidden="true" />
             <div>
               <p className="text-sm font-semibold text-ink">{t('profile.languageLabel')}</p>
               <p className="text-xs text-ink-muted">{t('profile.languageDesc')}</p>
@@ -176,12 +182,12 @@ export function ProfilePage() {
           />
         </div>
 
-        <div className="border-t border-line-subtle pt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-line-subtle pt-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
             {theme === 'dark' ? (
-              <Moon className="mt-0.5 h-5 w-5 shrink-0 text-brand-secondary" aria-hidden="true" />
+              <Moon className="mt-0.5 h-5 w-5 shrink-0 text-[#A65F70]" aria-hidden="true" />
             ) : (
-              <Sun className="mt-0.5 h-5 w-5 shrink-0 text-brand-secondary" aria-hidden="true" />
+              <Sun className="mt-0.5 h-5 w-5 shrink-0 text-[#A65F70]" aria-hidden="true" />
             )}
             <div>
               <p className="text-sm font-semibold text-ink">{t('profile.themeLabel')}</p>
@@ -198,12 +204,12 @@ export function ProfilePage() {
             ]}
           />
         </div>
-      </Card>
+      </GlassCard>
 
       {/* Data Source, Design System & Sign Out */}
-      <Card className="space-y-4">
+      <GlassCard className="space-y-4">
         <div className="flex items-start gap-3">
-          <Database className="mt-0.5 h-5 w-5 shrink-0 text-brand-secondary" aria-hidden="true" />
+          <Database className="mt-0.5 h-5 w-5 shrink-0 text-[#A65F70]" aria-hidden="true" />
           <div>
             <p className="text-sm font-semibold text-ink">{t('profile.connectionTitle')}</p>
             <p className="text-xs text-ink-muted">
@@ -216,23 +222,23 @@ export function ProfilePage() {
 
         <div className="flex flex-wrap gap-2 border-t border-line-subtle pt-4">
           <Link to="/design-system">
-            <Button variant="outline" size="sm" leftIcon={<Palette className="h-4 w-4" />}>
+            <GlassButton variant="secondary" size="sm" leftIcon={<Palette className="h-4 w-4" />}>
               {t('profile.designSystemBtn')}
-            </Button>
+            </GlassButton>
           </Link>
 
           {user?.isDemo ? (
-            <Button
+            <GlassButton
               variant="ghost"
               size="sm"
               onClick={handleResetDemo}
               leftIcon={<RotateCcw className="h-4 w-4" />}
             >
               {t('profile.resetDemoBtn')}
-            </Button>
+            </GlassButton>
           ) : null}
 
-          <Button
+          <GlassButton
             variant="danger"
             size="sm"
             onClick={() => void signOut()}
@@ -240,13 +246,13 @@ export function ProfilePage() {
             className="ml-auto"
           >
             {t('profile.signOutBtn')}
-          </Button>
+          </GlassButton>
         </div>
 
         <p className="text-xs text-ink-muted">
           {t('app.name')} • {t('app.tagline')} • {t('profile.appVersion')}
         </p>
-      </Card>
+      </GlassCard>
     </div>
   );
 }

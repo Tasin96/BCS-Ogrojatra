@@ -25,7 +25,7 @@ export function Modal({ open, onClose, title, closeLabel, children, className }:
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 backdrop-blur-[2px]"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
@@ -35,7 +35,7 @@ export function Modal({ open, onClose, title, closeLabel, children, className }:
         aria-modal="true"
         aria-labelledby="modal-title"
         className={cn(
-          'w-full max-w-md rounded-2xl border border-line-subtle bg-surface p-5 shadow-2xl animate-fade-in-up',
+          'glass-modal w-full max-w-md p-5 animate-fade-in-up',
           className,
         )}
       >
@@ -47,7 +47,7 @@ export function Modal({ open, onClose, title, closeLabel, children, className }:
             type="button"
             onClick={onClose}
             aria-label={closeLabel}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-ink-muted hover:bg-surface-hover hover:text-ink"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-surface-hover hover:text-ink"
           >
             <X className="h-5 w-5" />
           </button>

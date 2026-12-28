@@ -2,7 +2,7 @@ import { Award, Clock, ExternalLink, FileText, Mic } from 'lucide-react';
 import type { ExamStage } from '../../types/domain';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { formatNumber, formatShortDate } from '../../lib/format';
-import { Card } from '../ui/Card';
+import { GlassCard } from '../ui/GlassCard';
 import { Badge, SampleDataBadge } from '../ui/Badge';
 
 interface ExamStructureCardProps {
@@ -27,7 +27,7 @@ export function ExamStructureCard({ stages }: ExamStructureCardProps) {
         <p className="text-xs text-ink-muted sm:text-sm">{t('dash.examStructureSubtitle')}</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {stages.map((stage) => {
           const Icon = getStageIcon(stage.id);
           const stageName = lang === 'bn' ? stage.nameBn : stage.nameEn;
@@ -36,10 +36,10 @@ export function ExamStructureCard({ stages }: ExamStructureCardProps) {
             stage.durationMinutes !== null ? stage.durationMinutes / 60 : null;
 
           return (
-            <Card key={stage.id} padding="sm" className="flex flex-col justify-between gap-3">
+            <GlassCard key={stage.id} padding="sm" className="flex flex-col justify-between gap-3">
               <div>
                 <div className="flex items-start justify-between gap-2">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-accent-soft text-brand-secondary-text">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-white/60 bg-brand-accent-soft text-brand-secondary dark:border-white/15">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div className="flex flex-wrap justify-end gap-1.5">
@@ -65,7 +65,7 @@ export function ExamStructureCard({ stages }: ExamStructureCardProps) {
                     ) : null}
                     {hours !== null ? (
                       <Badge variant="soft">
-                        <Clock className="h-3 w-3" aria-hidden="true" />
+                        <Clock className="h-3 w-3 text-brand-secondary" aria-hidden="true" />
                         {formatNumber(hours, lang)} {t('dash.hoursLabel')}
                       </Badge>
                     ) : null}
@@ -88,7 +88,7 @@ export function ExamStructureCard({ stages }: ExamStructureCardProps) {
                         href={stage.sourceUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-0.5 font-medium text-brand-secondary-text hover:underline"
+                        className="inline-flex items-center gap-0.5 font-semibold text-brand-secondary-text hover:underline"
                       >
                         BPSC
                         <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -102,7 +102,7 @@ export function ExamStructureCard({ stages }: ExamStructureCardProps) {
                   </span>
                 </div>
               </div>
-            </Card>
+            </GlassCard>
           );
         })}
       </div>

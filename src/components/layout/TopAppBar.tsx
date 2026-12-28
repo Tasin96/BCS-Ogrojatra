@@ -26,11 +26,11 @@ export function TopAppBar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-white/10 bg-appbar text-on-appbar shadow-sm pt-safe">
+    <header className="glass-appbar sticky top-0 z-30 text-on-appbar pt-safe">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
           <div className="lg:hidden">
-            <AppLogo size={36} className="ring-1 ring-white/25 rounded-xl" />
+            <AppLogo size={36} className="rounded-xl ring-1 ring-white/25" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
@@ -43,7 +43,7 @@ export function TopAppBar() {
                 </Badge>
               ) : null}
             </div>
-            <p className="truncate text-xs text-[#F7EEE5]/85">{t('app.tagline')}</p>
+            <p className="truncate text-xs text-[#F7EEE5]/90">{t('app.tagline')}</p>
           </div>
         </div>
 
@@ -58,8 +58,8 @@ export function TopAppBar() {
           <button
             type="button"
             onClick={toggleLang}
-            aria-label={lang === 'bn' ? 'Switch language to English' : 'ভাষা বাংলায় পরিবর্তন করুন'}
-            className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-white/20 sm:text-sm"
+            aria-label={lang === 'bn' ? 'ভাষা ইংরেজিতে পরিবর্তন করুন' : 'Switch language to Bangla'}
+            className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border border-white/28 bg-white/12 px-3 py-1.5 text-xs font-semibold text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-white/22 active:scale-[0.97] sm:text-sm"
           >
             <Globe className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{t('app.langToggle')}</span>
@@ -70,7 +70,7 @@ export function TopAppBar() {
             onClick={toggleTheme}
             aria-label={theme === 'light' ? t('app.themeToDark') : t('app.themeToLight')}
             title={theme === 'light' ? t('app.themeToDark') : t('app.themeToLight')}
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-white/25 bg-white/10 text-white transition-colors hover:bg-white/20"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/28 bg-white/12 text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-white/22 active:scale-[0.97]"
           >
             {theme === 'light' ? (
               <Moon className="h-4 w-4" aria-hidden="true" />

@@ -13,7 +13,7 @@ import { useAuth } from '../auth/AuthContext';
 import { useLanguage } from '../i18n/LanguageContext';
 import { createDashboardRepository } from '../data/repositories';
 import { formatNumber, formatPercent } from '../lib/format';
-import { Card } from '../components/ui/Card';
+import { GlassCard } from '../components/ui/GlassCard';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { Skeleton } from '../components/ui/Skeleton';
 import { EmptyState } from '../components/ui/EmptyState';
@@ -223,12 +223,12 @@ export function DashboardPage() {
       {snapshot.usesSampleData ? (
         <div
           role="note"
-          className="flex items-start gap-3 rounded-2xl border border-warning/35 bg-warning-bg px-4 py-3 text-warning"
+          className="flex items-start gap-3 rounded-[20px] border border-warning/35 bg-warning-bg px-4 py-3 text-warning shadow-sm"
         >
           <FlaskConical className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
           <div className="text-xs sm:text-sm">
             <p className="font-bold">{t('dash.sampleBannerTitle')}</p>
-            <p className="mt-0.5 opacity-90">{t('dash.sampleBannerDesc')}</p>
+            <p className="mt-0.5 opacity-95">{t('dash.sampleBannerDesc')}</p>
           </div>
         </div>
       ) : null}
@@ -240,14 +240,14 @@ export function DashboardPage() {
         onSaveTarget={handleSaveTarget}
       />
 
-      {/* 4 KPI Stat Cards */}
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Card padding="sm" className="space-y-2">
+      {/* 4 Glass KPI Stat Cards */}
+      <section className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
+        <GlassCard padding="sm" className="space-y-2">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-medium text-ink-muted">
               {t('dash.statOverallProgress')}
             </span>
-            <BookOpenCheck className="h-4 w-4 shrink-0 text-brand-secondary" aria-hidden="true" />
+            <BookOpenCheck className="h-4 w-4 shrink-0 text-[#A65F70]" aria-hidden="true" />
           </div>
           <p className="text-2xl font-bold text-heading tabular-nums">
             {formatPercent(metrics.overallPct, lang)}
@@ -261,12 +261,12 @@ export function DashboardPage() {
             {formatNumber(metrics.completedTopics, lang)}/{formatNumber(metrics.totalTopics, lang)}{' '}
             {t('dash.statTopicsDone')}
           </p>
-        </Card>
+        </GlassCard>
 
-        <Card padding="sm" className="space-y-2">
+        <GlassCard padding="sm" className="space-y-2">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-medium text-ink-muted">{t('dash.statAvgScore')}</span>
-            <Target className="h-4 w-4 shrink-0 text-brand-secondary" aria-hidden="true" />
+            <Target className="h-4 w-4 shrink-0 text-[#A65F70]" aria-hidden="true" />
           </div>
           <p className="text-2xl font-bold text-heading tabular-nums">
             {formatPercent(metrics.avgScorePct, lang)}
@@ -275,12 +275,12 @@ export function DashboardPage() {
             {t('dash.statTestsTaken')}:{' '}
             <strong className="text-ink">{formatNumber(snapshot.attempts.length, lang)}</strong>
           </p>
-        </Card>
+        </GlassCard>
 
-        <Card padding="sm" className="space-y-2">
+        <GlassCard padding="sm" className="space-y-2">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-medium text-ink-muted">{t('dash.statTasksToday')}</span>
-            <CheckSquare className="h-4 w-4 shrink-0 text-brand-secondary" aria-hidden="true" />
+            <CheckSquare className="h-4 w-4 shrink-0 text-[#A65F70]" aria-hidden="true" />
           </div>
           <p className="text-2xl font-bold text-heading tabular-nums">
             {formatNumber(metrics.tasksDone, lang)}/{formatNumber(metrics.tasksTotal, lang)}
@@ -290,23 +290,23 @@ export function DashboardPage() {
             label={t('dash.statTasksToday')}
             size="sm"
           />
-        </Card>
+        </GlassCard>
 
-        <Card padding="sm" className="space-y-2">
+        <GlassCard padding="sm" className="space-y-2">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-medium text-ink-muted">{t('dash.statStreak')}</span>
-            <Flame className="h-4 w-4 shrink-0 text-brand-secondary" aria-hidden="true" />
+            <Flame className="h-4 w-4 shrink-0 text-[#A65F70]" aria-hidden="true" />
           </div>
           <p className="text-2xl font-bold text-heading tabular-nums">
             {formatNumber(snapshot.streak.currentStreak, lang)}{' '}
             <span className="text-sm font-medium text-ink-muted">{t('dash.daysUnit')}</span>
           </p>
           <p className="inline-flex items-center gap-1 text-xs text-ink-muted">
-            <Award className="h-3.5 w-3.5 text-brand-secondary" aria-hidden="true" />
+            <Award className="h-3.5 w-3.5 text-[#A65F70]" aria-hidden="true" />
             {t('dash.bestStreak')}: {formatNumber(snapshot.streak.longestStreak, lang)}{' '}
             {t('dash.daysUnit')}
           </p>
-        </Card>
+        </GlassCard>
       </section>
 
       {/* Dynamic DB-driven Exam Structure (Preliminary 200 / Written 900 / Viva 100) */}

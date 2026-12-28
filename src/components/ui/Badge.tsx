@@ -11,10 +11,10 @@ interface BadgeProps {
 }
 
 const BADGE_CLASSES: Record<BadgeVariant, string> = {
-  // Always dark text #2B1D21 on Accent #DDAEAD (8.25:1 contrast)
-  accent: 'bg-[#DDAEAD] text-[#2B1D21] border border-[#C99695]',
+  // Translucent #DDAEAD chip with WCAG AA dark text (#2B1D21)
+  accent: 'glass-chip-accent',
   soft: 'bg-brand-accent-soft text-heading border border-line-subtle',
-  primary: 'bg-brand-primary text-brand-on-primary border border-transparent',
+  primary: 'bg-[#713B4B]/92 text-white border border-white/25',
   success: 'bg-success-bg text-success border border-success/25',
   warning: 'bg-warning-bg text-warning border border-warning/25',
   danger: 'bg-danger-bg text-danger border border-danger/25',

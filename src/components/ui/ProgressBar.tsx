@@ -26,14 +26,15 @@ export function ProgressBar({ value, max = 100, label, size = 'md', className }:
       aria-valuenow={pct}
       aria-valuemin={0}
       aria-valuemax={100}
+      style={{ backgroundColor: 'var(--glass-progress-track)' }}
       className={cn(
-        'w-full overflow-hidden rounded-full bg-brand-accent-soft',
+        'w-full overflow-hidden rounded-full border border-white/40 dark:border-white/10',
         HEIGHT_CLASSES[size],
         className,
       )}
     >
       <div
-        className="h-full rounded-full bg-brand-secondary transition-all duration-500 ease-out"
+        className="h-full rounded-full bg-[#A65F70] transition-all duration-500 ease-out"
         style={{ width: `${pct}%` }}
       />
     </div>

@@ -16,11 +16,13 @@ export function Input({
   leftIcon,
   rightSlot,
   id,
+  name,
   className,
   ...props
 }: InputProps) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
+  const inputName = name ?? inputId;
   const descId = error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined;
 
   return (
@@ -38,10 +40,12 @@ export function Input({
         ) : null}
         <input
           id={inputId}
+          name={inputName}
           aria-invalid={Boolean(error)}
           aria-describedby={descId}
+          style={{ backgroundColor: 'var(--glass-input-bg)' }}
           className={cn(
-            'min-h-11 w-full rounded-xl border bg-surface px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted/75 transition-colors sm:text-base',
+            'min-h-11 w-full rounded-xl border px-3.5 py-2 text-sm text-ink placeholder:text-ink-muted/75 transition-colors sm:text-base',
             error
               ? 'border-danger focus-visible:outline-danger'
               : 'border-line hover:border-brand-secondary focus-visible:border-brand-primary',

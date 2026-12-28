@@ -17,7 +17,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label={t('nav.mainLabel')}
-      className="fixed right-0 bottom-0 left-0 z-30 border-t border-line-subtle bg-surface/95 backdrop-blur-md pb-safe lg:hidden"
+      className="glass-chrome fixed right-0 bottom-0 left-0 z-30 border-t border-white/85 shadow-[0_-6px_24px_-12px_rgba(113,59,75,0.20)] pb-safe dark:border-white/14 lg:hidden"
     >
       <ul className="grid grid-cols-5">
         {NAV_ITEMS.map(({ to, labelKey, icon: Icon, end }) => (
@@ -28,7 +28,7 @@ export function BottomNav() {
               className={({ isActive }) =>
                 cn(
                   'relative flex min-h-16 flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-[11px] font-medium transition-colors',
-                  isActive ? 'text-heading font-semibold' : 'text-ink-muted hover:text-ink',
+                  isActive ? 'font-semibold text-heading' : 'text-ink-muted hover:text-ink',
                 )
               }
             >
@@ -37,24 +37,24 @@ export function BottomNav() {
                   {isActive ? (
                     <span
                       aria-hidden="true"
-                      className="absolute top-0 h-0.5 w-8 rounded-b-full bg-brand-secondary"
+                      className="absolute top-0 h-0.5 w-8 rounded-b-full bg-[#A65F70]"
                     />
                   ) : null}
                   <span
                     className={cn(
                       'flex h-8 w-12 items-center justify-center rounded-full transition-colors',
-                      isActive ? 'bg-brand-accent-soft' : '',
+                      isActive ? 'glass-chip-accent' : '',
                     )}
                   >
                     <Icon
                       className={cn(
                         'h-5 w-5',
-                        isActive ? 'text-brand-secondary' : 'text-ink-muted',
+                        isActive ? 'text-[#2B1D21]' : 'text-ink-muted',
                       )}
                       aria-hidden="true"
                     />
                   </span>
-                  <span className="truncate max-w-full">{t(labelKey)}</span>
+                  <span className="max-w-full truncate">{t(labelKey)}</span>
                 </>
               )}
             </NavLink>

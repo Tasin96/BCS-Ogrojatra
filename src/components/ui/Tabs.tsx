@@ -27,7 +27,7 @@ export function Tabs<T extends string>({
       role="tablist"
       aria-label={ariaLabel}
       className={cn(
-        'inline-flex rounded-xl border border-line-subtle bg-surface-elevated p-1',
+        'inline-flex rounded-full border border-line-subtle bg-surface-elevated p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]',
         fullWidth && 'w-full',
         className,
       )}
@@ -42,14 +42,14 @@ export function Tabs<T extends string>({
             aria-selected={isActive}
             onClick={() => onChange(item.id)}
             className={cn(
-              'min-h-9 cursor-pointer rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-all duration-150',
+              'min-h-9 cursor-pointer rounded-full px-4 py-1.5 text-sm font-semibold transition-all duration-150',
               fullWidth && 'flex-1',
               isActive
-                ? 'bg-brand-primary text-brand-on-primary shadow-sm'
+                ? 'glass-btn-primary border-white/25'
                 : 'text-ink-muted hover:bg-surface-hover hover:text-ink',
             )}
           >
-            {item.label}
+            <span className="relative z-10">{item.label}</span>
           </button>
         );
       })}

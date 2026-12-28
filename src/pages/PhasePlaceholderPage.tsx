@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, BarChart3, BookOpen, CheckCircle2, ClipboardCheck, Circle } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
-import { Card } from '../components/ui/Card';
+import { GlassCard } from '../components/ui/GlassCard';
 import { Badge } from '../components/ui/Badge';
-import { Button } from '../components/ui/Button';
+import { GlassButton } from '../components/ui/GlassButton';
 
 interface PhasePlaceholderPageProps {
   section: 'study' | 'test' | 'progress';
@@ -37,8 +37,8 @@ export function PhasePlaceholderPage({ section }: PhasePlaceholderPageProps) {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 animate-fade-in-up">
-      <Card padding="lg" className="text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-accent-soft text-brand-secondary-text">
+      <GlassCard padding="lg" className="text-center">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-white/60 bg-brand-accent-soft text-[#A65F70] dark:border-white/15">
           <Icon className="h-7 w-7" aria-hidden="true" />
         </div>
         <div className="mt-4 flex justify-center">
@@ -50,14 +50,14 @@ export function PhasePlaceholderPage({ section }: PhasePlaceholderPageProps) {
         </p>
         <div className="mt-6">
           <Link to="/">
-            <Button variant="primary" leftIcon={<ArrowLeft className="h-4 w-4" />}>
+            <GlassButton variant="primary" leftIcon={<ArrowLeft className="h-4 w-4" />}>
               {t('phase.backHome')}
-            </Button>
+            </GlassButton>
           </Link>
         </div>
-      </Card>
+      </GlassCard>
 
-      <Card>
+      <GlassCard>
         <h2 className="mb-3 text-base font-bold text-heading">{t('phase.roadmapTitle')}</h2>
         <ul className="space-y-2.5">
           {ROADMAP_ITEMS.map((item) => (
@@ -76,7 +76,7 @@ export function PhasePlaceholderPage({ section }: PhasePlaceholderPageProps) {
             </li>
           ))}
         </ul>
-      </Card>
+      </GlassCard>
     </div>
   );
 }

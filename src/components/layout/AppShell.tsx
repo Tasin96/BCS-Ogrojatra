@@ -1,11 +1,13 @@
 import type { ReactNode } from 'react';
 import { BottomNav } from './BottomNav';
+import { GlowBackdrop } from './GlowBackdrop';
 import { SidebarNav } from './SidebarNav';
 import { TopAppBar } from './TopAppBar';
 
 export function AppShell({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-dvh bg-canvas text-ink">
+    <div className="relative flex min-h-dvh text-ink">
+      <GlowBackdrop />
       <SidebarNav />
       <div className="flex min-w-0 flex-1 flex-col">
         <TopAppBar />

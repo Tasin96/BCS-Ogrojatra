@@ -128,7 +128,7 @@ export const translations = {
     // Daily tasks
     'tasks.title': 'আজকের করণীয়',
     'tasks.subtitle': 'দৈনিক লক্ষ্য যোগ করুন ও সম্পন্ন চিহ্নিত করুন',
-    'tasks.placeholder': 'নতুন কাজের নাম লিখুন (যেমন: বাংলা ব্যাকরণ অনুশীলন)...',
+    'tasks.placeholder': 'নতুন কাজ লিখুন (যেমন: ব্যাকরণ রিভিশন)...',
     'tasks.subjectOptional': 'বিষয় (ঐচ্ছিক)',
     'tasks.noSubject': 'সাধারণ',
     'tasks.addBtn': 'যোগ করুন',
@@ -244,7 +244,7 @@ export const translations = {
     // Auth
     'auth.welcomeTitle': 'Start your BCS preparation with clarity',
     'auth.welcomeSubtitle': 'Structured syllabus, timed model tests, and progress analytics — in one calm workspace.',
-    'auth.heroPoint1': 'Preliminary, Written & Viva framework stored in DB',
+    'auth.heroPoint1': 'Complete Preliminary, Written & Viva framework',
     'auth.heroPoint2': 'Bangla (default) with seamless English toggle',
     'auth.heroPoint3': 'Offline-friendly typography and WCAG AA dark mode',
     'auth.signInTab': 'Sign In',
@@ -335,7 +335,7 @@ export const translations = {
     // Daily tasks
     'tasks.title': "Today's Tasks",
     'tasks.subtitle': 'Add daily study goals and track completion',
-    'tasks.placeholder': 'Add a task (e.g., Revise Bangla grammar)...',
+    'tasks.placeholder': 'Add a task (e.g., Bangla grammar)...',
     'tasks.subjectOptional': 'Subject (optional)',
     'tasks.noSubject': 'General',
     'tasks.addBtn': 'Add',

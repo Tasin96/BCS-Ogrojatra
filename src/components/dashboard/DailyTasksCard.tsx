@@ -5,8 +5,8 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { createTaskSchema } from '../../lib/validation';
 import { cn } from '../../lib/cn';
 import type { TranslationKey } from '../../i18n/translations';
-import { Card } from '../ui/Card';
-import { Button } from '../ui/Button';
+import { GlassCard } from '../ui/GlassCard';
+import { GlassButton } from '../ui/GlassButton';
 import { Badge } from '../ui/Badge';
 import { EmptyState } from '../ui/EmptyState';
 
@@ -77,31 +77,33 @@ export function DailyTasksCard({
   }
 
   return (
-    <Card className="flex h-full flex-col">
+    <GlassCard className="flex h-full flex-col">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-lg font-bold text-heading">{t('tasks.title')}</h2>
           <p className="text-xs text-ink-muted sm:text-sm">{t('tasks.subtitle')}</p>
         </div>
 
-        <div className="inline-flex rounded-xl border border-line-subtle bg-surface-elevated p-0.5 text-xs">
+        <div className="inline-flex rounded-full border border-line-subtle bg-surface-elevated p-0.5 text-xs">
           {(['all', 'pending', 'done'] as const).map((mode) => (
             <button
               key={mode}
               type="button"
               onClick={() => setFilter(mode)}
               className={cn(
-                'cursor-pointer rounded-lg px-2.5 py-1 font-semibold transition-colors',
+                'cursor-pointer rounded-full px-3 py-1 font-semibold transition-all',
                 filter === mode
-                  ? 'bg-brand-primary text-brand-on-primary'
+                  ? 'glass-btn-primary border-white/25'
                   : 'text-ink-muted hover:text-ink',
               )}
             >
-              {mode === 'all'
-                ? t('tasks.filterAll')
-                : mode === 'pending'
-                  ? t('tasks.filterPending')
-                  : t('tasks.filterDone')}
+              <span className="relative z-10">
+                {mode === 'all'
+                  ? t('tasks.filterAll')
+                  : mode === 'pending'
+                    ? t('tasks.filterPending')
+                    : t('tasks.filterDone')}
+              </span>
             </button>
           ))}
         </div>
@@ -110,6 +112,8 @@ export function DailyTasksCard({
       <form onSubmit={handleSubmit} className="mb-4 space-y-2.5">
         <div className="flex gap-2">
           <input
+            id="daily-task-title"
+            name="taskTitle"
             type="text"
             value={title}
             onChange={(e) => {
@@ -119,9 +123,10 @@ export function DailyTasksCard({
             placeholder={t('tasks.placeholder')}
             aria-label={t('tasks.placeholder')}
             maxLength={180}
-            className="min-h-10 flex-1 rounded-xl border border-line bg-surface px-3 py-1.5 text-sm text-ink placeholder:text-ink-muted/75 focus-visible:border-brand-primary"
+            style={{ backgroundColor: 'var(--glass-input-bg)' }}
+            className="min-h-10 min-w-0 flex-1 rounded-full border border-line px-3.5 py-1.5 text-sm text-ink placeholder:text-ink-muted/75 focus-visible:border-brand-primary"
           />
-          <Button
+          <GlassButton
             type="submit"
             size="sm"
             loading={submitting}
@@ -129,15 +134,18 @@ export function DailyTasksCard({
             className="shrink-0"
           >
             {t('tasks.addBtn')}
-          </Button>
+          </GlassButton>
         </div>
 
         <div className="flex flex-wrap gap-2">
           <select
+            id="daily-task-subject"
+            name="taskSubject"
             aria-label={t('tasks.subjectOptional')}
             value={subjectId}
             onChange={(e) => setSubjectId(e.target.value)}
-            className="min-h-8 rounded-lg border border-line-subtle bg-surface-elevated px-2.5 text-xs text-ink"
+            style={{ backgroundColor: 'var(--glass-input-bg)' }}
+            className="min-h-8 rounded-full border border-line-subtle px-3 text-xs text-ink"
           >
             <option value="">{t('tasks.noSubject')}</option>
             {subjects.map((subject) => (
@@ -148,10 +156,13 @@ export function DailyTasksCard({
           </select>
 
           <select
-            aria-label="Priority"
+            id="daily-task-priority"
+            name="taskPriority"
+            aria-label={lang === 'bn' ? 'অগ্রাধিকার' : 'Priority'}
             value={priority}
             onChange={(e) => setPriority(e.target.value as TaskPriority)}
-            className="min-h-8 rounded-lg border border-line-subtle bg-surface-elevated px-2.5 text-xs text-ink"
+            style={{ backgroundColor: 'var(--glass-input-bg)' }}
+            className="min-h-8 rounded-full border border-line-subtle px-3 text-xs text-ink"
           >
             <option value="high">{t('tasks.priorityHigh')}</option>
             <option value="medium">{t('tasks.priorityMedium')}</option>
@@ -187,8 +198,8 @@ export function DailyTasksCard({
               <li
                 key={task.id}
                 className={cn(
-                  'group flex items-start gap-3 rounded-xl border border-line-subtle p-3 transition-colors',
-                  task.isCompleted ? 'bg-surface-elevated/70' : 'bg-surface hover:border-line',
+                  'glass-compact flex items-start gap-3 p-3 transition-colors',
+                  task.isCompleted ? 'opacity-80' : 'hover:border-line',
                 )}
               >
                 <button
@@ -200,7 +211,7 @@ export function DailyTasksCard({
                   className={cn(
                     'mt-0.5 flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-md border transition-colors',
                     task.isCompleted
-                      ? 'border-brand-secondary bg-brand-secondary text-white'
+                      ? 'border-[#A65F70] bg-[#A65F70] text-white'
                       : 'border-line bg-surface hover:border-brand-primary',
                   )}
                 >
@@ -210,7 +221,7 @@ export function DailyTasksCard({
                 <div className="min-w-0 flex-1">
                   <p
                     className={cn(
-                      'text-sm font-medium leading-snug break-words',
+                      'break-words text-sm font-medium leading-snug',
                       task.isCompleted ? 'text-ink-muted line-through' : 'text-ink',
                     )}
                   >
@@ -230,7 +241,7 @@ export function DailyTasksCard({
                   type="button"
                   aria-label={t('app.delete')}
                   onClick={() => void onDeleteTask(task.id)}
-                  className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-danger-bg hover:text-danger"
+                  className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-danger-bg hover:text-danger"
                 >
                   <Trash2 className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -239,6 +250,6 @@ export function DailyTasksCard({
           })}
         </ul>
       )}
-    </Card>
+    </GlassCard>
   );
 }

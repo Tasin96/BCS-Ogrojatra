@@ -13,7 +13,7 @@ import type { TestAttempt } from '../../types/domain';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { useTheme } from '../../theme/ThemeContext';
 import { formatNumber, formatPercent } from '../../lib/format';
-import { Card } from '../ui/Card';
+import { GlassCard } from '../ui/GlassCard';
 import { SampleDataBadge } from '../ui/Badge';
 import { EmptyState } from '../ui/EmptyState';
 
@@ -42,12 +42,12 @@ export function ScoreTrendChart({ attempts }: ScoreTrendChartProps) {
 
   const hasSample = attempts.some((a) => a.isSample);
   const strokeColor = theme === 'dark' ? '#DDAEAD' : '#713B4B';
-  const fillColor = theme === 'dark' ? '#C87E90' : '#A65F70';
-  const gridColor = theme === 'dark' ? '#3D2830' : '#E8D5CE';
-  const tickColor = theme === 'dark' ? '#CBB6B8' : '#614A51';
+  const fillColor = '#A65F70';
+  const gridColor = theme === 'dark' ? 'rgba(255,255,255,0.12)' : 'rgba(113,59,75,0.14)';
+  const tickColor = theme === 'dark' ? '#D2BEC0' : '#5A4148';
 
   return (
-    <Card className="flex h-full flex-col">
+    <GlassCard className="flex h-full flex-col">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
         <div>
           <h2 className="text-lg font-bold text-heading">{t('dash.scoreTrendTitle')}</h2>
@@ -63,13 +63,13 @@ export function ScoreTrendChart({ attempts }: ScoreTrendChartProps) {
           description={t('dash.scoreTrendEmptyHint')}
         />
       ) : (
-        <div className="h-64 w-full min-w-0">
-          <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={chartData} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
+        <div className="min-h-64 w-full min-w-0 flex-1">
+          <ResponsiveContainer width="100%" height="100%" minHeight={260}>
+            <AreaChart data={chartData} margin={{ top: 10, right: 12, left: -12, bottom: 0 }}>
               <defs>
                 <linearGradient id="scoreAreaFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor={fillColor} stopOpacity={0.35} />
-                  <stop offset="95%" stopColor={fillColor} stopOpacity={0.03} />
+                  <stop offset="5%" stopColor={fillColor} stopOpacity={theme === 'dark' ? 0.42 : 0.34} />
+                  <stop offset="95%" stopColor={fillColor} stopOpacity={0.04} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke={gridColor} vertical={false} />
@@ -90,11 +90,12 @@ export function ScoreTrendChart({ attempts }: ScoreTrendChartProps) {
               />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: theme === 'dark' ? '#26191D' : '#FFFFFF',
-                  borderColor: theme === 'dark' ? '#5E3A45' : '#DDAEAD',
-                  borderRadius: '12px',
+                  backgroundColor: theme === 'dark' ? 'rgba(39, 24, 29, 0.96)' : 'rgba(255, 255, 255, 0.96)',
+                  borderColor: theme === 'dark' ? 'rgba(255,255,255,0.22)' : '#DDAEAD',
+                  borderRadius: '14px',
                   color: theme === 'dark' ? '#F7EEE5' : '#2B1D21',
                   fontSize: '12px',
+                  boxShadow: '0 8px 24px -10px rgba(113, 59, 75, 0.30)',
                 }}
                 formatter={(_value, _name, item) => {
                   const payload = item?.payload as { pct: number; scoreLabel: string } | undefined;
@@ -113,12 +114,13 @@ export function ScoreTrendChart({ attempts }: ScoreTrendChartProps) {
                 strokeWidth={2.5}
                 fillOpacity={1}
                 fill="url(#scoreAreaFill)"
+                isAnimationActive={false}
                 activeDot={{ r: 5, fill: strokeColor, stroke: '#FFFFFF', strokeWidth: 2 }}
               />
             </AreaChart>
           </ResponsiveContainer>
         </div>
       )}
-    </Card>
+    </GlassCard>
   );
 }
