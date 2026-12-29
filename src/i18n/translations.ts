@@ -5,7 +5,7 @@ export const translations = {
     'app.name': 'বিসিএস অগ্রযাত্রা',
     'app.nameEn': 'BCS Ogrojatra',
     'app.tagline': 'প্রস্তুতি থেকে ক্যাডার',
-    'app.phaseBadge': 'পর্ব ১',
+    'app.phaseBadge': 'পূর্ণাঙ্গ',
     'app.demoBadge': 'ডেমো প্রিভিউ',
     'app.sampleData': 'নমুনা তথ্য',
     'app.offlineBadge': 'অফলাইন',
@@ -184,7 +184,7 @@ export const translations = {
     'profile.resetDemoDone': 'ডেমো তথ্য প্রাথমিক অবস্থায় ফিরিয়ে আনা হয়েছে।',
     'profile.designSystemBtn': 'ডিজাইন সিস্টেম ও কনট্রাস্ট দেখুন',
     'profile.signOutBtn': 'লগআউট করুন',
-    'profile.appVersion': 'সংস্করণ ০.১.০ (পর্ব ১)',
+    'profile.appVersion': 'বিসিএস অগ্রযাত্রা • প্রিলিমিনারি • লিখিত • ভাইভা',
 
     // Phase placeholders
     'phase.comingSoon': 'পরবর্তী পর্বে আসছে',
@@ -215,7 +215,7 @@ export const translations = {
     'app.name': 'BCS Ogrojatra',
     'app.nameEn': 'বিসিএস অগ্রযাত্রা',
     'app.tagline': 'From Preparation to Cadre',
-    'app.phaseBadge': 'Phase 1',
+    'app.phaseBadge': 'Complete',
     'app.demoBadge': 'Demo Preview',
     'app.sampleData': 'Sample Data',
     'app.offlineBadge': 'Offline',
@@ -394,7 +394,7 @@ export const translations = {
     'profile.resetDemoDone': 'Demo data restored to defaults.',
     'profile.designSystemBtn': 'Inspect Design System & Contrast',
     'profile.signOutBtn': 'Sign Out',
-    'profile.appVersion': 'Version 0.1.0 (Phase 1)',
+    'profile.appVersion': 'BCS Ogrojatra • Preliminary • Written • Viva',
 
     // Phase placeholders
     'phase.comingSoon': 'Coming in next phase',

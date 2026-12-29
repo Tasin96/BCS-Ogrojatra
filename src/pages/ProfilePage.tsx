@@ -437,7 +437,8 @@ export function ProfilePage() {
         </div>
 
         <p className="text-xs text-ink-muted">
-          {t('app.name')} • {t('app.tagline')} • v1.0 (Phases 1–5)
+          {t('app.name')} • {t('app.tagline')} •{' '}
+          {lang === 'bn' ? 'প্রিলিমিনারি • লিখিত • ভাইভা' : 'Preliminary • Written • Viva'}
         </p>
       </GlassCard>
     </div>

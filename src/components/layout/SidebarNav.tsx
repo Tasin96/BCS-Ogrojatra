@@ -121,10 +121,12 @@ export function SidebarNav() {
 
       <div className="shrink-0 border-t border-line-subtle p-4">
         <div className="glass-compact p-3">
-          <div className="flex items-center justify-between gap-2">
-            <Badge variant="accent">v1.0</Badge>
+          <div className="flex flex-wrap items-center justify-between gap-1.5">
+            <Badge variant="accent">
+              {lang === 'bn' ? 'পূর্ণাঙ্গ প্রস্তুতি' : 'Complete Prep'}
+            </Badge>
             <span className="text-[11px] font-medium text-ink-muted">
-              {lang === 'bn' ? 'পর্ব ১–৫' : 'Phases 1–5'}
+              {lang === 'bn' ? 'প্রিলি • লিখিত • ভাইভা' : 'Prelim • Written • Viva'}
             </span>
           </div>
           <p className="mt-2 text-xs text-ink-muted">{t('app.tagline')}</p>
