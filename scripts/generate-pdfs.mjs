@@ -30,6 +30,13 @@ import {
   EXTRA_SYLLABUS_NODES,
   EXTRA_VOCAB,
 } from '../src/data/masterLibrary.ts';
+import {
+  DEEP_FLASHCARDS,
+  DEEP_STUDY_NOTES,
+  DEEP_SYLLABUS_NODES,
+  DEEP_VOCAB,
+} from '../src/data/deepNotesLibrary.ts';
+import { DEEP_PRACTICE_QUESTIONS } from '../src/data/deepPracticeQuestions.ts';
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, 'public', 'pdfs');
@@ -182,10 +189,11 @@ const OPTION_BN = ['ক', 'খ', 'গ', 'ঘ'];
 const subjectById = new Map(EXAM_SUBJECTS_REFERENCE.map((s) => [s.id, s]));
 const prelimSubjects = EXAM_SUBJECTS_REFERENCE.filter((s) => s.stageId === 'preliminary');
 const writtenSubjects = EXAM_SUBJECTS_REFERENCE.filter((s) => s.stageId === 'written_general');
-const allSyllabus = [...SEED_SYLLABUS_NODES, ...EXTRA_SYLLABUS_NODES];
-const allNotes = [...SEED_STUDY_NOTES, ...EXTRA_STUDY_NOTES];
-const allFlashcards = [...SEED_FLASHCARDS, ...EXTRA_FLASHCARDS];
-const allVocab = [...SEED_VOCAB, ...EXTRA_VOCAB];
+const allSyllabus = [...SEED_SYLLABUS_NODES, ...EXTRA_SYLLABUS_NODES, ...DEEP_SYLLABUS_NODES];
+const allNotes = [...SEED_STUDY_NOTES, ...EXTRA_STUDY_NOTES, ...DEEP_STUDY_NOTES];
+const allPracticeQuestions = [...SEED_QUESTIONS, ...DEEP_PRACTICE_QUESTIONS];
+const allFlashcards = [...SEED_FLASHCARDS, ...EXTRA_FLASHCARDS, ...DEEP_FLASHCARDS];
+const allVocab = [...SEED_VOCAB, ...EXTRA_VOCAB, ...DEEP_VOCAB];
 
 function wrapDoc(titleBn, subtitleBn, badgeBn, bodyHtml, sourceNote) {
   return `<!doctype html>
@@ -461,7 +469,7 @@ function renderPdf(filename, html) {
     '05-bcs-vocabulary-flashcards.pdf',
     wrapDoc(
       'বিসিএস ফ্ল্যাশকার্ড ও দ্বিভাষিক ভোকাবুলারি প্যাক',
-      'দ্রুত রিভিশনের জন্য ১৫টি গুরুত্বপূর্ণ ফ্ল্যাশকার্ড এবং ১৫টি বাংলা ও ইংরেজি শব্দভান্ডার (সমার্থক ও প্রয়োগসহ)',
+      'দ্রুত রিভিশনের জন্য ৩৫টি উচ্চ-ফলনশীল ফ্ল্যাশকার্ড এবং ৪০টি ইংরেজি ও বাংলা শব্দভান্ডার, শুদ্ধ বানান ও বাগধারা',
       'রিভিশন প্যাক PDF',
       `<h2>১. গুরুত্বপূর্ণ ফ্ল্যাশকার্ড (${bn(allFlashcards.length)}টি)</h2>
        <table><tr><th>#</th><th>বিষয়</th><th>প্রশ্ন / সংকেত</th><th>উত্তর</th></tr>${fcRows}</table>
@@ -533,9 +541,9 @@ function renderPdf(filename, html) {
   );
 }
 
-// 8. Practice MCQ Workbook (19 original MCQs across 10 subjects)
+// 8. Practice MCQ Workbook (49 original MCQs across 10 subjects)
 {
-  const qHtml = SEED_QUESTIONS.map((q, idx) => {
+  const qHtml = allPracticeQuestions.map((q, idx) => {
     const subj = subjectById.get(q.subjectId);
     return `<div class="card">
       <span class="badge">${bn(idx + 1)}</span>
@@ -547,7 +555,7 @@ function renderPdf(filename, html) {
     </div>`;
   }).join('');
 
-  const answerKeyRows = SEED_QUESTIONS.map((q, idx) => {
+  const answerKeyRows = allPracticeQuestions.map((q, idx) => {
     return `<tr><td><strong>${bn(idx + 1)}</strong></td><td><strong>${OPTION_BN[q.correctOptionIndex]}</strong></td><td>${esc(q.explanationBn)}</td></tr>`;
   }).join('');
 
@@ -555,12 +563,71 @@ function renderPdf(filename, html) {
     '08-bcs-practice-mcq-workbook.pdf',
     wrapDoc(
       'বিসিএস প্রিলিমিনারি মৌলিক অনুশীলন MCQ ওয়ার্কবুক',
-      `১০টি বিষয়ের ${bn(SEED_QUESTIONS.length)}টি মৌলিক ধারণাভিত্তিক MCQ প্রশ্নপত্র (শেষে উত্তরমালা ও ব্যাখ্যাসহ)`,
+      `১০টি বিষয়ের ${bn(allPracticeQuestions.length)}টি মৌলিক ও যাচাইকৃত MCQ প্রশ্নপত্র (শেষে পূর্ণাঙ্গ উত্তরমালা ও ব্যাখ্যাসহ)`,
       'অনুশীলন ওয়ার্কবুক PDF',
       `<h2>১. প্রশ্নপত্র (নিজেকে যাচাই করুন)</h2>${qHtml}
        <h2>২. উত্তরমালা ও ব্যাখ্যা</h2>
        <table><tr><th>#</th><th>উত্তর</th><th>ব্যাখ্যা</th></tr>${answerKeyRows}</table>`,
-      '১০টি বিষয় কভার্ড',
+      `${bn(allPracticeQuestions.length)}টি প্রশ্ন • ১০ বিষয়`,
     ),
   );
 }
+
+function renderNotesPack(filename, titleBn, subtitleBn, badgeBn, noteIds) {
+  const chosen = allNotes.filter((n) => noteIds.includes(n.id));
+  const body = chosen
+    .map((n, i) => {
+      const subj = subjectById.get(n.subjectId);
+      const paras = n.bodyBn
+        .split('\n\n')
+        .map((p) => `<p class="para">${esc(p)}</p>`)
+        .join('');
+      return `<div class="card">
+        <span class="badge">${bn(i + 1)}</span>
+        ${subj ? `<span class="badge soft">${esc(subj.nameBn)}</span>` : ''}
+        <h3>${esc(n.titleBn)}</h3>
+        <p style="font-size:9pt;color:#5A4148;margin:0 0 6px 0">${esc(n.summaryBn)}</p>
+        ${paras}
+        <div class="src">সূত্র: ${esc(n.sourceLabel)}${n.sourceUrl ? ` (${esc(n.sourceUrl)})` : ''}</div>
+      </div>`;
+    })
+    .join('');
+
+  renderPdf(filename, wrapDoc(titleBn, subtitleBn, badgeBn, body, `${bn(chosen.length)}টি অধ্যায়`));
+}
+
+// 9. Bangladesh Constitution Articles & 1952–1971 Timeline Handbook
+renderNotesPack(
+  '09-bcs-bangladesh-constitution-timeline.pdf',
+  'বাংলাদেশের সংবিধান ও ঐতিহাসিক কালপঞ্জি (১৯৫২–১৯৭১)',
+  'সংবিধানের অপরিহার্য অনুচ্ছেদ, সাংবিধানিক প্রতিষ্ঠান, ভাষা আন্দোলন থেকে মুক্তিযুদ্ধ এবং বাংলাদেশের ভূগোল',
+  'বাংলাদেশ বিষয়াবলি PDF',
+  ['note-bd-constitution', 'note-bd-constitution-articles', 'note-bd-history-timeline', 'note-geo-bd-rivers-ethics'],
+);
+
+// 10. International Organizations, HQ, Blocs & Environmental Treaties
+renderNotesPack(
+  '10-bcs-international-orgs-treaties.pdf',
+  'আন্তর্জাতিক সংস্থা, সদর দপ্তর, জোট ও পরিবেশ চুক্তি',
+  'জাতিসংঘের ৬টি অঙ্গ, বিশেষায়িত সংস্থা, আঞ্চলিক জোট, রামসার/মন্ট্রিল/কিয়োটো/প্যারিস চুক্তি ও বিশ্বদিবস',
+  'আন্তর্জাতিক হ্যান্ডবুক PDF',
+  ['note-intl-un-organs', 'note-intl-orgs-hq', 'note-intl-treaties-days', 'note-geo-disaster'],
+);
+
+// 11. Math, General Science, ICT & Mental Ability Cheat Sheet
+renderNotesPack(
+  '11-bcs-math-science-ict-cheatsheet.pdf',
+  'গণিত, বিজ্ঞান, আইসিটি ও মানসিক দক্ষতা চিট-শিট',
+  'সকল সূত্র, শর্টকাট, রক্ত/রোগ/এসিড-ক্ষার, SI একক, সংখ্যা পদ্ধতি, OSI লেয়ার ও সাইবার নিরাপত্তা',
+  'বিজ্ঞান ও গণিত PDF',
+  ['note-math-formulas', 'note-math-word-shortcuts', 'note-science-si-vitamins', 'note-sci-biology-chem', 'note-ict-number', 'note-ict-network-security', 'note-mental-shortcuts', 'note-mental-reasoning-pack'],
+);
+
+// 12. Bangla & English Literature + Grammar Handbook
+renderNotesPack(
+  '12-bcs-english-bangla-grammar-handbook.pdf',
+  'বাংলা ও ইংরেজি সাহিত্য ও ব্যাকরণ হ্যান্ডবুক',
+  'সন্ধি, কারক, সমাস, বানান, বাংলা সাহিত্যের যুগবিভাগ, English Literature Eras, Grammar Rules & Idioms',
+  'ভাষা ও সাহিত্য PDF',
+  ['note-bn-sandhi', 'note-bn-lit-eras', 'note-bn-grammar-core', 'note-en-literature-eras', 'note-en-grammar-rules'],
+);
