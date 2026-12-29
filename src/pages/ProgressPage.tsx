@@ -48,21 +48,22 @@ export function ProgressPage() {
         ? Math.max(...valid.map((a) => Math.round((a.score / a.maxScore) * 100)))
         : 0;
 
+    const baseBoard = user?.isDemo ? SAMPLE_LEADERBOARD : [];
     const combined = [
-      ...SAMPLE_LEADERBOARD,
+      ...baseBoard,
       {
         rank: 0,
         displayName: user?.fullName || (lang === 'bn' ? 'আপনি' : 'You'),
         attemptsCount: valid.length,
         avgPct,
-        bestPct,
+        bestPct: Math.max(0, bestPct),
         isCurrentUser: true,
         isSample: valid.some((a) => a.isSample),
       },
     ].sort((a, b) => b.avgPct - a.avgPct);
 
     return combined.map((entry, idx) => ({ ...entry, rank: idx + 1 }));
-  }, [attempts, user?.fullName, lang]);
+  }, [attempts, user?.fullName, user?.isDemo, lang]);
 
   return (
     <div className="space-y-6 animate-fade-in-up">

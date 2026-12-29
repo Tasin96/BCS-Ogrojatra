@@ -49,11 +49,15 @@ async function fetchSupabaseProfile(authUser: User): Promise<UserProfile> {
     throw new Error('Supabase client unavailable');
   }
 
-  const { data } = await client
+  const { data, error } = await client
     .from('profiles')
     .select('id, full_name, role, preferred_language, target_bcs_label, target_exam_date, updated_at')
     .eq('id', authUser.id)
     .maybeSingle();
+
+  if (error) {
+    throw new Error(`Profile lookup failed: ${error.message}`);
+  }
 
   const row = data as Record<string, unknown> | null;
   const roleValue = row?.role;
@@ -130,9 +134,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return;
       }
       if (session?.user && (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED')) {
-        void fetchSupabaseProfile(session.user).then((profile) => {
-          if (active) setUser(profile);
-        });
+        void fetchSupabaseProfile(session.user)
+          .then((profile) => {
+            if (active) setUser(profile);
+          })
+          .catch(() => {
+            // Avoid unhandled rejection on transient refresh failure; keep existing session state
+          });
       }
     });
 
@@ -158,9 +166,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { errorMessageKey: 'auth.invalidCreds' };
     }
 
-    const profile = await fetchSupabaseProfile(data.user);
-    setUser(profile);
-    return {};
+    try {
+      const profile = await fetchSupabaseProfile(data.user);
+      setUser(profile);
+      return {};
+    } catch (err) {
+      return { errorText: err instanceof Error ? err.message : 'Sign-in failed' };
+    }
   }, []);
 
   const signUp = useCallback(
@@ -196,8 +208,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return { errorText: error.message };
       }
       if (data.session?.user) {
-        const profile = await fetchSupabaseProfile(data.session.user);
-        setUser(profile);
+        try {
+          localStorage.removeItem(DEMO_SESSION_KEY);
+        } catch {
+          // ignore
+        }
+        try {
+          const profile = await fetchSupabaseProfile(data.session.user);
+          setUser(profile);
+        } catch (err) {
+          return { errorText: err instanceof Error ? err.message : 'Profile fetch failed' };
+        }
       }
       return {};
     },

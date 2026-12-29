@@ -106,6 +106,29 @@ export function SyllabusSection() {
           const pct = totalSub > 0 ? Math.round((doneSub / totalSub) * 100) : 0;
           const isExpanded = expandedSubjects.has(subject.id) || query.length > 0;
 
+          const filteredTopics = topics
+            .map((topic) => ({
+              topic,
+              subtopics: (tree.subtopicsByParent.get(topic.id) ?? []).filter((sub) => {
+                const matchesSearch =
+                  !query ||
+                  sub.titleBn.toLowerCase().includes(query) ||
+                  sub.titleEn.toLowerCase().includes(query) ||
+                  topic.titleBn.toLowerCase().includes(query) ||
+                  topic.titleEn.toLowerCase().includes(query);
+                const isDone = completedSet.has(sub.id);
+                const matchesStatus =
+                  statusFilter === 'all' ||
+                  (statusFilter === 'done' ? isDone : !isDone);
+                return matchesSearch && matchesStatus;
+              }),
+            }))
+            .filter((entry) => entry.subtopics.length > 0);
+
+          if ((query || statusFilter !== 'all') && filteredTopics.length === 0) {
+            return null;
+          }
+
           return (
             <GlassCard key={subject.id} variant="reading" padding="sm">
               <button
@@ -142,69 +165,54 @@ export function SyllabusSection() {
 
               {isExpanded ? (
                 <div className="mt-4 space-y-3 border-t border-line-subtle pt-3">
-                  {topics.map((topic) => {
-                    const subtopics = (tree.subtopicsByParent.get(topic.id) ?? []).filter((sub) => {
-                      const matchesSearch =
-                        !query ||
-                        sub.titleBn.toLowerCase().includes(query) ||
-                        sub.titleEn.toLowerCase().includes(query) ||
-                        topic.titleBn.toLowerCase().includes(query) ||
-                        topic.titleEn.toLowerCase().includes(query);
-                      const isDone = completedSet.has(sub.id);
-                      const matchesStatus =
-                        statusFilter === 'all' ||
-                        (statusFilter === 'done' ? isDone : !isDone);
-                      return matchesSearch && matchesStatus;
-                    });
-                    if (subtopics.length === 0) return null;
-
-                    return (
-                      <div key={topic.id} className="space-y-1.5">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-sm font-bold text-ink">
-                            {lang === 'bn' ? topic.titleBn : topic.titleEn}
-                          </h3>
-                          {topic.isSample ? (
-                            <SampleDataBadge label={lang === 'bn' ? 'নমুনা' : 'Sample'} />
-                          ) : null}
-                        </div>
-                        <ul className="space-y-1.5 pl-2 sm:pl-4">
-                          {subtopics.map((sub) => {
-                            const checked = completedSet.has(sub.id);
-                            return (
-                              <li
-                                key={sub.id}
-                                className="flex items-center gap-3 rounded-xl border border-line-subtle/60 bg-surface-elevated px-3 py-2"
-                              >
-                                <button
-                                  type="button"
-                                  role="checkbox"
-                                  aria-checked={checked}
-                                  onClick={() => toggleSyllabusNode(sub.id)}
-                                  className={cn(
-                                    'flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-md border transition-colors',
-                                    checked
-                                      ? 'border-[#A65F70] bg-[#A65F70] text-white'
-                                      : 'border-line bg-surface',
-                                  )}
-                                >
-                                  {checked ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : null}
-                                </button>
-                                <span
-                                  className={cn(
-                                    'flex-1 text-sm',
-                                    checked ? 'text-ink-muted line-through' : 'text-ink',
-                                  )}
-                                >
-                                  {lang === 'bn' ? sub.titleBn : sub.titleEn}
-                                </span>
-                              </li>
-                            );
-                          })}
-                        </ul>
+                  {filteredTopics.map(({ topic, subtopics }) => (
+                    <div key={topic.id} className="space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="text-sm font-bold text-ink">
+                          {lang === 'bn' ? topic.titleBn : topic.titleEn}
+                        </h3>
+                        {topic.isSample ? (
+                          <SampleDataBadge label={lang === 'bn' ? 'নমুনা' : 'Sample'} />
+                        ) : null}
                       </div>
-                    );
-                  })}
+                      <ul className="space-y-1.5 pl-2 sm:pl-4">
+                        {subtopics.map((sub) => {
+                          const checked = completedSet.has(sub.id);
+                          const subLabel = lang === 'bn' ? sub.titleBn : sub.titleEn;
+                          return (
+                            <li
+                              key={sub.id}
+                              className="flex items-center gap-3 rounded-xl border border-line-subtle/60 bg-surface-elevated px-3 py-2"
+                            >
+                              <button
+                                type="button"
+                                role="checkbox"
+                                aria-checked={checked}
+                                aria-label={subLabel}
+                                onClick={() => toggleSyllabusNode(sub.id)}
+                                className={cn(
+                                  'flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-md border transition-colors',
+                                  checked
+                                    ? 'border-[#A65F70] bg-[#A65F70] text-white'
+                                    : 'border-line bg-surface',
+                                )}
+                              >
+                                {checked ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : null}
+                              </button>
+                              <span
+                                className={cn(
+                                  'flex-1 text-sm',
+                                  checked ? 'text-ink-muted line-through' : 'text-ink',
+                                )}
+                              >
+                                {subLabel}
+                              </span>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  ))}
                 </div>
               ) : null}
             </GlassCard>

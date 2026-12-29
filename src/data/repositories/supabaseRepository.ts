@@ -155,7 +155,7 @@ export class SupabaseDashboardRepository implements DashboardRepository {
         .from('test_attempts')
         .select('*')
         .eq('user_id', userId)
-        .order('taken_at', { ascending: true })
+        .order('taken_at', { ascending: false })
         .limit(20),
       this.client
         .from('user_streaks')
@@ -187,7 +187,10 @@ export class SupabaseDashboardRepository implements DashboardRepository {
     const subjects = (subjectsRes.data ?? []).map((r) => mapSubject(r as Record<string, unknown>));
     const progress = (progressRes.data ?? []).map((r) => mapProgress(r as Record<string, unknown>));
     const tasks = (tasksRes.data ?? []).map((r) => mapTask(r as Record<string, unknown>));
-    const attempts = (attemptsRes.data ?? []).map((r) => mapAttempt(r as Record<string, unknown>));
+    // Query returns newest 20 first; reverse so trend charts render chronologically left-to-right
+    const attempts = (attemptsRes.data ?? [])
+      .map((r) => mapAttempt(r as Record<string, unknown>))
+      .reverse();
     const notices = (noticesRes.data ?? []).map((r) => mapNotice(r as Record<string, unknown>));
 
     const streakRow = streakRes.data as Record<string, unknown> | null;

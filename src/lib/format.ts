@@ -59,6 +59,15 @@ export function computeExamCountdown(
   }
 
   const targetUtc = Date.UTC(year, month - 1, day);
+  // Guard against calendar rollover (e.g., 2026-02-31 rolling to March 3)
+  const verifyDate = new Date(targetUtc);
+  if (
+    verifyDate.getUTCFullYear() !== year ||
+    verifyDate.getUTCMonth() !== month - 1 ||
+    verifyDate.getUTCDate() !== day
+  ) {
+    return { status: 'unset', days: 0 };
+  }
   const refUtc = Date.UTC(
     referenceDate.getFullYear(),
     referenceDate.getMonth(),

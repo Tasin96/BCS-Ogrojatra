@@ -21,6 +21,7 @@ describe('format utilities', () => {
     expect(computeExamCountdown(null, ref)).toEqual({ status: 'unset', days: 0 });
     expect(computeExamCountdown('', ref)).toEqual({ status: 'unset', days: 0 });
     expect(computeExamCountdown('bad-date', ref)).toEqual({ status: 'unset', days: 0 });
+    expect(computeExamCountdown('2026-02-31', ref)).toEqual({ status: 'unset', days: 0 });
     expect(computeExamCountdown('2026-12-29', ref)).toEqual({ status: 'today', days: 0 });
     expect(computeExamCountdown('2027-01-08', ref)).toEqual({ status: 'upcoming', days: 10 });
     expect(computeExamCountdown('2026-12-24', ref)).toEqual({ status: 'past', days: 5 });

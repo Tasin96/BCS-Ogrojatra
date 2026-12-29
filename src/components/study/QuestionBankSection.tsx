@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Bookmark, CheckCircle2, Search, XCircle } from 'lucide-react';
+import { Bookmark, CheckCircle2, ExternalLink, Search, XCircle } from 'lucide-react';
+import { EmptyState } from '../ui/EmptyState';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { usePlatformData } from '../../data/platformStore';
 import { formatNumber, formatShortDate } from '../../lib/format';
@@ -54,6 +55,7 @@ export function QuestionBankSection() {
           />
           <input
             id="qbank-search"
+            name="qbankSearch"
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -107,6 +109,24 @@ export function QuestionBankSection() {
       </p>
 
       <div className="space-y-4">
+        {filtered.length === 0 ? (
+          <EmptyState
+            icon={<Search className="h-5 w-5" aria-hidden="true" />}
+            title={lang === 'bn' ? 'কোনো প্রশ্ন পাওয়া যায়নি' : 'No matching questions found'}
+            description={
+              lang === 'bn'
+                ? 'ফিল্টার পরিবর্তন করে অথবা সব প্রশ্ন দেখুন।'
+                : 'Try adjusting your filters or clearing the search query.'
+            }
+            actionLabel={lang === 'bn' ? 'ফিল্টার রিসেট করুন' : 'Clear filters'}
+            onAction={() => {
+              setSubjectFilter('all');
+              setTypeFilter('all');
+              setOnlyBookmarked(false);
+              setSearch('');
+            }}
+          />
+        ) : null}
         {filtered.map((q, index) => {
           const subj = subjectMap.get(q.subjectId);
           const picked = selectedAnswers[q.id];
@@ -183,7 +203,20 @@ export function QuestionBankSection() {
 
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line-subtle pt-2.5 text-[11px] text-ink-muted">
                 <span>
-                  {lang === 'bn' ? 'সূত্র' : 'Source'}: {q.sourceLabel}
+                  {lang === 'bn' ? 'সূত্র' : 'Source'}:{' '}
+                  {q.sourceUrl ? (
+                    <a
+                      href={q.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-0.5 font-semibold text-brand-secondary-text hover:underline"
+                    >
+                      {q.sourceLabel}
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    q.sourceLabel
+                  )}
                 </span>
                 <span>
                   {lang === 'bn' ? 'হালনাগাদ' : 'Updated'}: {formatShortDate(q.updatedAt, lang)}

@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent } from 'react';
-import { Check, Eye, EyeOff, FileUp, Save } from 'lucide-react';
+import { Check, Eye, EyeOff, FileUp, Save, X } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { usePlatformData } from '../../data/platformStore';
 import { formatNumber } from '../../lib/format';
@@ -30,12 +30,31 @@ export function WrittenPracticeSection() {
 
   function handleFileUpload(promptId: string, event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
+    event.target.value = '';
     if (!file) return;
+    const allowedTypes = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp'];
+    if (!allowedTypes.includes(file.type)) {
+      showToast(
+        lang === 'bn'
+          ? 'কেবল PDF, PNG, JPG বা WEBP ফাইল আপলোড করা যাবে।'
+          : 'Only PDF, PNG, JPG, or WEBP files are allowed.',
+        'error',
+      );
+      return;
+    }
     if (file.size > 5 * 1024 * 1024) {
       showToast(lang === 'bn' ? 'ফাইল ৫MB-এর কম হতে হবে।' : 'File must be under 5 MB.', 'error');
       return;
     }
+    const existing = writtenSubmissions[promptId];
     setDraftFiles((prev) => ({ ...prev, [promptId]: file.name }));
+    saveWrittenSubmission({
+      promptId,
+      answerText: draftTexts[promptId] ?? existing?.answerText ?? '',
+      attachmentName: file.name,
+      checkedRubricIds: existing?.checkedRubricIds ?? [],
+      selfScore: existing?.selfScore ?? 0,
+    });
     showToast(
       lang === 'bn' ? `ফাইল সংযুক্ত হয়েছে: ${file.name}` : `Attached: ${file.name}`,
       'success',
@@ -127,6 +146,29 @@ export function WrittenPracticeSection() {
                   className="sr-only"
                 />
               </label>
+              {fileName ? (
+                <button
+                  type="button"
+                  aria-label={lang === 'bn' ? 'সংযুক্তি সরান' : 'Remove attachment'}
+                  onClick={() => {
+                    setDraftFiles((prev) => {
+                      const next = { ...prev };
+                      delete next[prompt.id];
+                      return next;
+                    });
+                    saveWrittenSubmission({
+                      promptId: prompt.id,
+                      answerText: text,
+                      attachmentName: null,
+                      checkedRubricIds: checkedIds,
+                      selfScore,
+                    });
+                  }}
+                  className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-line text-ink-muted hover:bg-danger-bg hover:text-danger"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              ) : null}
 
               <GlassButton
                 variant="primary"
