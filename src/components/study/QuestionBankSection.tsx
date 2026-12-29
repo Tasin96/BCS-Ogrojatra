@@ -3,6 +3,7 @@ import { Bookmark, CheckCircle2, ExternalLink, Search, XCircle } from 'lucide-re
 import { EmptyState } from '../ui/EmptyState';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { usePlatformData } from '../../data/platformStore';
+import { BCS_BATCHES } from '../../data/previousYearsSeed';
 import { formatNumber, formatShortDate } from '../../lib/format';
 import { cn } from '../../lib/cn';
 import { GlassCard } from '../ui/GlassCard';
@@ -31,6 +32,10 @@ export function QuestionBankSection() {
     for (const s of prelimSubjects) map.set(s.id, s);
     return map;
   }, [prelimSubjects]);
+  const batchMap = useMemo(
+    () => new Map(BCS_BATCHES.map((b) => [b.id, b])),
+    [],
+  );
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -73,6 +78,8 @@ export function QuestionBankSection() {
         </div>
 
         <select
+          id="qbank-subject-filter"
+          name="qbankSubject"
           aria-label={lang === 'bn' ? 'বিষয়' : 'Subject'}
           value={subjectFilter}
           onChange={(e) => setSubjectFilter(e.target.value)}
@@ -88,6 +95,8 @@ export function QuestionBankSection() {
         </select>
 
         <select
+          id="qbank-type-filter"
+          name="qbankType"
           aria-label={lang === 'bn' ? 'ধরন' : 'Type'}
           value={typeFilter}
           onChange={(e) => setTypeFilter(e.target.value as typeof typeFilter)}
@@ -147,7 +156,18 @@ export function QuestionBankSection() {
                 <div className="flex flex-wrap items-center gap-1.5">
                   <Badge variant="accent">#{formatNumber(index + 1, lang)}</Badge>
                   {subj ? <Badge variant="soft">{lang === 'bn' ? subj.nameBn : subj.nameEn}</Badge> : null}
-                  {q.examYearLabel ? <Badge variant="neutral">{q.examYearLabel}</Badge> : null}
+                  {q.examYearLabel ? (
+                    <Badge variant="neutral">
+                      {(() => {
+                        const batch = batchMap.get(q.examYearLabel);
+                        return batch
+                          ? lang === 'bn'
+                            ? batch.labelBn
+                            : batch.labelEn
+                          : q.examYearLabel;
+                      })()}
+                    </Badge>
+                  ) : null}
                   {q.isSample ? <SampleDataBadge label={lang === 'bn' ? 'নমুনা প্রশ্ন' : 'Sample'} /> : null}
                 </div>
                 <button

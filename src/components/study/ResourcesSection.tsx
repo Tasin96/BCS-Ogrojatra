@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Download,
   ExternalLink,
@@ -33,6 +33,13 @@ export function ResourcesSection() {
   const [priorityOnly, setPriorityOnly] = useState(false);
   const [search, setSearch] = useState('');
   const [activePdf, setActivePdf] = useState<BcsPdfItem | null>(null);
+  const readerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (activePdf) {
+      readerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [activePdf]);
 
   const totalPdfKb = useMemo(
     () => BCS_PDF_LIBRARY.reduce((sum, item) => sum + item.sizeKb, 0),
@@ -134,6 +141,7 @@ export function ResourcesSection() {
           </div>
           <button
             type="button"
+            aria-pressed={priorityOnly}
             onClick={() => setPriorityOnly((prev) => !prev)}
             className={cn(
               'cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all',
@@ -147,6 +155,7 @@ export function ResourcesSection() {
           </button>
           <button
             type="button"
+            aria-pressed={officialOnly}
             onClick={() => setOfficialOnly((prev) => !prev)}
             className={cn(
               'cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all',
@@ -190,7 +199,8 @@ export function ResourcesSection() {
 
       {/* In-App PDF Reader Drawer */}
       {activePdf ? (
-        <GlassCard variant="reading" padding="sm" className="space-y-3 border-[#713B4B]/40">
+        <div ref={readerRef} className="scroll-mt-20">
+          <GlassCard variant="reading" padding="sm" className="space-y-3 border-[#713B4B]/40">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="min-w-0">
               <h3 className="truncate text-base font-bold text-heading">
@@ -235,7 +245,8 @@ export function ResourcesSection() {
             title={lang === 'bn' ? activePdf.titleBn : activePdf.titleEn}
             className="h-[600px] w-full rounded-xl border border-line-subtle bg-white"
           />
-        </GlassCard>
+          </GlassCard>
+        </div>
       ) : null}
 
       {/* Embedded Downloadable PDF Library Grid */}

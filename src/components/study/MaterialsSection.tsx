@@ -204,7 +204,15 @@ export function MaterialsSection() {
                       </span>
                     ) : null}
                     <span className="text-xs font-semibold opacity-80">
-                      {subj ? (lang === 'bn' ? subj.nameBn : subj.nameEn) : ''}
+                      {note.id === 'note-super-one-liners'
+                        ? lang === 'bn'
+                          ? 'সকল ১০ বিষয়'
+                          : 'All 10 Subjects'
+                        : subj
+                          ? lang === 'bn'
+                            ? subj.nameBn
+                            : subj.nameEn
+                          : ''}
                     </span>
                   </div>
                   {ann?.isBookmarked ? (
@@ -230,11 +238,15 @@ export function MaterialsSection() {
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge variant="accent">
-                      {subjectMap.get(activeNote.subjectId)
+                      {activeNote.id === 'note-super-one-liners'
                         ? lang === 'bn'
-                          ? subjectMap.get(activeNote.subjectId)!.nameBn
-                          : subjectMap.get(activeNote.subjectId)!.nameEn
-                        : ''}
+                          ? 'সকল ১০ বিষয় (সমন্বিত)'
+                          : 'All 10 Subjects (Combined)'
+                        : subjectMap.get(activeNote.subjectId)
+                          ? lang === 'bn'
+                            ? subjectMap.get(activeNote.subjectId)!.nameBn
+                            : subjectMap.get(activeNote.subjectId)!.nameEn
+                          : ''}
                     </Badge>
                     {PRIORITY_NOTE_RANK.has(activeNote.id) ? (
                       <Badge variant="soft">
