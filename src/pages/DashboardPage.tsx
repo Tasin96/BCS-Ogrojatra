@@ -59,25 +59,24 @@ export function DashboardPage() {
     }
   }, []);
 
+  const userId = user?.id ?? null;
+
   const loadSnapshot = useCallback(async () => {
-    if (!user || !repository) {
+    if (!userId || !repository) {
       setLoadingTasks(false);
       return;
     }
     setLoadingTasks(true);
     setLoadError(null);
     try {
-      const [snap] = await Promise.all([
-        repository.getDashboardSnapshot(user.id),
-        platform.refreshLiveData(),
-      ]);
+      const snap = await repository.getDashboardSnapshot(userId);
       setTasks(snap.tasks);
     } catch (err) {
       setLoadError(err instanceof Error ? err.message : t('dash.loadErrorDesc'));
     } finally {
       setLoadingTasks(false);
     }
-  }, [repository, user, t, platform.refreshLiveData]);
+  }, [repository, userId, t]);
 
   useEffect(() => {
     void loadSnapshot();

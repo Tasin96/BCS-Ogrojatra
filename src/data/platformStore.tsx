@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -302,21 +303,36 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
     }
   }, [state, userId]);
 
+  const inFlightRefreshRef = useRef<{ key: string; promise: Promise<void> } | null>(null);
+
   const refreshLiveData = useCallback(async () => {
     const client = getSupabaseClient();
     if (!client) return;
-    const repo = new SupabasePlatformRepository(client);
-
-    const catalog = await repo.fetchExamCatalog();
-    if (catalog.stages.length > 0) setStages(catalog.stages);
-    if (catalog.subjects.length > 0) setDbSubjects(catalog.subjects);
-    setNotices(catalog.notices);
-
-    if (userId) {
-      const stats = await repo.fetchUserStats(userId);
-      setAttempts(stats.attempts);
-      setStreak(stats.streak);
+    const requestKey = userId ?? 'anon';
+    if (inFlightRefreshRef.current?.key === requestKey) {
+      return inFlightRefreshRef.current.promise;
     }
+
+    const promise = (async () => {
+      const repo = new SupabasePlatformRepository(client);
+      const catalog = await repo.fetchExamCatalog();
+      if (catalog.stages.length > 0) setStages(catalog.stages);
+      if (catalog.subjects.length > 0) setDbSubjects(catalog.subjects);
+      setNotices(catalog.notices);
+
+      if (userId) {
+        const stats = await repo.fetchUserStats(userId);
+        setAttempts(stats.attempts);
+        setStreak(stats.streak);
+      }
+    })().finally(() => {
+      if (inFlightRefreshRef.current?.promise === promise) {
+        inFlightRefreshRef.current = null;
+      }
+    });
+
+    inFlightRefreshRef.current = { key: requestKey, promise };
+    return promise;
   }, [userId]);
 
   useEffect(() => {

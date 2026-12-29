@@ -32,6 +32,7 @@ export function AuthPage() {
   const { theme, toggleTheme } = useTheme();
   const { showToast } = useToast();
   const {
+    user,
     isSupabaseConfigured,
     isPasswordRecovery,
     recoveryUrlError,
@@ -63,11 +64,10 @@ export function AuthPage() {
         ? 'পাসওয়ার্ড রিসেট লিংকটির মেয়াদ শেষ বা অবৈধ। অনুগ্রহ করে নতুন লিংক পাঠান।'
         : `Reset link is invalid or expired (${recoveryUrlError}). Please request a new link.`,
     );
-    clearRecoveryUrlError();
     if (typeof window !== 'undefined') {
       window.history.replaceState({}, '', '/auth');
     }
-  }, [recoveryUrlError, clearRecoveryUrlError, lang]);
+  }, [recoveryUrlError, lang]);
 
   function switchMode(next: AuthMode) {
     setMode(next);
@@ -336,9 +336,18 @@ export function AuthPage() {
             {bannerError ? (
               <div
                 role="alert"
-                className="mb-4 rounded-2xl border border-danger/30 bg-danger-bg px-3.5 py-2.5 text-sm font-medium text-danger"
+                className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-danger/30 bg-danger-bg px-3.5 py-2.5 text-sm font-medium text-danger"
               >
-                {bannerError}
+                <span>{bannerError}</span>
+                {user && recoveryUrlError ? (
+                  <button
+                    type="button"
+                    onClick={() => clearRecoveryUrlError()}
+                    className="cursor-pointer rounded-full border border-danger/40 px-2.5 py-0.5 text-xs font-semibold hover:bg-danger/10"
+                  >
+                    {lang === 'bn' ? 'ড্যাশবোর্ডে ফিরুন' : 'Back to Dashboard'}
+                  </button>
+                ) : null}
               </div>
             ) : null}
 
@@ -387,7 +396,13 @@ export function AuthPage() {
                   name="password"
                   label={t('auth.password')}
                   type={showPassword ? 'text' : 'password'}
-                  placeholder={t('auth.passwordPlaceholder')}
+                  placeholder={
+                    activeMode === 'signin'
+                      ? t('auth.passwordPlaceholder')
+                      : lang === 'bn'
+                        ? 'কমপক্ষে ৮ অক্ষর'
+                        : 'At least 8 characters'
+                  }
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   leftIcon={<Lock className="h-4 w-4" />}

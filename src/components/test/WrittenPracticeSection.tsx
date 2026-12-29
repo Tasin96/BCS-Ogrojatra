@@ -235,6 +235,8 @@ export function WrittenPracticeSection() {
             </h3>
 
             <textarea
+              id={`written-answer-${prompt.id}`}
+              name={`writtenAnswer_${prompt.id}`}
               rows={4}
               value={text}
               onChange={(e) => setDraftTexts((prev) => ({ ...prev, [prompt.id]: e.target.value }))}
@@ -263,6 +265,8 @@ export function WrittenPracticeSection() {
                     : (fileName ?? (lang === 'bn' ? 'উত্তর আপলোড (PDF/ছবি)' : 'Upload answer (PDF/Img)'))}
                 </span>
                 <input
+                  id={`written-file-${prompt.id}`}
+                  name={`writtenFile_${prompt.id}`}
                   type="file"
                   accept="application/pdf,image/png,image/jpeg,image/webp"
                   disabled={uploadingPromptId === prompt.id}

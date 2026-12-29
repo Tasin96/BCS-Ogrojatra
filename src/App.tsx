@@ -51,13 +51,19 @@ function ProtectedShell({ children }: { children: ReactNode }) {
 }
 
 function AppRoutes() {
-  const { user, loading, isPasswordRecovery } = useAuth();
+  const { user, loading, isPasswordRecovery, recoveryUrlError } = useAuth();
 
   return (
     <Routes>
       <Route
         path="/auth"
-        element={!loading && user && !isPasswordRecovery ? <Navigate to="/" replace /> : <AuthPage />}
+        element={
+          !loading && user && !isPasswordRecovery && !recoveryUrlError ? (
+            <Navigate to="/" replace />
+          ) : (
+            <AuthPage />
+          )
+        }
       />
       <Route
         path="/"
