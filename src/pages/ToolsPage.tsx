@@ -505,7 +505,7 @@ export function ToolsPage() {
                 type="time"
                 value={reminder.time}
                 onChange={(e) => updateReminder({ time: e.target.value })}
-                aria-label="Reminder time"
+                aria-label={lang === 'bn' ? 'রিমাইন্ডার সময়' : 'Reminder time'}
                 style={{ backgroundColor: 'var(--glass-input-bg)' }}
                 className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink"
               />

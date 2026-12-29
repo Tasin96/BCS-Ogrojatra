@@ -21,6 +21,8 @@ describe('Zero-admin auto-feed schema and integrity', () => {
       expect(item.sourceUrl.startsWith('https://')).toBe(true);
       expect(item.title.length).toBeGreaterThanOrEqual(4);
       expect(item.title).not.toMatch(/<script/i);
+      const ageDays = (Date.now() - Date.parse(item.publishedAt)) / 86_400_000;
+      expect(ageDays, `Stale auto-feed item: ${item.id} (${item.publishedAt})`).toBeLessThanOrEqual(31);
     }
 
     const mapped = mapAutoFeedToCurrentAffairs(parsed.data);

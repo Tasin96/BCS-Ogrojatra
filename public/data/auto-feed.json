@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T22:23:45.793Z",
+  "generatedAt": "2026-12-29T22:33:06.258Z",
   "sources": [
     "bbc-bangla",
     "daily-star",
@@ -41,6 +41,61 @@
       "sourceLabel": "BBC World News",
       "sourceUrl": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
       "publishedAt": "2026-12-29T20:40:58.000Z"
+    },
+    {
+      "id": "auto-daily-star-36d4125b5cfe",
+      "title": "Star journo Jamil Khan gets CRAB reporting award",
+      "summary": "Mohammad Jamil Khan, head of the crime desk at The Daily Star, was among five journalists who received the All Crime.TV-Crime Reporters Association of Bangladesh (CRAB) Best Reporting Award 2026 yesterday.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/star-journo-jamil-khan-gets-crab-reporting-award-4373276",
+      "publishedAt": "2026-12-29T18:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-9c966cd20bd7",
+      "title": "Cultural org’s office occupied at DU",
+      "summary": "Activists of pro-NCP Jatiya Chhatra Shakti allegedly occupied the office of Pragati’r Paribrajok Dal (Prapad), a cultural and voluntary organisation at Dhaka University (DU), and locked it on Monday night.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/cultural-orgs-office-occupied-du-4373271",
+      "publishedAt": "2026-12-29T18:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-df2a7743591d",
+      "title": "Joint forces to curb violence",
+      "summary": "The government yesterday launched a nationwide “joint operation” to curb violence and strengthen public security, deploying the army in five districts.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/joint-forces-curb-violence-4373256",
+      "publishedAt": "2026-12-29T18:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-5af3eac34c1e",
+      "title": "Hasina’s voluntary return ‘obvious course to pursue’",
+      "summary": "India has said ousted prime minister Sheikh Hasina’s return depends on Dhaka.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/diplomacy/news/hasinas-voluntary-return-obvious-course-pursue-4373251",
+      "publishedAt": "2026-12-29T18:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-975acf4eea98",
+      "title": "Bir Protik Sitara Begum no more",
+      "summary": "Bir Protik Captain (retd) Dr Sitara Begum, who made outstanding contributions to the treatment of wounded freedom fighters during the Liberation War, died at a hospital in Washington of the United States yesterday. She was 80.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/obituary/news/bir-protik-sitara-begum-no-more-4373266",
+      "publishedAt": "2026-12-29T18:00:00.000Z"
     },
     {
       "id": "auto-bbc-world-e0bd4df9d559",
@@ -184,61 +239,6 @@
       "sourceLabel": "UN News (Official)",
       "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169080",
       "publishedAt": "2026-12-28T12:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-be504a72878c",
-      "title": "CU admin identifies 2 molesters",
-      "summary": "The administration of Chittagong University yesterday claimed to have identified two persons who sexually assaulted a female student on the campus on Sunday night.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/youth/education/campus/news/cu-admin-identifies-2-molesters-3076956",
-      "publishedAt": "2022-07-22T12:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-caa7893ee8f4",
-      "title": "Rohingya genocide case to proceed",
-      "summary": "The World Court yesterday rejected Myanmar’s objections to a genocide case over its treatment of the Muslim Rohingya minority, paving the way for the case to be heard in full.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/rohingya-influx/news/rohingya-genocide-case-proceed-3076971",
-      "publishedAt": "2022-07-22T12:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-d64340da5ade",
-      "title": "Need 1 week to assess situation",
-      "summary": "Admitting that the Power Division could not impose schedule-wise power cuts across the country, State Minister for Power, Energy and Mineral Resources Nasrul Hamid yesterday sought one week’s time to address the issue.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/need-1-week-assess-situation-3076976",
-      "publishedAt": "2022-07-22T12:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-f0f294dfd17a",
-      "title": "Wasfia 1st Bangladeshi to conquer K2",
-      "summary": "Renowned Bangladeshi mountaineer Wasfia Nazreen conquered the treacherous K2 in Pakistan, becoming the first person from Bangladesh to summit the second-tallest mountain in the world.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/wasfia-first-bangladeshi-conquer-k2-3076981",
-      "publishedAt": "2022-07-22T12:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-94320893a9e9",
-      "title": "CU sexual assault: Fingers pointed at BCL men",
-      "summary": "Those who sexually assaulted a female student on Chittagong University campus on July 17 night are members of Bangladesh Chhatra League, said police sources and CU BCL insiders.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/crime-justice/news/cu-sexual-assault-fingers-pointed-bcl-men-3076216",
-      "publishedAt": "2022-07-21T21:00:00.000Z"
     }
   ]
 }

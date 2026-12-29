@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 const OUT_PATH = path.join(process.cwd(), 'public', 'data', 'auto-feed.json');
 const TIMEOUT_MS = 10_000;
 const MAX_FEED_BYTES = 2 * 1024 * 1024;
+const MAX_ITEM_AGE_MS = 30 * 86_400_000;
 const USER_AGENT = 'BCS-Ogrojatra-FeedBot/1.0 (+https://bcs-ogrojatra.vercel.app)';
 
 const RSS_SOURCES = [
@@ -20,7 +21,7 @@ const RSS_SOURCES = [
   {
     id: 'daily-star',
     label: 'The Daily Star',
-    url: 'https://www.thedailystar.net/frontpage/rss.xml',
+    url: 'https://www.thedailystar.net/news/bangladesh/rss.xml',
     category: 'bangladesh',
     lang: 'en',
     limit: 5,
@@ -123,6 +124,8 @@ export function parseRssItems(xmlText, source, existingDatesById = new Map()) {
     const id = makeStableId(`auto-${source.id}`, cleanUrl);
     const rawDate = extractTag(block, 'pubDate') || extractTag(block, 'dc:date');
     const pubDate = normalizeDate(rawDate, existingDatesById.get(id) ?? null);
+    const ageMs = Date.now() - Date.parse(pubDate);
+    if (Number.isFinite(ageMs) && ageMs > MAX_ITEM_AGE_MS) continue;
 
     items.push({
       id,
