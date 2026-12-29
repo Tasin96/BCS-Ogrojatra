@@ -57,7 +57,7 @@ export interface BcsPdfItem {
 /**
  * Built-in, downloadable, offline-ready PDF library stored inside `public/pdfs/`.
  * Ordered by BCS exam priority so highest-yield resources appear FIRST.
- * Zero pirated books: 16 original curated Bangla study booklets generated directly from
+ * Zero pirated books: 22 original curated Bangla study booklets generated directly from
  * verified in-repo sources + 2 public-domain / official UN legal documents.
  */
 export const BCS_PDF_LIBRARY: BcsPdfItem[] = [
@@ -118,15 +118,15 @@ export const BCS_PDF_LIBRARY: BcsPdfItem[] = [
   {
     id: 'pdf-notes',
     category: 'textbooks',
-    titleBn: 'প্রিলিমিনারি ১০ বিষয়ের ২৬ অধ্যায় মাস্টার নোটস',
-    titleEn: 'All 10 Subjects Master Notes (26 Chapters)',
+    titleBn: 'প্রিলিমিনারি ১০ বিষয়ের ৩৬ অধ্যায় মাস্টার নোটস',
+    titleEn: 'All 10 Subjects Master Notes (36 Chapters)',
     descriptionBn:
-      '৫০টি সোনালি তথ্য, বাংলা সাহিত্য-ব্যাকরণ-বাগধারা, ইংরেজি গ্রামার-সাহিত্য-উদ্ধৃতি, সংবিধান, ১৯৫২–৭১ ইতিহাস, জাতিসংঘ, গণিত, বিজ্ঞান, আইসিটি, মানসিক দক্ষতা, সুশাসন ও ভূগোল।',
+      '১০টি বিষয়ের প্রতিটি কভার করে ৩৬টি পূর্ণাঙ্গ রিভিশন অধ্যায় — ৫০ সোনালি তথ্য, সাহিত্য, সংবিধান, গণিত, বিজ্ঞান, আইসিটি ও ভূগোল।',
     descriptionEn:
-      '26 comprehensive original revision chapters covering all 10 Preliminary subjects.',
+      '36 comprehensive original revision chapters covering all 10 Preliminary subjects.',
     filePath: '/pdfs/03-bcs-master-notes-10-subjects.pdf',
     fileName: '03-bcs-master-notes-10-subjects.pdf',
-    sizeKb: 365,
+    sizeKb: 489,
     tagBn: 'মাস্টার নোটস PDF',
     tagEn: 'Master Notes PDF',
     sourceLabel: 'বিসিএস অগ্রযাত্রা (NCTB ও bdlaws ভিত্তিক)',
@@ -136,18 +136,90 @@ export const BCS_PDF_LIBRARY: BcsPdfItem[] = [
   {
     id: 'pdf-mcq',
     category: 'archives',
-    titleBn: 'বিষয়ভিত্তিক অনুশীলন MCQ ওয়ার্কবুক (১২৯টি)',
-    titleEn: 'Subject-Wise Practice MCQ Workbook (129)',
+    titleBn: 'বিষয়ভিত্তিক অনুশীলন MCQ ওয়ার্কবুক (১৭৯টি)',
+    titleEn: 'Subject-Wise Practice MCQ Workbook (179)',
     descriptionBn:
-      '১০টি বিষয়ের ১২৯টি মৌলিক ও যাচাইকৃত অনুশীলন MCQ প্রশ্নপত্র এবং শেষে পূর্ণাঙ্গ উত্তরমালা ও ব্যাখ্যা।',
+      '১০টি বিষয়ের ১৭৯টি মৌলিক ও যাচাইকৃত অনুশীলন MCQ প্রশ্নপত্র এবং শেষে পূর্ণাঙ্গ উত্তরমালা ও ব্যাখ্যা।',
     descriptionEn:
-      '129 original conceptual & verified-fact MCQs across all 10 Preliminary subjects with full answer key.',
+      '179 original conceptual & verified-fact MCQs across all 10 Preliminary subjects with full answer key.',
     filePath: '/pdfs/08-bcs-practice-mcq-workbook.pdf',
     fileName: '08-bcs-practice-mcq-workbook.pdf',
-    sizeKb: 1126,
+    sizeKb: 1510,
     tagBn: 'ওয়ার্কবুক PDF',
     tagEn: 'Workbook PDF',
     sourceLabel: 'বিসিএস অগ্রযাত্রা মৌলিক অনুশীলন',
+    isOfficialDoc: false,
+    isPriority: true,
+  },
+  {
+    id: 'pdf-bd-amendments',
+    category: 'law_stats',
+    titleBn: 'বাংলাদেশের সংবিধান: ১১ ভাগ, ৭ তফসিল ও সংশোধনী',
+    titleEn: 'BD Constitution: 11 Parts, 7 Schedules & Amendments',
+    descriptionBn:
+      'সংবিধানের পূর্ণাঙ্গ কাঠামো (১৫৩ অনুচ্ছেদ), ১১ ভাগ, ৭ তফসিল এবং ঐতিহাসিকভাবে গুরুত্বপূর্ণ সংশোধনীর সারসংক্ষেপ।',
+    descriptionEn:
+      'Complete structural reference for the Constitution’s 11 parts, 7 schedules, and landmark historic amendments.',
+    filePath: '/pdfs/19-bcs-bd-constitution-amendments.pdf',
+    fileName: '19-bcs-bd-constitution-amendments.pdf',
+    sizeKb: 73,
+    tagBn: 'সংবিধান মাস্টার PDF',
+    tagEn: 'Constitution PDF',
+    sourceLabel: 'bdlaws.minlaw.gov.bd ভিত্তিক',
+    isOfficialDoc: false,
+    isPriority: true,
+  },
+  {
+    id: 'pdf-bn-authors',
+    category: 'textbooks',
+    titleBn: 'বাংলা সাহিত্য: ছদ্মনাম, উপাধি ও প্রথম রচনা',
+    titleEn: 'Bangla Literature: Pseudonyms, Titles & Firsts',
+    descriptionBn:
+      'রবীন্দ্রনাথ, নজরুল, প্রমথ চৌধুরী, বঙ্কিমচন্দ্র, জসীম উদ্‌দীনসহ শীর্ষ লেখকদের ছদ্মনাম, উপাধি, প্রথম কীর্তি ও যুগবিভাগ।',
+    descriptionEn:
+      'High-yield Bangla authors, pen names, honorific titles, literary firsts & eras.',
+    filePath: '/pdfs/17-bcs-bangla-authors-pseudonyms.pdf',
+    fileName: '17-bcs-bangla-authors-pseudonyms.pdf',
+    sizeKb: 77,
+    tagBn: 'বাংলা সাহিত্য PDF',
+    tagEn: 'Bangla Lit PDF',
+    sourceLabel: 'NCTB বাংলা সাহিত্যপাঠ ভিত্তিক',
+    isOfficialDoc: false,
+    isPriority: true,
+  },
+  {
+    id: 'pdf-en-lit-master',
+    category: 'textbooks',
+    titleBn: 'English Literature: Authors, Plays, Novels & Eras',
+    titleEn: 'English Literature Master Guide (Eras & Works)',
+    descriptionBn:
+      'Shakespeare ও Marlowe থেকে Eliot, Orwell ও Hemingway পর্যন্ত শীর্ষ ইংরেজি লেখক, নাটক, উপন্যাস ও সাহিত্য অলংকার।',
+    descriptionEn:
+      'Signature authors, plays, novels, quotes & literary devices from Elizabethan to Modern periods.',
+    filePath: '/pdfs/18-bcs-english-literature-master-guide.pdf',
+    fileName: '18-bcs-english-literature-master-guide.pdf',
+    sizeKb: 78,
+    tagBn: 'English Lit PDF',
+    tagEn: 'English Lit PDF',
+    sourceLabel: 'Public Domain English Literature',
+    isOfficialDoc: false,
+    isPriority: true,
+  },
+  {
+    id: 'pdf-math-part2',
+    category: 'textbooks',
+    titleBn: 'গণিত শর্টকাট পার্ট-২: বীজগণিত, লগ ও জ্যামিতি',
+    titleEn: 'Math Shortcuts Part 2: Algebra, Logs & Geometry',
+    descriptionBn:
+      'বীজগণিতীয় অভেদ, সূচক-লগারিদম, সমান্তর-গুণোত্তর ধারা, জ্যামিতি, ত্রিকোণমিতি ও পাটিগণিতের দ্রুত সূত্র।',
+    descriptionEn:
+      'Algebraic identities, indices, logarithms, sequences, geometry theorems & trig ratios.',
+    filePath: '/pdfs/20-bcs-math-algebra-geometry-shortcuts.pdf',
+    fileName: '20-bcs-math-algebra-geometry-shortcuts.pdf',
+    sizeKb: 95,
+    tagBn: 'গণিত মাস্টার PDF',
+    tagEn: 'Math Master PDF',
+    sourceLabel: 'NCTB মাধ্যমিক ও উচ্চতর গণিত ভিত্তিক',
     isOfficialDoc: false,
     isPriority: true,
   },
@@ -206,6 +278,40 @@ export const BCS_PDF_LIBRARY: BcsPdfItem[] = [
     isPriority: true,
   },
   {
+    id: 'pdf-sci-ict-part2',
+    category: 'textbooks',
+    titleBn: 'বিজ্ঞান ও আইসিটি পার্ট-২: পদার্থ, রসায়ন, DBMS ও AI',
+    titleEn: 'Science & ICT Part 2: Optics, Chemistry, DBMS & AI',
+    descriptionBn:
+      'আলো, বিদ্যুৎ, দৈনন্দিন রসায়ন, মানবদেহ, অপারেটিং সিস্টেম, SQL/DBMS, ক্লাউড কম্পিউটিং (IaaS/PaaS/SaaS) ও AI মৌলিক ধারণা।',
+    descriptionEn:
+      'Optics, electricity, everyday chemistry, OS, relational SQL keys, cloud tiers & AI fundamentals.',
+    filePath: '/pdfs/21-bcs-science-ict-deep-notes.pdf',
+    fileName: '21-bcs-science-ict-deep-notes.pdf',
+    sizeKb: 100,
+    tagBn: 'বিজ্ঞান ও ICT PDF',
+    tagEn: 'Science/ICT PDF',
+    sourceLabel: 'NCTB বিজ্ঞান ও HSC ICT ভিত্তিক',
+    isOfficialDoc: false,
+  },
+  {
+    id: 'pdf-ethics-mental-geo-part2',
+    category: 'international',
+    titleBn: 'নৈতিকতা, মানসিক দক্ষতা, বৈশ্বিক জোট ও ভূগোল পার্ট-২',
+    titleEn: 'Ethics, Mental Ability, BRICS/ASEAN & Geo Part 2',
+    descriptionBn:
+      'দার্শনিক মতবাদ, UNESCAP ৮ স্তম্ভ, দুদক/তথ্য অধিকার আইন, রক্তের সম্পর্ক/দর্পণ, BRICS/ASEAN আপডেট ও রামসার সাইট।',
+    descriptionEn:
+      'Thinkers, UNESCAP 8 pillars, BD laws, blood relations/mirrors, BRICS/ASEAN 2025 updates & Ramsar sites.',
+    filePath: '/pdfs/22-bcs-ethics-mental-geo-master.pdf',
+    fileName: '22-bcs-ethics-mental-geo-master.pdf',
+    sizeKb: 128,
+    tagBn: 'সমন্বিত মাস্টার PDF',
+    tagEn: 'Combined Master PDF',
+    sourceLabel: 'bdlaws, UNESCAP ও NCTB ভিত্তিক',
+    isOfficialDoc: false,
+  },
+  {
     id: 'pdf-intl-treaties',
     category: 'international',
     titleBn: 'আন্তর্জাতিক সংস্থা, সদর দপ্তর ও পরিবেশ চুক্তি',
@@ -259,15 +365,15 @@ export const BCS_PDF_LIBRARY: BcsPdfItem[] = [
   {
     id: 'pdf-vocab',
     category: 'textbooks',
-    titleBn: 'ফ্ল্যাশকার্ড (৭৫) ও ভোকাবুলারি প্যাক (৬০)',
-    titleEn: 'Flashcards (75) & Bilingual Vocabulary (60)',
+    titleBn: 'ফ্ল্যাশকার্ড (১০০) ও ভোকাবুলারি প্যাক (৮৫)',
+    titleEn: 'Flashcards (100) & Bilingual Vocabulary (85)',
     descriptionBn:
-      'দ্রুত রিভিশনের জন্য ৭৫টি উচ্চ-ফলনশীল ফ্ল্যাশকার্ড এবং ৬০টি ইংরেজি ও বাংলা শব্দভান্ডার, শুদ্ধ বানান ও বাগধারা।',
+      'দ্রুত রিভিশনের জন্য ১০০টি উচ্চ-ফলনশীল ফ্ল্যাশকার্ড এবং ৮৫টি ইংরেজি ও বাংলা শব্দভান্ডার, শুদ্ধ বানান ও বাগধারা।',
     descriptionEn:
-      '75 high-yield flashcards paired with 60 English/Bangla vocabulary, spelling & idiom entries.',
+      '100 high-yield flashcards paired with 85 English/Bangla vocabulary, spelling & idiom entries.',
     filePath: '/pdfs/05-bcs-vocabulary-flashcards.pdf',
     fileName: '05-bcs-vocabulary-flashcards.pdf',
-    sizeKb: 437,
+    sizeKb: 564,
     tagBn: 'রিভিশন প্যাক PDF',
     tagEn: 'Revision Pack PDF',
     sourceLabel: 'বিসিএস অগ্রযাত্রা মৌলিক সংকলন',
@@ -310,15 +416,15 @@ export const BCS_PDF_LIBRARY: BcsPdfItem[] = [
   {
     id: 'pdf-written',
     category: 'official_exam',
-    titleBn: 'লিখিত পরীক্ষা (৯০০ নম্বর) ১২ প্রশ্ন ও রুব্রিক',
-    titleEn: 'Written Exam (900 Marks) 12 Prompts & Rubrics',
+    titleBn: 'লিখিত পরীক্ষা (৯০০ নম্বর) ১৮ প্রশ্ন ও রুব্রিক',
+    titleEn: 'Written Exam (900 Marks) 18 Prompts & Rubrics',
     descriptionBn:
-      '৬টি সাধারণ ক্যাডার লিখিত পেপারের নম্বর বণ্টন, প্রতি পেপারে ২টি করে ১২টি প্রশ্ন, মডেল উত্তর ও স্ব-মূল্যায়ন রুব্রিক।',
+      '৬টি সাধারণ ক্যাডার লিখিত পেপারের নম্বর বণ্টন, প্রতি পেপারে ৩টি করে ১৮টি প্রশ্ন, মডেল উত্তর ও স্ব-মূল্যায়ন রুব্রিক।',
     descriptionEn:
-      '6 Written paper marks breakdown, 12 practice prompts (2 per paper), model outlines & grading rubrics.',
+      '6 Written paper marks breakdown, 18 practice prompts (3 per paper), model outlines & grading rubrics.',
     filePath: '/pdfs/06-bcs-written-900-rubric.pdf',
     fileName: '06-bcs-written-900-rubric.pdf',
-    sizeKb: 213,
+    sizeKb: 305,
     tagBn: 'লিখিত গাইড PDF',
     tagEn: 'Written Guide PDF',
     sourceLabel: 'বিসিএস অগ্রযাত্রা মৌলিক লিখিত অনুশীলন',

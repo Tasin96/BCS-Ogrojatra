@@ -50,6 +50,13 @@ import {
   SUPER_QUESTIONS,
   SUPER_STUDY_NOTES,
 } from '../src/data/superRevisionPack.ts';
+import {
+  ALL_SUBJ_FLASHCARDS,
+  ALL_SUBJ_NOTES,
+  ALL_SUBJ_QUESTIONS,
+  ALL_SUBJ_VOCAB,
+  ALL_SUBJ_WRITTEN_PROMPTS,
+} from '../src/data/allSubjectsExpansionPack.ts';
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, 'public', 'pdfs');
@@ -206,6 +213,7 @@ const writtenSubjects = EXAM_SUBJECTS_REFERENCE.filter((s) => s.stageId === 'wri
 const allSyllabus = [...SEED_SYLLABUS_NODES, ...EXTRA_SYLLABUS_NODES, ...DEEP_SYLLABUS_NODES];
 const allNotes = [
   ...SUPER_STUDY_NOTES,
+  ...ALL_SUBJ_NOTES,
   ...SEED_STUDY_NOTES,
   ...EXTRA_STUDY_NOTES,
   ...DEEP_STUDY_NOTES,
@@ -213,20 +221,22 @@ const allNotes = [
 ];
 const allPracticeQuestions = [
   ...SUPER_QUESTIONS,
+  ...ALL_SUBJ_QUESTIONS,
   ...DEEP_PRACTICE_QUESTIONS,
   ...MEGA_QUESTIONS,
   ...SEED_QUESTIONS,
 ];
-const allWritten = [...SEED_WRITTEN_PROMPTS, ...MEGA_WRITTEN_PROMPTS];
+const allWritten = [...SEED_WRITTEN_PROMPTS, ...MEGA_WRITTEN_PROMPTS, ...ALL_SUBJ_WRITTEN_PROMPTS];
 const allViva = [...SEED_VIVA_QUESTIONS, ...MEGA_VIVA_QUESTIONS];
 const allFlashcards = [
   ...SUPER_FLASHCARDS,
+  ...ALL_SUBJ_FLASHCARDS,
   ...SEED_FLASHCARDS,
   ...EXTRA_FLASHCARDS,
   ...DEEP_FLASHCARDS,
   ...MEGA_FLASHCARDS,
 ];
-const allVocab = [...SEED_VOCAB, ...EXTRA_VOCAB, ...DEEP_VOCAB, ...MEGA_VOCAB];
+const allVocab = [...SEED_VOCAB, ...EXTRA_VOCAB, ...DEEP_VOCAB, ...MEGA_VOCAB, ...ALL_SUBJ_VOCAB];
 
 function wrapDoc(titleBn, subtitleBn, badgeBn, bodyHtml, sourceNote) {
   return `<!doctype html>
@@ -700,4 +710,58 @@ renderNotesPack(
   'আন্তর্জাতিক প্রণালী, খাল, মহাসাগরীয় খাত, বৈজ্ঞানিক আবিষ্কার এবং বাংলাদেশের নদ-নদী ও সুশাসন',
   'সাধারণ জ্ঞান PDF',
   ['note-world-geo-capitals-straits', 'note-geo-bd-rivers-ethics'],
+);
+
+// 17. Bangla Authors, Pseudonyms, Titles & Firsts (Priority)
+renderNotesPack(
+  '17-bcs-bangla-authors-pseudonyms.pdf',
+  'বাংলা সাহিত্য: ছদ্মনাম, উপাধি ও প্রথম রচনা',
+  'বিসিএস বাংলা সাহিত্যের শীর্ষ লেখক, ছদ্মনাম, উপাধি, প্রথম কীর্তি এবং যুগবিভাগ',
+  'বাংলা সাহিত্য PDF',
+  ['note-bn-authors-pseudonyms', 'note-bn-lit-eras'],
+);
+
+// 18. English Literature Master Guide (Priority)
+renderNotesPack(
+  '18-bcs-english-literature-master-guide.pdf',
+  'English Literature: Authors, Plays, Novels & Periods',
+  'Elizabethan থেকে Modern যুগ পর্যন্ত শীর্ষ ইংরেজি লেখক, নাটক, উপন্যাস ও সাহিত্য অলংকার',
+  'English Lit PDF',
+  ['note-en-literature-authors-works', 'note-en-synonyms-quotes'],
+);
+
+// 19. Bangladesh Constitution Parts, Schedules & Amendments (Priority)
+renderNotesPack(
+  '19-bcs-bd-constitution-amendments.pdf',
+  'বাংলাদেশের সংবিধান: ১১ ভাগ, ৭ তফসিল ও সংশোধনী',
+  'সংবিধানের পূর্ণ কাঠামো, ঐতিহাসিক সংশোধনী ও মূল অনুচ্ছেদসমূহের প্রামাণ্য সারসংক্ষেপ',
+  'সংবিধান মাস্টার PDF',
+  ['note-bd-constitution-schedules-amendments', 'note-bd-constitution-articles'],
+);
+
+// 20. Math Algebra, Indices, Logs & Geometry Shortcuts (Priority)
+renderNotesPack(
+  '20-bcs-math-algebra-geometry-shortcuts.pdf',
+  'গণিত শর্টকাট পার্ট-২: বীজগণিত, লগ ও জ্যামিতি',
+  'বীজগণিতীয় অভেদ, সূচক-লগারিদম, ধারা, জ্যামিতি, ত্রিকোণমিতি ও পাটিগণিত সূত্র সংকলন',
+  'গণিত মাস্টার PDF',
+  ['note-math-algebra-geometry-shortcuts', 'note-math-formulas'],
+);
+
+// 21. Science & ICT Deep Revision (Part 2)
+renderNotesPack(
+  '21-bcs-science-ict-deep-notes.pdf',
+  'বিজ্ঞান ও আইসিটি পার্ট-২: পদার্থ, রসায়ন, DBMS ও AI',
+  'আলো, বিদ্যুৎ, দৈনন্দিন রসায়ন, মানবদেহ, অপারেটিং সিস্টেম, SQL/DBMS, ক্লাউড ও কৃত্রিম বুদ্ধিমত্তা',
+  'বিজ্ঞান ও ICT PDF',
+  ['note-sci-physics-chemistry-everyday', 'note-ict-dbms-os-cloud-ai'],
+);
+
+// 22. Ethics, Mental Ability, Global Blocs & Environment (Part 2)
+renderNotesPack(
+  '22-bcs-ethics-mental-geo-master.pdf',
+  'নৈতিকতা, মানসিক দক্ষতা, বৈশ্বিক জোট ও ভূগোল পার্ট-২',
+  'দার্শনিক মতবাদ, UNESCAP ৮ স্তম্ভ, দুদক/তথ্য অধিকার, রক্তের সম্পর্ক/দর্পণ, BRICS/ASEAN ও রামসার সাইট',
+  'সমন্বিত মাস্টার PDF',
+  ['note-ethics-thinkers-laws-bd', 'note-mental-verbal-spatial-drills', 'note-geo-climate-bd-resources', 'note-intl-geopolitics-nobel-awards'],
 );

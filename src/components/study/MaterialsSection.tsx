@@ -20,10 +20,14 @@ import { useToast } from '../ui/Toast';
 
 const PRIORITY_NOTE_IDS: readonly string[] = [
   'note-super-one-liners',
+  'note-bd-constitution-schedules-amendments',
   'note-bd-constitution-articles',
   'note-bd-history-timeline',
+  'note-bn-authors-pseudonyms',
   'note-bn-lit-eras',
+  'note-en-literature-authors-works',
   'note-en-grammar-rules',
+  'note-math-algebra-geometry-shortcuts',
   'note-math-formulas',
   'note-ict-network-security',
   'note-intl-orgs-hq',

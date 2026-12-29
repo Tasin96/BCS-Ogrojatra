@@ -28,6 +28,13 @@ import {
   SUPER_QUESTIONS,
   SUPER_STUDY_NOTES,
 } from '../data/superRevisionPack';
+import {
+  ALL_SUBJ_FLASHCARDS,
+  ALL_SUBJ_NOTES,
+  ALL_SUBJ_QUESTIONS,
+  ALL_SUBJ_VOCAB,
+  ALL_SUBJ_WRITTEN_PROMPTS,
+} from '../data/allSubjectsExpansionPack';
 import { BCS_PDF_LIBRARY, BCS_RESOURCES } from '../data/resourcesCatalog';
 import { EXAM_SUBJECTS_REFERENCE } from '../data/examCatalog';
 
@@ -101,6 +108,7 @@ describe('Content integrity & syllabus coverage', () => {
       ...DEEP_PRACTICE_QUESTIONS,
       ...MEGA_QUESTIONS,
       ...SUPER_QUESTIONS,
+      ...ALL_SUBJ_QUESTIONS,
       ...PREVIOUS_YEAR_QUESTIONS,
     ]) {
       expect(allIds.has(q.id), `Duplicate id: ${q.id}`).toBe(false);
@@ -111,8 +119,9 @@ describe('Content integrity & syllabus coverage', () => {
         DEEP_PRACTICE_QUESTIONS.length +
         MEGA_QUESTIONS.length +
         SUPER_QUESTIONS.length +
+        ALL_SUBJ_QUESTIONS.length +
         PREVIOUS_YEAR_QUESTIONS.length,
-    ).toBeGreaterThanOrEqual(183);
+    ).toBeGreaterThanOrEqual(233);
 
     for (const q of PREVIOUS_YEAR_QUESTIONS) {
       expect(q.questionType).toBe('previous_year');
@@ -129,9 +138,10 @@ describe('Content integrity & syllabus coverage', () => {
     }
   });
 
-  it('validates master, deep, mega, and super libraries cover all 10 subjects cleanly', () => {
+  it('validates master, deep, mega, super, and all-subject libraries cover all 10 subjects cleanly', () => {
     const allNotes = [
       ...SUPER_STUDY_NOTES,
+      ...ALL_SUBJ_NOTES,
       ...SEED_STUDY_NOTES,
       ...EXTRA_STUDY_NOTES,
       ...DEEP_STUDY_NOTES,
@@ -139,33 +149,36 @@ describe('Content integrity & syllabus coverage', () => {
     ];
     const noteSubjects = new Set(allNotes.map((n) => n.subjectId));
     expect(noteSubjects.size).toBe(10);
-    expect(allNotes.length).toBeGreaterThanOrEqual(26);
+    expect(allNotes.length).toBeGreaterThanOrEqual(36);
 
     const syllabusSubtopics = [...SEED_SYLLABUS_NODES, ...EXTRA_SYLLABUS_NODES, ...DEEP_SYLLABUS_NODES].filter(
       (n) => n.level === 'subtopic',
     );
     expect(syllabusSubtopics.length).toBeGreaterThanOrEqual(49);
-    expect(
-      [...SUPER_FLASHCARDS, ...SEED_FLASHCARDS, ...EXTRA_FLASHCARDS, ...DEEP_FLASHCARDS, ...MEGA_FLASHCARDS].length,
-    ).toBeGreaterThanOrEqual(75);
-    expect([...SEED_VOCAB, ...EXTRA_VOCAB, ...DEEP_VOCAB, ...MEGA_VOCAB].length).toBeGreaterThanOrEqual(60);
-    expect([...SEED_WRITTEN_PROMPTS, ...MEGA_WRITTEN_PROMPTS].length).toBe(12);
-    expect([...SEED_VIVA_QUESTIONS, ...MEGA_VIVA_QUESTIONS].length).toBe(16);
-
-    // Verify no duplicate note or flashcard IDs
-    expect(new Set(allNotes.map((n) => n.id)).size).toBe(allNotes.length);
     const allFlashcards = [
       ...SUPER_FLASHCARDS,
+      ...ALL_SUBJ_FLASHCARDS,
       ...SEED_FLASHCARDS,
       ...EXTRA_FLASHCARDS,
       ...DEEP_FLASHCARDS,
       ...MEGA_FLASHCARDS,
     ];
+    expect(allFlashcards.length).toBeGreaterThanOrEqual(100);
+    const allVocab = [...SEED_VOCAB, ...EXTRA_VOCAB, ...DEEP_VOCAB, ...MEGA_VOCAB, ...ALL_SUBJ_VOCAB];
+    expect(allVocab.length).toBeGreaterThanOrEqual(85);
+    expect(new Set(allVocab.map((v) => v.id)).size).toBe(allVocab.length);
+    const allWritten = [...SEED_WRITTEN_PROMPTS, ...MEGA_WRITTEN_PROMPTS, ...ALL_SUBJ_WRITTEN_PROMPTS];
+    expect(allWritten.length).toBe(18);
+    expect(new Set(allWritten.map((w) => w.id)).size).toBe(allWritten.length);
+    expect([...SEED_VIVA_QUESTIONS, ...MEGA_VIVA_QUESTIONS].length).toBe(16);
+
+    // Verify no duplicate note or flashcard IDs
+    expect(new Set(allNotes.map((n) => n.id)).size).toBe(allNotes.length);
     expect(new Set(allFlashcards.map((f) => f.id)).size).toBe(allFlashcards.length);
   });
 
   it('validates all curated BCS PDF library entries, priority ordering, and resource links', () => {
-    expect(BCS_PDF_LIBRARY.length).toBeGreaterThanOrEqual(18);
+    expect(BCS_PDF_LIBRARY.length).toBeGreaterThanOrEqual(24);
     expect(BCS_PDF_LIBRARY[0]?.isPriority).toBe(true);
     const firstNonPriorityIdx = BCS_PDF_LIBRARY.findIndex((p) => !p.isPriority);
     if (firstNonPriorityIdx !== -1) {
@@ -195,9 +208,11 @@ describe('Content integrity & syllabus coverage', () => {
     for (const item of [
       ...PREVIOUS_YEAR_QUESTIONS,
       ...SUPER_QUESTIONS,
+      ...ALL_SUBJ_QUESTIONS,
       ...DEEP_PRACTICE_QUESTIONS,
       ...MEGA_QUESTIONS,
       ...SUPER_STUDY_NOTES,
+      ...ALL_SUBJ_NOTES,
       ...SEED_STUDY_NOTES,
       ...EXTRA_STUDY_NOTES,
       ...DEEP_STUDY_NOTES,
