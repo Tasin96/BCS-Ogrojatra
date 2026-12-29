@@ -178,6 +178,8 @@ export function ToolsPage() {
           <GlassCard>
             <form onSubmit={submitRoutine} className="grid grid-cols-1 gap-3 sm:grid-cols-12">
               <input
+                id="routine-start-time"
+                name="startTime"
                 type="time"
                 value={startTime}
                 onChange={(e) => setStartTime(e.target.value)}
@@ -186,6 +188,8 @@ export function ToolsPage() {
                 className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink sm:col-span-2"
               />
               <input
+                id="routine-end-time"
+                name="endTime"
                 type="time"
                 value={endTime}
                 onChange={(e) => setEndTime(e.target.value)}
@@ -194,6 +198,8 @@ export function ToolsPage() {
                 className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink sm:col-span-2"
               />
               <input
+                id="routine-label"
+                name="routineLabel"
                 type="text"
                 value={routineLabel}
                 onChange={(e) => setRoutineLabel(e.target.value)}
@@ -202,6 +208,8 @@ export function ToolsPage() {
                 className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink sm:col-span-4"
               />
               <select
+                id="routine-subject"
+                name="routineSubject"
                 value={routineSubjectId}
                 onChange={(e) => setRoutineSubjectId(e.target.value)}
                 aria-label={lang === 'bn' ? 'বিষয়' : 'Subject'}
@@ -329,6 +337,8 @@ export function ToolsPage() {
             </h2>
             <form onSubmit={submitFlashcard} className="space-y-3">
               <textarea
+                id="flashcard-front"
+                name="flashcardFront"
                 rows={2}
                 value={frontDraft}
                 onChange={(e) => setFrontDraft(e.target.value)}
@@ -337,6 +347,8 @@ export function ToolsPage() {
                 className="w-full rounded-xl border border-line p-3 text-sm text-ink"
               />
               <textarea
+                id="flashcard-back"
+                name="flashcardBack"
                 rows={2}
                 value={backDraft}
                 onChange={(e) => setBackDraft(e.target.value)}
@@ -357,6 +369,8 @@ export function ToolsPage() {
           <GlassCard>
             <form onSubmit={submitVocab} className="grid grid-cols-1 gap-2.5 sm:grid-cols-12">
               <select
+                id="vocab-lang"
+                name="vocabLang"
                 value={vocabLang}
                 onChange={(e) => setVocabLang(e.target.value as 'en' | 'bn')}
                 aria-label={lang === 'bn' ? 'ভাষা' : 'Language'}
@@ -367,6 +381,8 @@ export function ToolsPage() {
                 <option value="bn">বাংলা</option>
               </select>
               <input
+                id="vocab-word"
+                name="vocabWord"
                 type="text"
                 value={wordDraft}
                 onChange={(e) => setWordDraft(e.target.value)}
@@ -375,6 +391,8 @@ export function ToolsPage() {
                 className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink sm:col-span-2"
               />
               <input
+                id="vocab-meaning"
+                name="vocabMeaning"
                 type="text"
                 value={meaningDraft}
                 onChange={(e) => setMeaningDraft(e.target.value)}
@@ -383,6 +401,8 @@ export function ToolsPage() {
                 className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink sm:col-span-3"
               />
               <input
+                id="vocab-synonym"
+                name="vocabSynonym"
                 type="text"
                 value={synonymDraft}
                 onChange={(e) => setSynonymDraft(e.target.value)}
@@ -391,6 +411,8 @@ export function ToolsPage() {
                 className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink sm:col-span-2"
               />
               <input
+                id="vocab-example"
+                name="vocabExample"
                 type="text"
                 value={exampleDraft}
                 onChange={(e) => setExampleDraft(e.target.value)}
@@ -478,6 +500,8 @@ export function ToolsPage() {
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <input
+                id="reminder-time"
+                name="reminderTime"
                 type="time"
                 value={reminder.time}
                 onChange={(e) => updateReminder({ time: e.target.value })}

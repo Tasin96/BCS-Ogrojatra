@@ -105,6 +105,8 @@ export interface CsvQuestionParseResult {
   errors: CsvImportError[];
 }
 
+const MAX_CSV_IMPORT_ROWS = 500;
+
 export function parseQuestionsCsv(
   csvText: string,
   subjectIdByCode: Map<string, string>,
@@ -114,6 +116,17 @@ export function parseQuestionsCsv(
     return {
       items: [],
       errors: [{ rowNumber: 1, message: 'CSV must include a header row and at least one data row.' }],
+    };
+  }
+  if (rows.length - 1 > MAX_CSV_IMPORT_ROWS) {
+    return {
+      items: [],
+      errors: [
+        {
+          rowNumber: 1,
+          message: `CSV exceeds maximum batch size of ${MAX_CSV_IMPORT_ROWS} rows. Split into smaller files.`,
+        },
+      ],
     };
   }
 

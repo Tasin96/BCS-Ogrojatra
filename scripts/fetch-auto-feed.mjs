@@ -1,9 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { pathToFileURL } from 'node:url';
 
 const OUT_PATH = path.join(process.cwd(), 'public', 'data', 'auto-feed.json');
 const TIMEOUT_MS = 10_000;
+const MAX_FEED_BYTES = 2 * 1024 * 1024;
 const USER_AGENT = 'BCS-Ogrojatra-FeedBot/1.0 (+https://bcs-ogrojatra.vercel.app)';
 
 const RSS_SOURCES = [
@@ -87,9 +89,9 @@ function extractTag(block, tagName) {
   return match ? match[1] : '';
 }
 
-function normalizeDate(raw) {
+function normalizeDate(raw, fallbackIso = null) {
   const parsed = Date.parse(String(raw ?? '').trim());
-  if (!Number.isFinite(parsed)) return new Date().toISOString();
+  if (!Number.isFinite(parsed)) return fallbackIso ?? new Date().toISOString();
   return new Date(parsed).toISOString();
 }
 
@@ -98,7 +100,7 @@ function makeStableId(prefix, url) {
   return `${prefix}-${hash}`;
 }
 
-export function parseRssItems(xmlText, source) {
+export function parseRssItems(xmlText, source, existingDatesById = new Map()) {
   const items = [];
   const itemMatches = xmlText.match(/<item(?:\s[^>]*)?>[\s\S]*?<\/item>/gi) ?? [];
   const seenUrls = new Set();
@@ -112,17 +114,18 @@ export function parseRssItems(xmlText, source) {
       extractTag(block, 'description') || extractTag(block, 'content:encoded'),
       260,
     );
-    const pubDate = normalizeDate(
-      extractTag(block, 'pubDate') || extractTag(block, 'dc:date'),
-    );
 
     if (!title || title.length < 6 || !isSafeHttpsUrl(rawLink)) continue;
     const cleanUrl = new URL(rawLink).toString();
     if (seenUrls.has(cleanUrl)) continue;
     seenUrls.add(cleanUrl);
 
+    const id = makeStableId(`auto-${source.id}`, cleanUrl);
+    const rawDate = extractTag(block, 'pubDate') || extractTag(block, 'dc:date');
+    const pubDate = normalizeDate(rawDate, existingDatesById.get(id) ?? null);
+
     items.push({
-      id: makeStableId(`auto-${source.id}`, cleanUrl),
+      id,
       title,
       summary: summary || title,
       category: source.category,
@@ -137,8 +140,9 @@ export function parseRssItems(xmlText, source) {
   return items;
 }
 
-async function fetchSource(source) {
+async function fetchSource(source, existingDatesById) {
   const res = await fetch(source.url, {
+    redirect: 'follow',
     signal: AbortSignal.timeout(TIMEOUT_MS),
     headers: {
       'User-Agent': USER_AGENT,
@@ -148,8 +152,18 @@ async function fetchSource(source) {
   if (!res.ok) {
     throw new Error(`HTTP ${res.status} from ${source.url}`);
   }
+  if (res.url && !isSafeHttpsUrl(res.url)) {
+    throw new Error(`Unsafe redirect destination from ${source.url}`);
+  }
+  const declaredLen = Number(res.headers.get('content-length') ?? 0);
+  if (declaredLen > MAX_FEED_BYTES) {
+    throw new Error(`Feed too large (${declaredLen} bytes) from ${source.url}`);
+  }
   const xml = await res.text();
-  return parseRssItems(xml, source);
+  if (Buffer.byteLength(xml, 'utf8') > MAX_FEED_BYTES) {
+    throw new Error(`Feed body exceeded ${MAX_FEED_BYTES} bytes from ${source.url}`);
+  }
+  return parseRssItems(xml, source, existingDatesById);
 }
 
 function readExistingFeed() {
@@ -162,11 +176,21 @@ function readExistingFeed() {
 }
 
 function signatureOf(items) {
-  return items.map((item) => `${item.id}|${item.title}|${item.publishedAt}`).join('\n');
+  return items.map((item) => `${item.id}|${item.title}`).sort().join('\n');
 }
 
 async function main() {
-  const results = await Promise.allSettled(RSS_SOURCES.map((src) => fetchSource(src)));
+  const existing = readExistingFeed();
+  const existingDatesById = new Map();
+  if (existing && Array.isArray(existing.currentAffairs)) {
+    for (const item of existing.currentAffairs) {
+      if (item?.id && item?.publishedAt) existingDatesById.set(item.id, item.publishedAt);
+    }
+  }
+
+  const results = await Promise.allSettled(
+    RSS_SOURCES.map((src) => fetchSource(src, existingDatesById)),
+  );
   const collected = [];
   const activeSources = [];
   const seenGlobal = new Set();
@@ -190,7 +214,6 @@ async function main() {
   // Sort newest first
   collected.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
 
-  const existing = readExistingFeed();
   if (collected.length === 0) {
     if (existing && Array.isArray(existing.currentAffairs) && existing.currentAffairs.length > 0) {
       console.warn('[auto-feed] All feeds failed; keeping existing auto-feed.json intact.');
@@ -222,7 +245,7 @@ async function main() {
   console.log(`[auto-feed] Wrote ${collected.length} items across ${activeSources.length} sources to ${OUT_PATH}`);
 }
 
-if (import.meta.url === `file://${process.argv[1]?.replace(/\\/g, '/')}` || process.argv[1]?.endsWith('fetch-auto-feed.mjs')) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   main().catch((err) => {
     console.error('[auto-feed] Fatal error:', err);
     process.exitCode = 1;

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Pause, Play, RotateCcw, Timer } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { useAuth } from '../../auth/AuthContext';
 import { formatNumber, toBanglaDigits } from '../../lib/format';
 import { cn } from '../../lib/cn';
 import { GlassCard } from '../ui/GlassCard';
@@ -9,26 +10,32 @@ import { Badge } from '../ui/Badge';
 import { ProgressBar } from '../ui/ProgressBar';
 import { useToast } from '../ui/Toast';
 
-const SESSION_COUNT_KEY = 'bcs_ogrojatra_pomodoro_count';
-const DAILY_LOG_KEY = 'bcs_ogrojatra_pomodoro_daily_v1';
 const DAILY_TARGET = 4;
+
+function getSessionCountKey(userId: string | undefined): string {
+  return `bcs_ogrojatra_pomodoro_count_${userId ?? 'guest'}`;
+}
+
+function getDailyLogKey(userId: string | undefined): string {
+  return `bcs_ogrojatra_pomodoro_daily_${userId ?? 'guest'}_v1`;
+}
 
 function todayKey(): string {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-function readSessions(): number {
+function readSessions(key: string): number {
   try {
-    return Number(localStorage.getItem(SESSION_COUNT_KEY) ?? 0) || 0;
+    return Number(localStorage.getItem(key) ?? 0) || 0;
   } catch {
     return 0;
   }
 }
 
-function readTodaySessions(): number {
+function readTodaySessions(key: string): number {
   try {
-    const raw = localStorage.getItem(DAILY_LOG_KEY);
+    const raw = localStorage.getItem(key);
     if (!raw) return 0;
     const parsed = JSON.parse(raw) as { date?: string; count?: number };
     return parsed.date === todayKey() ? Number(parsed.count ?? 0) || 0 : 0;
@@ -39,13 +46,22 @@ function readTodaySessions(): number {
 
 export function StudyTimerWidget() {
   const { lang } = useLanguage();
+  const { user } = useAuth();
   const { showToast } = useToast();
+
+  const sessionCountKey = getSessionCountKey(user?.id);
+  const dailyLogKey = getDailyLogKey(user?.id);
 
   const [presetMinutes, setPresetMinutes] = useState<25 | 50 | 5>(25);
   const [secondsLeft, setSecondsLeft] = useState(25 * 60);
   const [running, setRunning] = useState(false);
-  const [sessions, setSessions] = useState<number>(readSessions);
-  const [todaySessions, setTodaySessions] = useState<number>(readTodaySessions);
+  const [sessions, setSessions] = useState<number>(() => readSessions(sessionCountKey));
+  const [todaySessions, setTodaySessions] = useState<number>(() => readTodaySessions(dailyLogKey));
+
+  useEffect(() => {
+    setSessions(readSessions(sessionCountKey));
+    setTodaySessions(readTodaySessions(dailyLogKey));
+  }, [sessionCountKey, dailyLogKey]);
 
   const totalSeconds = presetMinutes * 60;
   const progress = totalSeconds > 0 ? (totalSeconds - secondsLeft) / totalSeconds : 0;
@@ -61,7 +77,7 @@ export function StudyTimerWidget() {
         setSessions((prev) => {
           const next = prev + 1;
           try {
-            localStorage.setItem(SESSION_COUNT_KEY, String(next));
+            localStorage.setItem(sessionCountKey, String(next));
           } catch {
             // ignore
           }
@@ -70,7 +86,7 @@ export function StudyTimerWidget() {
         setTodaySessions((prev) => {
           const next = prev + 1;
           try {
-            localStorage.setItem(DAILY_LOG_KEY, JSON.stringify({ date: todayKey(), count: next }));
+            localStorage.setItem(dailyLogKey, JSON.stringify({ date: todayKey(), count: next }));
           } catch {
             // ignore
           }
@@ -87,7 +103,7 @@ export function StudyTimerWidget() {
     }
     const id = window.setTimeout(() => setSecondsLeft((s) => s - 1), 1000);
     return () => window.clearTimeout(id);
-  }, [running, secondsLeft, presetMinutes, lang, showToast]);
+  }, [running, secondsLeft, presetMinutes, lang, showToast, sessionCountKey, dailyLogKey]);
 
   function applyPreset(mins: 25 | 50 | 5) {
     setRunning(false);

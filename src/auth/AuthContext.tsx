@@ -296,7 +296,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       if (user) {
         localStorage.removeItem(`bcs_ogrojatra_user_${user.id}_v2`);
+        localStorage.removeItem(`bcs_ogrojatra_guideline_checklist_${user.id}_v1`);
+        localStorage.removeItem(`bcs_ogrojatra_pomodoro_count_${user.id}`);
+        localStorage.removeItem(`bcs_ogrojatra_pomodoro_daily_${user.id}_v1`);
       }
+      localStorage.removeItem('bcs_ogrojatra_pomodoro_count');
+      localStorage.removeItem('bcs_ogrojatra_pomodoro_daily_v1');
       await clearAllOfflineData();
     } catch {
       // Best-effort cleanup

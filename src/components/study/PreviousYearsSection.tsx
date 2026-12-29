@@ -231,22 +231,14 @@ export function PreviousYearsSection() {
           <EmptyState
             icon={<History className="h-5 w-5" aria-hidden="true" />}
             title={
-              batchFilter === '45'
-                ? lang === 'bn'
-                  ? '৪৫তম বিসিএস প্রশ্ন এখনো ইম্পোর্ট করা হয়নি'
-                  : '45th BCS questions not imported yet'
-                : lang === 'bn'
-                  ? 'কোনো প্রশ্ন পাওয়া যায়নি'
-                  : 'No questions found'
+              lang === 'bn'
+                ? 'কোনো প্রশ্ন পাওয়া যায়নি'
+                : 'No questions found'
             }
             description={
-              batchFilter === '45'
-                ? lang === 'bn'
-                  ? 'ভুল বা অনুমাননির্ভর তথ্য এড়াতে কেবল যাচাইকৃত প্রশ্ন রাখা হয়েছে। রিসোর্স হাব থেকে আর্কাইভ দেখুন অথবা CSV দিয়ে যুক্ত করুন।'
-                  : 'To avoid unverified content, browse verified archives in the Resources Hub or import via Admin CSV.'
-                : lang === 'bn'
-                  ? 'ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন।'
-                  : 'Try adjusting filters or clearing the search query.'
+              lang === 'bn'
+                ? 'ফিল্টার পরিবর্তন করে আবার চেষ্টা করুন অথবা অ্যাডমিন প্যানেল থেকে নতুন ব্যাচ CSV ইম্পোর্ট করুন।'
+                : 'Try adjusting filters, clearing the search query, or importing a new batch via Admin CSV.'
             }
             actionLabel={lang === 'bn' ? 'সব ব্যাচ দেখুন' : 'Show all batches'}
             onAction={() => {

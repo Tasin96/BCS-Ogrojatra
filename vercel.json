@@ -5,7 +5,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/((?!assets/|icons/|pdfs/|sw\\.js|theme-init\\.js|manifest\\.webmanifest).*)",
+      "source": "/((?!assets/|icons/|pdfs/|data/|sw\\.js|theme-init\\.js|manifest\\.webmanifest).*)",
       "destination": "/index.html"
     }
   ],
@@ -34,6 +34,13 @@
       "source": "/sw.js",
       "headers": [
         { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/data/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, must-revalidate" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
       ]
     },
     {

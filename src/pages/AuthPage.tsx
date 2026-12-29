@@ -14,7 +14,7 @@ import { useAuth } from '../auth/AuthContext';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useTheme } from '../theme/ThemeContext';
 import type { TranslationKey } from '../i18n/translations';
-import { forgotPasswordSchema, signInSchema, signUpSchema } from '../lib/validation';
+import { forgotPasswordSchema, resetPasswordSchema, signInSchema, signUpSchema } from '../lib/validation';
 import { AppLogo } from '../components/brand/AppLogo';
 import { GlowBackdrop } from '../components/layout/GlowBackdrop';
 import { GlassButton } from '../components/ui/GlassButton';
@@ -81,17 +81,19 @@ export function AuthPage() {
     setBannerSuccess(null);
 
     if (activeMode === 'recovery') {
-      if (password.length < 8) {
-        setFieldErrors({ password: 'auth.errPasswordSignupMin' });
-        return;
-      }
-      if (password !== confirmPassword) {
-        setFieldErrors({ confirmPassword: 'auth.errPasswordMismatch' });
+      const parsed = resetPasswordSchema.safeParse({ password, confirmPassword });
+      if (!parsed.success) {
+        const errors: Record<string, TranslationKey> = {};
+        for (const issue of parsed.error.issues) {
+          const key = String(issue.path[0] ?? 'password');
+          if (!errors[key]) errors[key] = issue.message as TranslationKey;
+        }
+        setFieldErrors(errors);
         return;
       }
       setSubmitting(true);
       try {
-        const result = await completePasswordRecovery(password);
+        const result = await completePasswordRecovery(parsed.data.password);
         if (result.errorMessageKey) setBannerError(t(result.errorMessageKey));
         else if (result.errorText) setBannerError(result.errorText);
         else {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createTaskSchema, signInSchema, signUpSchema, updateProfileSchema } from '../lib/validation';
+import { createTaskSchema, resetPasswordSchema, signInSchema, signUpSchema, updateProfileSchema } from '../lib/validation';
 
 describe('validation schemas', () => {
   it('validates sign-in inputs', () => {
@@ -27,6 +27,13 @@ describe('validation schemas', () => {
       targetBcsLabel: '৪৭তম বিসিএস',
     });
     expect(valid.success).toBe(true);
+  });
+
+  it('validates password reset length bounds and confirmation match', () => {
+    expect(resetPasswordSchema.safeParse({ password: 'short', confirmPassword: 'short' }).success).toBe(false);
+    expect(resetPasswordSchema.safeParse({ password: 'a'.repeat(129), confirmPassword: 'a'.repeat(129) }).success).toBe(false);
+    expect(resetPasswordSchema.safeParse({ password: 'Password123', confirmPassword: 'Password456' }).success).toBe(false);
+    expect(resetPasswordSchema.safeParse({ password: 'Password123', confirmPassword: 'Password123' }).success).toBe(true);
   });
 
   it('enforces task boundaries', () => {

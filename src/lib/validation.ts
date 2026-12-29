@@ -26,6 +26,16 @@ export const forgotPasswordSchema = z.object({
   email: z.string().trim().min(1, 'auth.errEmailRequired').email('auth.errEmailInvalid'),
 });
 
+export const resetPasswordSchema = z
+  .object({
+    password: z.string().min(8, 'auth.errPasswordSignupMin').max(128, 'auth.errPasswordMax'),
+    confirmPassword: z.string().min(1, 'auth.errConfirmRequired'),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: 'auth.errPasswordMismatch',
+    path: ['confirmPassword'],
+  });
+
 export const createTaskSchema = z.object({
   title: z
     .string()

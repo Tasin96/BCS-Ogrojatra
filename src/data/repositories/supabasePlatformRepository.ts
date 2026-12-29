@@ -511,6 +511,12 @@ export class SupabasePlatformRepository {
     if (error) throw new Error(error.message);
   }
 
+  async adminDeleteQuestion(questionId: string): Promise<void> {
+    if (!isUuid(questionId)) return;
+    const { error } = await this.client.from('questions').delete().eq('id', questionId);
+    if (error) throw new Error(error.message);
+  }
+
   async adminBulkInsertQuestions(
     items: QuestionItem[],
     dbSubjectIdByCode: Map<string, string>,

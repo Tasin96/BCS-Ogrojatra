@@ -259,7 +259,7 @@ interface PlatformContextValue extends PersistedUserState {
   clearErrorLog: () => void;
   upsertQuestion: (question: Omit<QuestionItem, 'id' | 'updatedAt'> & { id?: string }) => Promise<void>;
   bulkImportQuestions: (items: QuestionItem[]) => Promise<void>;
-  deleteQuestion: (questionId: string) => void;
+  deleteQuestion: (questionId: string) => Promise<void>;
   recordTestAttempt: (attempt: Omit<TestAttempt, 'id' | 'takenAt'>) => Promise<TestAttempt>;
   saveWrittenSubmission: (submission: Omit<WrittenSubmission, 'updatedAt'>) => void;
   toggleVivaChecklist: (itemKey: string) => void;
@@ -642,13 +642,22 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
     [user?.role, dbSubjectIdByCode, refSubjectCodeById],
   );
 
-  const deleteQuestion = useCallback((questionId: string) => {
-    setState((prev) => ({
-      ...prev,
-      questions: prev.questions.filter((q) => q.id !== questionId),
-      bookmarkedQuestionIds: prev.bookmarkedQuestionIds.filter((id) => id !== questionId),
-    }));
-  }, []);
+  const deleteQuestion = useCallback(
+    async (questionId: string) => {
+      const client = getSupabaseClient();
+      if (client && user?.role === 'admin') {
+        const repo = new SupabasePlatformRepository(client);
+        await repo.adminDeleteQuestion(questionId);
+      }
+      setState((prev) => ({
+        ...prev,
+        questions: prev.questions.filter((q) => q.id !== questionId),
+        bookmarkedQuestionIds: prev.bookmarkedQuestionIds.filter((id) => id !== questionId),
+        wrongQuestionIds: prev.wrongQuestionIds.filter((id) => id !== questionId),
+      }));
+    },
+    [user?.role],
+  );
 
   const recordTestAttempt = useCallback(
     async (attempt: Omit<TestAttempt, 'id' | 'takenAt'>): Promise<TestAttempt> => {

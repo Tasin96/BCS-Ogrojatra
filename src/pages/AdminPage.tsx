@@ -487,6 +487,9 @@ export function AdminPage() {
             <form onSubmit={(e) => void handleAddQuestion(e)} className="space-y-3">
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <select
+                  id="admin-q-subject"
+                  name="qSubjectId"
+                  aria-label={lang === 'bn' ? 'বিষয়' : 'Subject'}
                   value={qSubjectId}
                   onChange={(e) => setQSubjectId(e.target.value)}
                   style={{ backgroundColor: 'var(--glass-input-bg)' }}
@@ -499,6 +502,8 @@ export function AdminPage() {
                   ))}
                 </select>
                 <input
+                  id="admin-q-source"
+                  name="qSource"
                   value={qSource}
                   onChange={(e) => setQSource(e.target.value)}
                   placeholder={lang === 'bn' ? 'তথ্যসূত্র (Source)' : 'Source label'}
@@ -507,6 +512,8 @@ export function AdminPage() {
                 />
               </div>
               <textarea
+                id="admin-q-prompt"
+                name="qPrompt"
                 rows={2}
                 value={qPrompt}
                 onChange={(e) => setQPrompt(e.target.value)}
@@ -515,13 +522,16 @@ export function AdminPage() {
                 className="w-full rounded-xl border border-line p-3 text-sm text-ink"
               />
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                <input value={qOptA} onChange={(e) => setQOptA(e.target.value)} placeholder="Option A / ক" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-9 rounded-xl border border-line px-3 text-sm text-ink" />
-                <input value={qOptB} onChange={(e) => setQOptB(e.target.value)} placeholder="Option B / খ" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-9 rounded-xl border border-line px-3 text-sm text-ink" />
-                <input value={qOptC} onChange={(e) => setQOptC(e.target.value)} placeholder="Option C / গ" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-9 rounded-xl border border-line px-3 text-sm text-ink" />
-                <input value={qOptD} onChange={(e) => setQOptD(e.target.value)} placeholder="Option D / ঘ" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-9 rounded-xl border border-line px-3 text-sm text-ink" />
+                <input id="admin-q-opt-a" name="qOptA" value={qOptA} onChange={(e) => setQOptA(e.target.value)} placeholder="Option A / ক" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-9 rounded-xl border border-line px-3 text-sm text-ink" />
+                <input id="admin-q-opt-b" name="qOptB" value={qOptB} onChange={(e) => setQOptB(e.target.value)} placeholder="Option B / খ" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-9 rounded-xl border border-line px-3 text-sm text-ink" />
+                <input id="admin-q-opt-c" name="qOptC" value={qOptC} onChange={(e) => setQOptC(e.target.value)} placeholder="Option C / গ" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-9 rounded-xl border border-line px-3 text-sm text-ink" />
+                <input id="admin-q-opt-d" name="qOptD" value={qOptD} onChange={(e) => setQOptD(e.target.value)} placeholder="Option D / ঘ" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-9 rounded-xl border border-line px-3 text-sm text-ink" />
               </div>
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                 <select
+                  id="admin-q-correct"
+                  name="qCorrect"
+                  aria-label={lang === 'bn' ? 'সঠিক উত্তর' : 'Correct option'}
                   value={qCorrect}
                   onChange={(e) => setQCorrect(Number(e.target.value) as 0 | 1 | 2 | 3)}
                   style={{ backgroundColor: 'var(--glass-input-bg)' }}
@@ -533,6 +543,8 @@ export function AdminPage() {
                   <option value={3}>{lang === 'bn' ? 'সঠিক: ঘ / D' : 'Correct: D'}</option>
                 </select>
                 <input
+                  id="admin-q-explain"
+                  name="qExplain"
                   value={qExplain}
                   onChange={(e) => setQExplain(e.target.value)}
                   placeholder={lang === 'bn' ? 'ব্যাখ্যা...' : 'Explanation...'}
@@ -566,7 +578,13 @@ export function AdminPage() {
                     <button
                       type="button"
                       aria-label={lang === 'bn' ? 'প্রশ্ন মুছুন' : 'Delete question'}
-                      onClick={() => deleteQuestion(q.id)}
+                      onClick={() => {
+                        void deleteQuestion(q.id)
+                          .then(() => showToast(lang === 'bn' ? 'প্রশ্ন মুছে ফেলা হয়েছে।' : 'Question deleted.', 'info'))
+                          .catch((err: unknown) =>
+                            showToast(err instanceof Error ? err.message : lang === 'bn' ? 'মুছে ফেলা যায়নি।' : 'Delete failed.', 'error'),
+                          );
+                      }}
                       className="cursor-pointer rounded-full p-1.5 text-ink-muted hover:bg-danger-bg hover:text-danger"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -678,9 +696,9 @@ export function AdminPage() {
               {lang === 'bn' ? 'নতুন বিজ্ঞপ্তি যুক্ত করুন' : 'Publish Notice'}
             </h2>
             <form onSubmit={(e) => void handleAddNotice(e)} className="grid grid-cols-1 gap-2.5 sm:grid-cols-12">
-              <input value={nTitleBn} onChange={(e) => setNTitleBn(e.target.value)} placeholder="শিরোনাম (বাংলা)" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink sm:col-span-4" />
-              <input value={nTitleEn} onChange={(e) => setNTitleEn(e.target.value)} placeholder="Title (English)" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink sm:col-span-4" />
-              <input value={nUrl} onChange={(e) => setNUrl(e.target.value)} placeholder="https://bpsc.gov.bd" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink sm:col-span-2" />
+              <input id="admin-notice-title-bn" name="nTitleBn" value={nTitleBn} onChange={(e) => setNTitleBn(e.target.value)} placeholder="শিরোনাম (বাংলা)" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink sm:col-span-4" />
+              <input id="admin-notice-title-en" name="nTitleEn" value={nTitleEn} onChange={(e) => setNTitleEn(e.target.value)} placeholder="Title (English)" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink sm:col-span-4" />
+              <input id="admin-notice-url" name="nUrl" value={nUrl} onChange={(e) => setNUrl(e.target.value)} placeholder="https://bpsc.gov.bd" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink sm:col-span-2" />
               <GlassButton type="submit" size="sm" className="sm:col-span-2">
                 {lang === 'bn' ? 'প্রকাশ করুন' : 'Publish'}
               </GlassButton>

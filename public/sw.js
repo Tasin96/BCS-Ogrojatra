@@ -1,5 +1,5 @@
 /* BCS Ogrojatra — Offline-first Service Worker for App Shell, Fonts & Auto-Feed */
-const CACHE_NAME = 'bcs-ogrojatra-v4';
+const CACHE_NAME = 'bcs-ogrojatra-v5';
 const APP_SHELL = ['/', '/index.html', '/theme-init.js', '/manifest.webmanifest', '/icons/app-mark.svg'];
 
 self.addEventListener('install', (event) => {
@@ -29,8 +29,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  // Skip cross-origin API requests (e.g., Supabase live API calls)
-  if (url.origin !== self.location.origin) return;
+  // Skip cross-origin API requests (e.g., Supabase live API calls) and dynamic API paths
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
 
   // Network-first for HTML navigations & live auto-feed JSON so updates arrive promptly online
   if (request.mode === 'navigate') {

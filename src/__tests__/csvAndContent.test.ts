@@ -80,6 +80,16 @@ describe('CSV parser, sanitizer, and bulk import', () => {
     expect(result.items).toHaveLength(0);
     expect(result.errors).toHaveLength(2);
   });
+
+  it('rejects oversized CSV batches above 500 rows (DoS defense)', () => {
+    const codeMap = new Map(EXAM_SUBJECTS_REFERENCE.map((s) => [s.code, s.id]));
+    const header = 'subject_code,question_type,exam_year_label,difficulty,prompt_bn,option_a_bn,option_b_bn,option_c_bn,option_d_bn,correct_option_index,source_label';
+    const row = 'bangla,practice,,easy,"Valid prompt text","A","B","C","D",0,"Src"';
+    const giant = [header, ...Array.from({ length: 501 }, () => row)].join('\n');
+    const result = parseQuestionsCsv(giant, codeMap);
+    expect(result.items).toHaveLength(0);
+    expect(result.errors[0]?.message).toMatch(/500/);
+  });
 });
 
 describe('Content integrity & syllabus coverage', () => {
