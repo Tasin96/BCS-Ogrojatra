@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
 import { cn } from '../../lib/cn';
+import { generateId } from '../../lib/url';
 import { useLanguage } from '../../i18n/LanguageContext';
 
 type ToastTone = 'success' | 'error' | 'info';
@@ -33,7 +34,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
   const showToast = useCallback(
     (message: string, tone: ToastTone = 'info') => {
-      const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+      const id = generateId('toast');
       setItems((prev) => [...prev.slice(-2), { id, message, tone }]);
       window.setTimeout(() => dismiss(id), 3200);
     },

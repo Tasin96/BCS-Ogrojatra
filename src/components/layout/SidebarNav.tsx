@@ -35,10 +35,12 @@ export function SidebarNav() {
     { to: '/resources', label: lang === 'bn' ? 'রিসোর্স হাব' : 'Resources Hub', icon: Library },
     { to: '/tools', label: lang === 'bn' ? 'টুলস ও ফ্ল্যাশকার্ড' : 'Study Tools', icon: Wrench },
     { to: '/notices', label: lang === 'bn' ? 'নোটিশ বোর্ড' : 'Notices', icon: Bell },
-    ...(user?.isDemo || user?.role === 'admin'
-      ? [{ to: '/admin', label: lang === 'bn' ? 'অ্যাডমিন প্যানেল' : 'Admin Panel', icon: ShieldCheck }]
+    ...(user?.role === 'admin'
+      ? [
+          { to: '/admin', label: lang === 'bn' ? 'অ্যাডমিন প্যানেল' : 'Admin Panel', icon: ShieldCheck },
+          { to: '/design-system', label: t('nav.designSystem'), icon: Palette },
+        ]
       : []),
-    { to: '/design-system', label: t('nav.designSystem'), icon: Palette },
   ] as const;
 
   return (

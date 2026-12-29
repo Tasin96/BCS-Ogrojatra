@@ -1,17 +1,15 @@
 import { getSupabaseClient } from '../../lib/supabase';
-import { LocalDemoRepository } from './localDemoRepository';
 import { SupabaseDashboardRepository } from './supabaseRepository';
 import type { DashboardRepository } from './types';
 
-const demoRepoInstance = new LocalDemoRepository();
-
-export function createDashboardRepository(isDemoSession: boolean): DashboardRepository {
-  if (isDemoSession) {
-    return demoRepoInstance;
-  }
+/**
+ * Fail-closed repository factory: strictly requires configured Supabase client.
+ * Never falls back silently to demo or fake data.
+ */
+export function createDashboardRepository(): DashboardRepository {
   const client = getSupabaseClient();
   if (!client) {
-    return demoRepoInstance;
+    throw new Error('Supabase configuration missing. Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY.');
   }
   return new SupabaseDashboardRepository(client);
 }

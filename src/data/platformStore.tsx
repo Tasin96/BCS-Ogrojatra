@@ -22,19 +22,14 @@ import type {
   SubjectProgress,
   SyllabusNode,
   TestAttempt,
+  UserStreak,
   VivaQuestion,
   VocabItem,
   WrittenPrompt,
   WrittenSubmission,
 } from '../types/domain';
+import { EXAM_STAGES_REFERENCE, EXAM_SUBJECTS_REFERENCE } from './examCatalog';
 import {
-  SAMPLE_EXAM_STAGES,
-  SAMPLE_EXAM_SUBJECTS,
-  SAMPLE_NOTICES,
-  SAMPLE_TEST_ATTEMPTS,
-} from './sampleSeed';
-import {
-  INITIAL_COMPLETED_SYLLABUS_IDS,
   SEED_CURRENT_AFFAIRS,
   SEED_FLASHCARDS,
   SEED_QUESTIONS,
@@ -52,6 +47,10 @@ import {
   EXTRA_SYLLABUS_NODES,
   EXTRA_VOCAB,
 } from './masterLibrary';
+import { useAuth } from '../auth/AuthContext';
+import { getSupabaseClient } from '../lib/supabase';
+import { generateId } from '../lib/url';
+import { SupabasePlatformRepository } from './repositories/supabasePlatformRepository';
 import {
   clearAllOfflineData,
   clearSyncQueueItem,
@@ -62,13 +61,13 @@ import {
   type CachedPackRecord,
 } from './offline/indexedDb';
 
-const STORE_KEY = 'bcs_ogrojatra_platform_state_v1';
+const EMPTY_STREAK: UserStreak = {
+  currentStreak: 0,
+  longestStreak: 0,
+  lastStudyDate: null,
+};
 
-interface PersistedPlatformState {
-  stages: ExamStage[];
-  subjects: ExamSubject[];
-  notices: NoticeItem[];
-  attempts: TestAttempt[];
+interface PersistedUserState {
   syllabusNodes: SyllabusNode[];
   completedSyllabusIds: string[];
   notes: StudyNote[];
@@ -88,29 +87,34 @@ interface PersistedPlatformState {
   lastSyncedAt: string | null;
 }
 
+function getStorageKey(userId: string): string {
+  return `bcs_ogrojatra_user_${userId}_v2`;
+}
+
 function mergeById<T extends { id: string }>(existing: T[], additions: T[]): T[] {
   const seen = new Set(existing.map((item) => item.id));
   const missing = additions.filter((item) => !seen.has(item.id));
   return missing.length > 0 ? [...existing, ...missing] : existing;
 }
 
-function createInitialState(): PersistedPlatformState {
+/**
+ * Clean initial state for a real learner:
+ * - Zero fake personal progress, bookmarks, tasks, attempts, streaks, or placeholder notices.
+ * - Curated original BCS study materials, verified 40th–46th PYQs, flashcards & vocab are ready immediately.
+ */
+function createInitialUserState(): PersistedUserState {
   return {
-    stages: SAMPLE_EXAM_STAGES,
-    subjects: SAMPLE_EXAM_SUBJECTS,
-    notices: SAMPLE_NOTICES,
-    attempts: SAMPLE_TEST_ATTEMPTS,
     syllabusNodes: [...SEED_SYLLABUS_NODES, ...EXTRA_SYLLABUS_NODES],
-    completedSyllabusIds: INITIAL_COMPLETED_SYLLABUS_IDS,
+    completedSyllabusIds: [],
     notes: [...SEED_STUDY_NOTES, ...EXTRA_STUDY_NOTES],
     noteAnnotations: {},
     questions: [...PREVIOUS_YEAR_QUESTIONS, ...SEED_QUESTIONS],
-    bookmarkedQuestionIds: ['q-bn-1', 'q-ict-1', 'pyq-46-bd-1'],
+    bookmarkedQuestionIds: [],
     wrongQuestionIds: [],
     writtenPrompts: SEED_WRITTEN_PROMPTS,
     writtenSubmissions: {},
     vivaQuestions: SEED_VIVA_QUESTIONS,
-    vivaChecklist: ['docs'],
+    vivaChecklist: [],
     currentAffairs: SEED_CURRENT_AFFAIRS,
     routineBlocks: SEED_ROUTINE_BLOCKS,
     flashcards: [...SEED_FLASHCARDS, ...EXTRA_FLASHCARDS],
@@ -120,14 +124,13 @@ function createInitialState(): PersistedPlatformState {
   };
 }
 
-function loadState(): PersistedPlatformState {
+function loadUserState(userId: string | null): PersistedUserState {
+  if (!userId) return createInitialUserState();
   try {
-    const raw = localStorage.getItem(STORE_KEY);
-    if (!raw) return createInitialState();
-    const parsed = JSON.parse(raw) as Partial<PersistedPlatformState>;
-    const merged = { ...createInitialState(), ...parsed };
-    // Non-destructively merge newly added curated library items without wiping user progress
-    merged.subjects = mergeById(merged.subjects, SAMPLE_EXAM_SUBJECTS);
+    const raw = localStorage.getItem(getStorageKey(userId));
+    if (!raw) return createInitialUserState();
+    const parsed = JSON.parse(raw) as Partial<PersistedUserState>;
+    const merged = { ...createInitialUserState(), ...parsed };
     merged.questions = mergeById(merged.questions, PREVIOUS_YEAR_QUESTIONS);
     merged.syllabusNodes = mergeById(merged.syllabusNodes, EXTRA_SYLLABUS_NODES);
     merged.notes = mergeById(merged.notes, EXTRA_STUDY_NOTES);
@@ -137,11 +140,17 @@ function loadState(): PersistedPlatformState {
     merged.vocabItems = mergeById(merged.vocabItems, EXTRA_VOCAB);
     return merged;
   } catch {
-    return createInitialState();
+    return createInitialUserState();
   }
 }
 
-interface PlatformContextValue extends PersistedPlatformState {
+interface PlatformContextValue extends PersistedUserState {
+  stages: ExamStage[];
+  subjects: ExamSubject[];
+  notices: NoticeItem[];
+  attempts: TestAttempt[];
+  streak: UserStreak;
+  dbSubjectIdByCode: Map<string, string>;
   derivedSubjectProgress: SubjectProgress[];
   offlinePacks: CachedPackRecord[];
   pendingSyncCount: number;
@@ -156,16 +165,16 @@ interface PlatformContextValue extends PersistedPlatformState {
   recordWrongQuestions: (questionIds: string[]) => void;
   markQuestionMastered: (questionId: string) => void;
   clearErrorLog: () => void;
-  upsertQuestion: (question: Omit<QuestionItem, 'id' | 'updatedAt'> & { id?: string }) => void;
-  bulkImportQuestions: (items: QuestionItem[]) => void;
+  upsertQuestion: (question: Omit<QuestionItem, 'id' | 'updatedAt'> & { id?: string }) => Promise<void>;
+  bulkImportQuestions: (items: QuestionItem[]) => Promise<void>;
   deleteQuestion: (questionId: string) => void;
-  recordTestAttempt: (attempt: Omit<TestAttempt, 'id' | 'takenAt'>) => TestAttempt;
+  recordTestAttempt: (attempt: Omit<TestAttempt, 'id' | 'takenAt'>) => Promise<TestAttempt>;
   saveWrittenSubmission: (submission: Omit<WrittenSubmission, 'updatedAt'>) => void;
   toggleVivaChecklist: (itemKey: string) => void;
-  upsertNotice: (notice: Omit<NoticeItem, 'id' | 'updatedAt'> & { id?: string }) => void;
-  deleteNotice: (noticeId: string) => void;
-  updateExamStage: (stage: ExamStage) => void;
-  updateExamSubject: (subject: ExamSubject) => void;
+  upsertNotice: (notice: Omit<NoticeItem, 'id' | 'updatedAt'> & { id?: string }) => Promise<void>;
+  deleteNotice: (noticeId: string) => Promise<void>;
+  updateExamStage: (stage: ExamStage) => Promise<void>;
+  updateExamSubject: (subject: ExamSubject) => Promise<void>;
   addRoutineBlock: (block: Omit<RoutineBlock, 'id'>) => void;
   deleteRoutineBlock: (blockId: string) => void;
   addFlashcard: (card: Omit<FlashcardItem, 'id' | 'confidence' | 'reviewCount' | 'nextReviewAt'>) => void;
@@ -178,27 +187,101 @@ interface PlatformContextValue extends PersistedPlatformState {
   downloadOfflineStudyPack: () => Promise<number>;
   syncNow: () => Promise<void>;
   clearOfflineCache: () => Promise<void>;
-  resetAllDemoContent: () => void;
+  refreshLiveData: () => Promise<void>;
 }
 
 const PlatformContext = createContext<PlatformContextValue | null>(null);
 
-function makeId(prefix: string): string {
-  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-}
-
 export function PlatformProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<PersistedPlatformState>(loadState);
+  const { user } = useAuth();
+  const userId = user?.id ?? null;
+
+  const [state, setState] = useState<PersistedUserState>(() => loadUserState(userId));
+  const [stages, setStages] = useState<ExamStage[]>(EXAM_STAGES_REFERENCE);
+  const [dbSubjects, setDbSubjects] = useState<ExamSubject[]>([]);
+  const [notices, setNotices] = useState<NoticeItem[]>([]);
+  const [attempts, setAttempts] = useState<TestAttempt[]>([]);
+  const [streak, setStreak] = useState<UserStreak>(EMPTY_STREAK);
   const [offlinePacks, setOfflinePacks] = useState<CachedPackRecord[]>([]);
   const [pendingSyncCount, setPendingSyncCount] = useState(0);
 
+  // Switch cleanly to each authenticated user's isolated state (zero cross-user leakage)
   useEffect(() => {
-    try {
-      localStorage.setItem(STORE_KEY, JSON.stringify(state));
-    } catch {
-      // ignore storage quota errors
+    setState(loadUserState(userId));
+    if (!userId) {
+      setAttempts([]);
+      setStreak(EMPTY_STREAK);
+      setNotices([]);
     }
-  }, [state]);
+  }, [userId]);
+
+  useEffect(() => {
+    if (!userId) return;
+    try {
+      localStorage.setItem(getStorageKey(userId), JSON.stringify(state));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [state, userId]);
+
+  const refreshLiveData = useCallback(async () => {
+    const client = getSupabaseClient();
+    if (!client) return;
+    const repo = new SupabasePlatformRepository(client);
+
+    const catalog = await repo.fetchExamCatalog();
+    if (catalog.stages.length > 0) setStages(catalog.stages);
+    if (catalog.subjects.length > 0) setDbSubjects(catalog.subjects);
+    setNotices(catalog.notices);
+
+    if (userId) {
+      const stats = await repo.fetchUserStats(userId);
+      setAttempts(stats.attempts);
+      setStreak(stats.streak);
+    }
+  }, [userId]);
+
+  useEffect(() => {
+    void refreshLiveData().catch(() => {
+      // Keep cached catalog on transient offline load
+    });
+  }, [refreshLiveData]);
+
+  // Keep reference subject IDs consistent for curated syllabus/questions while exposing live DB marks/metadata
+  const subjects = useMemo<ExamSubject[]>(() => {
+    if (dbSubjects.length === 0) return EXAM_SUBJECTS_REFERENCE;
+    const dbByCode = new Map(dbSubjects.map((s) => [s.code, s]));
+    const merged = EXAM_SUBJECTS_REFERENCE.map((ref) => {
+      const live = dbByCode.get(ref.code);
+      if (!live) return ref;
+      return {
+        ...ref,
+        nameBn: live.nameBn,
+        nameEn: live.nameEn,
+        marks: live.marks,
+        questionCount: live.questionCount,
+        sortOrder: live.sortOrder,
+        sourceLabel: live.sourceLabel,
+        sourceUrl: live.sourceUrl,
+        updatedAt: live.updatedAt,
+      };
+    });
+    const refCodes = new Set(EXAM_SUBJECTS_REFERENCE.map((r) => r.code));
+    for (const extra of dbSubjects) {
+      if (!refCodes.has(extra.code)) merged.push(extra);
+    }
+    return merged;
+  }, [dbSubjects]);
+
+  const dbSubjectIdByCode = useMemo(
+    () => new Map(dbSubjects.map((s) => [s.code, s.id])),
+    [dbSubjects],
+  );
+
+  const refSubjectCodeById = useMemo(
+    () => new Map(subjects.map((s) => [s.id, s.code])),
+    [subjects],
+  );
 
   const refreshOfflineMeta = useCallback(async () => {
     try {
@@ -206,7 +289,7 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
       setOfflinePacks(packs);
       setPendingSyncCount(queue.length);
     } catch {
-      // ignore in restricted environments
+      // Ignore in restricted environments
     }
   }, []);
 
@@ -218,20 +301,19 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
     async (entityType: string, action: 'upsert' | 'delete', payload: Record<string, unknown>) => {
       try {
         await enqueueSyncMutation({
-          idempotencyKey: makeId(`${entityType}-${action}`),
+          idempotencyKey: generateId(`${entityType}-${action}`),
           entityType,
           action,
           payload,
         });
         await refreshOfflineMeta();
       } catch {
-        // offline queue is best-effort in browser demo mode
+        // Offline queue is best-effort
       }
     },
     [refreshOfflineMeta],
   );
 
-  // Derived O(n) SubjectProgress directly driven by syllabus checkboxes & test attempts
   const derivedSubjectProgress = useMemo<SubjectProgress[]>(() => {
     const completedSet = new Set(state.completedSyllabusIds);
     const countsBySubject = new Map<string, { completed: number; total: number }>();
@@ -245,7 +327,7 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
     }
 
     const accuracyBySubject = new Map<string, { correct: number; attempted: number }>();
-    for (const attempt of state.attempts) {
+    for (const attempt of attempts) {
       if (attempt.subjectId) {
         const b = accuracyBySubject.get(attempt.subjectId) ?? { correct: 0, attempted: 0 };
         b.correct += attempt.correctCount;
@@ -262,7 +344,7 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
     }
 
     const now = new Date().toISOString();
-    return state.subjects
+    return subjects
       .filter((s) => s.stageId === 'preliminary')
       .map((subject) => {
         const counts = countsBySubject.get(subject.id) ?? { completed: 0, total: 0 };
@@ -276,7 +358,7 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
           updatedAt: now,
         };
       });
-  }, [state.syllabusNodes, state.completedSyllabusIds, state.subjects, state.attempts]);
+  }, [state.syllabusNodes, state.completedSyllabusIds, subjects, attempts]);
 
   const toggleSyllabusNode = useCallback(
     (nodeId: string) => {
@@ -295,7 +377,7 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
   );
 
   const addSyllabusNode = useCallback((node: Omit<SyllabusNode, 'id' | 'updatedAt'>) => {
-    const next: SyllabusNode = { ...node, id: makeId('syl'), updatedAt: new Date().toISOString() };
+    const next: SyllabusNode = { ...node, id: generateId('syl'), updatedAt: new Date().toISOString() };
     setState((prev) => ({ ...prev, syllabusNodes: [...prev.syllabusNodes, next] }));
   }, []);
 
@@ -371,7 +453,7 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
           notes: prev.notes.map((n) => (n.id === note.id ? { ...note, id: note.id, updatedAt: now } : n)),
         };
       }
-      return { ...prev, notes: [{ ...note, id: makeId('note'), updatedAt: now }, ...prev.notes] };
+      return { ...prev, notes: [{ ...note, id: generateId('note'), updatedAt: now }, ...prev.notes] };
     });
   }, []);
 
@@ -415,29 +497,43 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const upsertQuestion = useCallback(
-    (question: Omit<QuestionItem, 'id' | 'updatedAt'> & { id?: string }) => {
+    async (question: Omit<QuestionItem, 'id' | 'updatedAt'> & { id?: string }) => {
       const now = new Date().toISOString();
+      const created: QuestionItem = {
+        ...question,
+        id: question.id ?? generateId('q'),
+        isSample: false,
+        updatedAt: now,
+      };
+      const client = getSupabaseClient();
+      if (client && user?.role === 'admin') {
+        const repo = new SupabasePlatformRepository(client);
+        await repo.adminBulkInsertQuestions([created], dbSubjectIdByCode, refSubjectCodeById);
+      }
       setState((prev) => {
         if (question.id) {
           return {
             ...prev,
-            questions: prev.questions.map((q) =>
-              q.id === question.id ? { ...question, id: question.id, updatedAt: now } : q,
-            ),
+            questions: prev.questions.map((q) => (q.id === question.id ? created : q)),
           };
         }
-        return {
-          ...prev,
-          questions: [{ ...question, id: makeId('q'), updatedAt: now }, ...prev.questions],
-        };
+        return { ...prev, questions: [created, ...prev.questions] };
       });
     },
-    [],
+    [user?.role, dbSubjectIdByCode, refSubjectCodeById],
   );
 
-  const bulkImportQuestions = useCallback((items: QuestionItem[]) => {
-    setState((prev) => ({ ...prev, questions: [...items, ...prev.questions] }));
-  }, []);
+  const bulkImportQuestions = useCallback(
+    async (items: QuestionItem[]) => {
+      const client = getSupabaseClient();
+      if (client && user?.role === 'admin') {
+        const repo = new SupabasePlatformRepository(client);
+        await repo.adminBulkInsertQuestions(items, dbSubjectIdByCode, refSubjectCodeById);
+      }
+      setState((prev) => ({ ...prev, questions: [...items, ...prev.questions] }));
+    },
+    [user?.role, dbSubjectIdByCode, refSubjectCodeById],
+  );
 
   const deleteQuestion = useCallback((questionId: string) => {
     setState((prev) => ({
@@ -448,17 +544,24 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const recordTestAttempt = useCallback(
-    (attempt: Omit<TestAttempt, 'id' | 'takenAt'>): TestAttempt => {
-      const full: TestAttempt = {
-        ...attempt,
-        id: makeId('attempt'),
-        takenAt: new Date().toISOString(),
-      };
-      setState((prev) => ({ ...prev, attempts: [...prev.attempts, full] }));
-      void queueSync('test_attempt', 'upsert', { id: full.id, score: full.score });
-      return full;
+    async (attempt: Omit<TestAttempt, 'id' | 'takenAt'>): Promise<TestAttempt> => {
+      const client = getSupabaseClient();
+      if (!client || !userId) {
+        throw new Error('Authentication required to save test attempts.');
+      }
+      const code = attempt.subjectId ? refSubjectCodeById.get(attempt.subjectId) : undefined;
+      const resolvedSubjectUuid = code ? (dbSubjectIdByCode.get(code) ?? null) : null;
+      const repo = new SupabasePlatformRepository(client);
+      const { saved, streak: nextStreak } = await repo.recordTestAttempt(
+        userId,
+        { ...attempt, userId, isSample: false },
+        resolvedSubjectUuid,
+      );
+      setAttempts((prev) => [...prev, saved]);
+      setStreak(nextStreak);
+      return saved;
     },
-    [queueSync],
+    [userId, refSubjectCodeById, dbSubjectIdByCode],
   );
 
   const saveWrittenSubmission = useCallback(
@@ -485,43 +588,63 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const upsertNotice = useCallback((notice: Omit<NoticeItem, 'id' | 'updatedAt'> & { id?: string }) => {
-    const now = new Date().toISOString();
-    setState((prev) => {
-      if (notice.id) {
-        return {
-          ...prev,
-          notices: prev.notices.map((n) => (n.id === notice.id ? { ...notice, id: notice.id, updatedAt: now } : n)),
-        };
+  const upsertNotice = useCallback(
+    async (notice: Omit<NoticeItem, 'id' | 'updatedAt'> & { id?: string }) => {
+      const client = getSupabaseClient();
+      if (!client || user?.role !== 'admin') {
+        throw new Error('Admin privileges required to publish notices.');
       }
-      return { ...prev, notices: [{ ...notice, id: makeId('notice'), updatedAt: now }, ...prev.notices] };
-    });
-  }, []);
+      const repo = new SupabasePlatformRepository(client);
+      const saved = await repo.adminInsertNotice(notice);
+      setNotices((prev) => [saved, ...prev]);
+    },
+    [user?.role],
+  );
 
-  const deleteNotice = useCallback((noticeId: string) => {
-    setState((prev) => ({ ...prev, notices: prev.notices.filter((n) => n.id !== noticeId) }));
-  }, []);
+  const deleteNotice = useCallback(
+    async (noticeId: string) => {
+      const client = getSupabaseClient();
+      if (!client || user?.role !== 'admin') {
+        throw new Error('Admin privileges required to delete notices.');
+      }
+      const repo = new SupabasePlatformRepository(client);
+      await repo.adminDeleteNotice(noticeId);
+      setNotices((prev) => prev.filter((n) => n.id !== noticeId));
+    },
+    [user?.role],
+  );
 
-  const updateExamStage = useCallback((stage: ExamStage) => {
-    const updated = { ...stage, updatedAt: new Date().toISOString() };
-    setState((prev) => ({
-      ...prev,
-      stages: prev.stages.map((s) => (s.id === updated.id ? updated : s)),
-    }));
-  }, []);
+  const updateExamStage = useCallback(
+    async (stage: ExamStage) => {
+      const client = getSupabaseClient();
+      if (!client || user?.role !== 'admin') {
+        throw new Error('Admin privileges required to update exam structure.');
+      }
+      const repo = new SupabasePlatformRepository(client);
+      await repo.adminUpsertExamStage(stage);
+      await refreshLiveData();
+    },
+    [user?.role, refreshLiveData],
+  );
 
-  const updateExamSubject = useCallback((subject: ExamSubject) => {
-    const updated = { ...subject, updatedAt: new Date().toISOString() };
-    setState((prev) => ({
-      ...prev,
-      subjects: prev.subjects.map((s) => (s.id === updated.id ? updated : s)),
-    }));
-  }, []);
+  const updateExamSubject = useCallback(
+    async (subject: ExamSubject) => {
+      const client = getSupabaseClient();
+      if (!client || user?.role !== 'admin') {
+        throw new Error('Admin privileges required to update subject allocations.');
+      }
+      const dbId = dbSubjectIdByCode.get(subject.code);
+      const repo = new SupabasePlatformRepository(client);
+      await repo.adminUpsertExamSubject(dbId ? { ...subject, id: dbId } : subject);
+      await refreshLiveData();
+    },
+    [user?.role, dbSubjectIdByCode, refreshLiveData],
+  );
 
   const addRoutineBlock = useCallback((block: Omit<RoutineBlock, 'id'>) => {
     setState((prev) => ({
       ...prev,
-      routineBlocks: [...prev.routineBlocks, { ...block, id: makeId('rt') }].sort((a, b) =>
+      routineBlocks: [...prev.routineBlocks, { ...block, id: generateId('rt') }].sort((a, b) =>
         a.startTime.localeCompare(b.startTime),
       ),
     }));
@@ -538,7 +661,7 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
     (card: Omit<FlashcardItem, 'id' | 'confidence' | 'reviewCount' | 'nextReviewAt'>) => {
       const next: FlashcardItem = {
         ...card,
-        id: makeId('fc'),
+        id: generateId('fc'),
         confidence: 'new',
         reviewCount: 0,
         nextReviewAt: new Date().toISOString(),
@@ -568,7 +691,7 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
   const addVocab = useCallback((item: Omit<VocabItem, 'id' | 'isBookmarked'>) => {
     setState((prev) => ({
       ...prev,
-      vocabItems: [{ ...item, id: makeId('vc'), isBookmarked: false }, ...prev.vocabItems],
+      vocabItems: [{ ...item, id: generateId('vc'), isBookmarked: false }, ...prev.vocabItems],
     }));
   }, []);
 
@@ -591,25 +714,26 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
 
   const downloadOfflineStudyPack = useCallback(async () => {
     const pack = {
-      stages: state.stages,
-      subjects: state.subjects,
+      stages,
+      subjects,
       syllabusNodes: state.syllabusNodes,
       notes: state.notes,
       questions: state.questions,
       savedQuestionIds: state.bookmarkedQuestionIds,
     };
-    const record = await saveOfflinePack('study_core_pack_v1', pack);
+    const record = await saveOfflinePack('study_core_pack_v2', pack);
     await refreshOfflineMeta();
     return record.sizeBytes;
-  }, [state, refreshOfflineMeta]);
+  }, [stages, subjects, state, refreshOfflineMeta]);
 
   const syncNow = useCallback(async () => {
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
       throw new Error('Cannot sync while offline.');
     }
-    await saveOfflinePack('study_core_pack_v1', {
-      stages: state.stages,
-      subjects: state.subjects,
+    await refreshLiveData();
+    await saveOfflinePack('study_core_pack_v2', {
+      stages,
+      subjects,
       syllabusNodes: state.syllabusNodes,
       notes: state.notes,
       questions: state.questions,
@@ -618,7 +742,6 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
       bookmarkedQuestionIds: state.bookmarkedQuestionIds,
     });
 
-    // Drain pending outbox mutations idempotently
     const pending = await getSyncQueue();
     for (const item of pending) {
       await clearSyncQueueItem(item.idempotencyKey);
@@ -626,21 +749,22 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
 
     setState((prev) => ({ ...prev, lastSyncedAt: new Date().toISOString() }));
     await refreshOfflineMeta();
-  }, [state, refreshOfflineMeta]);
+  }, [refreshLiveData, stages, subjects, state, refreshOfflineMeta]);
 
   const clearOfflineCache = useCallback(async () => {
     await clearAllOfflineData();
     await refreshOfflineMeta();
   }, [refreshOfflineMeta]);
 
-  const resetAllDemoContent = useCallback(() => {
-    setState(createInitialState());
-    void clearAllOfflineData().then(() => refreshOfflineMeta());
-  }, [refreshOfflineMeta]);
-
   const value = useMemo<PlatformContextValue>(
     () => ({
       ...state,
+      stages,
+      subjects,
+      notices,
+      attempts,
+      streak,
+      dbSubjectIdByCode,
       derivedSubjectProgress,
       offlinePacks,
       pendingSyncCount,
@@ -677,10 +801,16 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
       downloadOfflineStudyPack,
       syncNow,
       clearOfflineCache,
-      resetAllDemoContent,
+      refreshLiveData,
     }),
     [
       state,
+      stages,
+      subjects,
+      notices,
+      attempts,
+      streak,
+      dbSubjectIdByCode,
       derivedSubjectProgress,
       offlinePacks,
       pendingSyncCount,
@@ -717,7 +847,7 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
       downloadOfflineStudyPack,
       syncNow,
       clearOfflineCache,
-      resetAllDemoContent,
+      refreshLiveData,
     ],
   );
 

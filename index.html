@@ -11,24 +11,7 @@
     <link rel="icon" type="image/svg+xml" href="/icons/app-mark.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <title>বিসিএস অগ্রযাত্রা — BCS Ogrojatra</title>
-    <script>
-      // Avoid dark/light theme flash before React hydrates
-      (function () {
-        try {
-          var saved = localStorage.getItem('bcs_ogrojatra_theme');
-          var isDark =
-            saved === 'dark' ||
-            (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-          if (isDark) {
-            document.documentElement.classList.add('dark');
-          }
-          var lang = localStorage.getItem('bcs_ogrojatra_lang');
-          if (lang === 'en' || lang === 'bn') {
-            document.documentElement.lang = lang;
-          }
-        } catch (e) {}
-      })();
-    </script>
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>

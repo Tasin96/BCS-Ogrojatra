@@ -12,6 +12,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { useAuth } from '../auth/AuthContext';
 import { usePlatformData } from '../data/platformStore';
 import { parseQuestionsCsv, QUESTION_CSV_TEMPLATE } from '../lib/csv';
+import { isSafeHttpUrl } from '../lib/url';
 import { formatNumber, formatShortDate } from '../lib/format';
 import { GlassCard } from '../components/ui/GlassCard';
 import { GlassButton } from '../components/ui/GlassButton';
@@ -101,89 +102,115 @@ export function AdminPage() {
 
   function handleCsvFile(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
+    e.target.value = '';
     if (!file) return;
+    if (!file.name.toLowerCase().endsWith('.csv') && file.type !== 'text/csv') {
+      showToast(lang === 'bn' ? 'কেবল .csv ফাইল নির্বাচন করুন।' : 'Please choose a valid .csv file.', 'error');
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      showToast(lang === 'bn' ? 'CSV ফাইল সর্বোচ্চ ২MB হতে পারবে।' : 'CSV file must be 2 MB or smaller.', 'error');
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => setCsvText(String(reader.result ?? ''));
+    reader.onerror = () =>
+      showToast(lang === 'bn' ? 'CSV ফাইল পড়া যায়নি।' : 'Failed to read CSV file.', 'error');
     reader.readAsText(file, 'utf-8');
   }
 
-  function handleImportCsv() {
+  async function handleImportCsv() {
     const res = parseQuestionsCsv(csvText, subjectCodeMap);
     setCsvErrors(res.errors);
     setCsvPreviewCount(res.items.length);
     if (res.items.length > 0) {
-      bulkImportQuestions(res.items);
-      showToast(
-        lang === 'bn'
-          ? `${formatNumber(res.items.length, lang)}টি প্রশ্ন সফলভাবে আমদানি হয়েছে।`
-          : `Imported ${res.items.length} questions successfully.`,
-        'success',
-      );
-      setCsvText('');
+      try {
+        await bulkImportQuestions(res.items);
+        showToast(
+          lang === 'bn'
+            ? `${formatNumber(res.items.length, lang)}টি প্রশ্ন সফলভাবে আমদানি হয়েছে।`
+            : `Imported ${res.items.length} questions successfully.`,
+          'success',
+        );
+        setCsvText('');
+      } catch (err) {
+        showToast(
+          err instanceof Error ? err.message : lang === 'bn' ? 'ডাটাবেসে ইম্পোর্ট ব্যর্থ হয়েছে।' : 'Database import failed.',
+          'error',
+        );
+      }
     } else if (res.errors.length > 0) {
       showToast(lang === 'bn' ? 'CSV ফাইলে ত্রুটি পাওয়া গেছে।' : 'CSV contains validation errors.', 'error');
     }
   }
 
-  function handleAddQuestion(e: FormEvent) {
+  async function handleAddQuestion(e: FormEvent) {
     e.preventDefault();
     if (!qPrompt.trim() || !qOptA.trim() || !qOptB.trim() || !qOptC.trim() || !qOptD.trim()) {
       showToast(lang === 'bn' ? 'সবগুলো আবশ্যক ঘর পূরণ করুন।' : 'Fill all required fields.', 'error');
       return;
     }
-    upsertQuestion({
-      subjectId: qSubjectId || prelimSubjects[0]?.id || subjects[0]!.id,
-      topicNodeId: null,
-      questionType: 'practice',
-      examYearLabel: '',
-      difficulty: 'medium',
-      promptBn: qPrompt.trim(),
-      promptEn: qPrompt.trim(),
-      options: [
-        { bn: qOptA.trim(), en: qOptA.trim() },
-        { bn: qOptB.trim(), en: qOptB.trim() },
-        { bn: qOptC.trim(), en: qOptC.trim() },
-        { bn: qOptD.trim(), en: qOptD.trim() },
-      ],
-      correctOptionIndex: qCorrect,
-      explanationBn: qExplain.trim(),
-      explanationEn: qExplain.trim(),
-      sourceLabel: qSource.trim() || 'Admin Verified Entry',
-      sourceUrl: null,
-      isSample: false,
-    });
-    setQPrompt('');
-    setQOptA('');
-    setQOptB('');
-    setQOptC('');
-    setQOptD('');
-    setQExplain('');
-    showToast(lang === 'bn' ? 'নতুন প্রশ্ন যুক্ত হয়েছে।' : 'Question added.', 'success');
+    try {
+      await upsertQuestion({
+        subjectId: qSubjectId || prelimSubjects[0]?.id || subjects[0]!.id,
+        topicNodeId: null,
+        questionType: 'practice',
+        examYearLabel: '',
+        difficulty: 'medium',
+        promptBn: qPrompt.trim(),
+        promptEn: qPrompt.trim(),
+        options: [
+          { bn: qOptA.trim(), en: qOptA.trim() },
+          { bn: qOptB.trim(), en: qOptB.trim() },
+          { bn: qOptC.trim(), en: qOptC.trim() },
+          { bn: qOptD.trim(), en: qOptD.trim() },
+        ],
+        correctOptionIndex: qCorrect,
+        explanationBn: qExplain.trim(),
+        explanationEn: qExplain.trim(),
+        sourceLabel: qSource.trim() || 'Admin Verified Entry',
+        sourceUrl: null,
+        isSample: false,
+      });
+      setQPrompt('');
+      setQOptA('');
+      setQOptB('');
+      setQOptC('');
+      setQOptD('');
+      setQExplain('');
+      showToast(lang === 'bn' ? 'নতুন প্রশ্ন যুক্ত হয়েছে।' : 'Question added.', 'success');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : lang === 'bn' ? 'প্রশ্ন সংরক্ষণ ব্যর্থ।' : 'Failed to save question.', 'error');
+    }
   }
 
-  function handleAddNotice(e: FormEvent) {
+  async function handleAddNotice(e: FormEvent) {
     e.preventDefault();
-    if (!nTitleBn.trim() || !/^https?:\/\//.test(nUrl.trim())) {
-      showToast(lang === 'bn' ? 'সঠিক শিরোনাম ও https লিংক দিন।' : 'Enter title and valid http(s) URL.', 'error');
+    if (!nTitleBn.trim() || !isSafeHttpUrl(nUrl)) {
+      showToast(lang === 'bn' ? 'সঠিক শিরোনাম ও বৈধ https লিংক দিন।' : 'Enter title and valid http(s) URL.', 'error');
       return;
     }
-    upsertNotice({
-      titleBn: nTitleBn.trim(),
-      titleEn: nTitleEn.trim() || nTitleBn.trim(),
-      summaryBn: '',
-      summaryEn: '',
-      category: 'circular',
-      sourceLabel: 'Bangladesh Public Service Commission',
-      sourceUrl: nUrl.trim(),
-      publishedAt: new Date().toISOString(),
-      isSample: false,
-    });
-    setNTitleBn('');
-    setNTitleEn('');
-    showToast(lang === 'bn' ? 'নোটিশ প্রকাশিত হয়েছে।' : 'Notice published.', 'success');
+    try {
+      await upsertNotice({
+        titleBn: nTitleBn.trim(),
+        titleEn: nTitleEn.trim() || nTitleBn.trim(),
+        summaryBn: '',
+        summaryEn: '',
+        category: 'circular',
+        sourceLabel: 'Bangladesh Public Service Commission',
+        sourceUrl: nUrl.trim(),
+        publishedAt: new Date().toISOString(),
+        isSample: false,
+      });
+      setNTitleBn('');
+      setNTitleEn('');
+      showToast(lang === 'bn' ? 'নোটিশ প্রকাশিত হয়েছে।' : 'Notice published.', 'success');
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : lang === 'bn' ? 'নোটিশ প্রকাশ ব্যর্থ।' : 'Failed to publish notice.', 'error');
+    }
   }
 
-  if (user && !user.isDemo && user.role !== 'admin') {
+  if (!user || user.role !== 'admin') {
     return (
       <GlassCard variant="reading" padding="lg" className="mx-auto max-w-lg space-y-3 text-center">
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-danger-bg text-danger">
@@ -259,6 +286,8 @@ export function AdminPage() {
                   <label className="text-xs text-ink-muted sm:col-span-2">
                     {lang === 'bn' ? 'মোট নম্বর' : 'Marks'}
                     <input
+                      id={`stage-marks-${stage.id}`}
+                      name={`stageMarks_${stage.id}`}
                       type="number"
                       value={draft.totalMarks}
                       onChange={(e) =>
@@ -274,6 +303,8 @@ export function AdminPage() {
                   <label className="text-xs text-ink-muted sm:col-span-2">
                     {lang === 'bn' ? 'সময় (মিনিট)' : 'Duration (min)'}
                     <input
+                      id={`stage-duration-${stage.id}`}
+                      name={`stageDuration_${stage.id}`}
                       type="number"
                       value={draft.durationMinutes ?? ''}
                       onChange={(e) =>
@@ -292,6 +323,8 @@ export function AdminPage() {
                   <label className="text-xs text-ink-muted sm:col-span-2">
                     {lang === 'bn' ? 'নেগেটিভ' : 'Negative'}
                     <input
+                      id={`stage-neg-${stage.id}`}
+                      name={`stageNeg_${stage.id}`}
                       type="number"
                       step="0.05"
                       value={draft.negativeMarkPerWrong}
@@ -321,8 +354,9 @@ export function AdminPage() {
                         showToast(lang === 'bn' ? 'নেগেটিভ মার্ক ঋণাত্মক হতে পারবে না।' : 'Negative mark cannot be negative.', 'error');
                         return;
                       }
-                      updateExamStage(draft);
-                      showToast(lang === 'bn' ? 'কাঠামো সংরক্ষিত হয়েছে।' : 'Stage updated.', 'success');
+                      void updateExamStage(draft)
+                        .then(() => showToast(lang === 'bn' ? 'কাঠামো সংরক্ষিত হয়েছে।' : 'Stage updated.', 'success'))
+                        .catch((err: unknown) => showToast(err instanceof Error ? err.message : 'Save failed', 'error'));
                     }}
                     className="sm:col-span-2"
                   >
@@ -351,6 +385,8 @@ export function AdminPage() {
                       {lang === 'bn' ? subj.nameBn : subj.nameEn}
                     </span>
                     <input
+                      id={`subj-marks-${subj.id}`}
+                      name={`subjMarks_${subj.code}`}
                       type="number"
                       value={draft.marks}
                       aria-label={lang === 'bn' ? `${subj.nameBn} নম্বর` : `${subj.nameEn} marks`}
@@ -371,8 +407,9 @@ export function AdminPage() {
                           showToast(lang === 'bn' ? 'বিষয়ের নম্বর অবশ্যই ০-এর বেশি হতে হবে।' : 'Subject marks must be greater than 0.', 'error');
                           return;
                         }
-                        updateExamSubject(draft);
-                        showToast(lang === 'bn' ? 'বিষয়ের নম্বর আপডেট হয়েছে।' : 'Subject saved.', 'success');
+                        void updateExamSubject(draft)
+                          .then(() => showToast(lang === 'bn' ? 'বিষয়ের নম্বর আপডেট হয়েছে।' : 'Subject saved.', 'success'))
+                          .catch((err: unknown) => showToast(err instanceof Error ? err.message : 'Save failed', 'error'));
                       }}
                     >
                       {lang === 'bn' ? 'সেভ' : 'Save'}
@@ -444,7 +481,7 @@ export function AdminPage() {
             <h2 className="mb-3 text-lg font-bold text-heading">
               {lang === 'bn' ? 'নতুন MCQ যুক্ত করুন' : 'Add New MCQ'}
             </h2>
-            <form onSubmit={handleAddQuestion} className="space-y-3">
+            <form onSubmit={(e) => void handleAddQuestion(e)} className="space-y-3">
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <select
                   value={qSubjectId}
@@ -574,7 +611,7 @@ export function AdminPage() {
             className="w-full rounded-xl border border-line p-3 font-mono text-xs text-ink"
           />
 
-          <GlassButton variant="primary" onClick={handleImportCsv}>
+          <GlassButton variant="primary" onClick={() => void handleImportCsv()}>
             {lang === 'bn' ? 'যাচাই ও আমদানি করুন' : 'Validate & Import CSV'}
           </GlassButton>
 
@@ -610,7 +647,7 @@ export function AdminPage() {
             <h2 className="mb-3 text-lg font-bold text-heading">
               {lang === 'bn' ? 'নতুন বিজ্ঞপ্তি যুক্ত করুন' : 'Publish Notice'}
             </h2>
-            <form onSubmit={handleAddNotice} className="grid grid-cols-1 gap-2.5 sm:grid-cols-12">
+            <form onSubmit={(e) => void handleAddNotice(e)} className="grid grid-cols-1 gap-2.5 sm:grid-cols-12">
               <input value={nTitleBn} onChange={(e) => setNTitleBn(e.target.value)} placeholder="শিরোনাম (বাংলা)" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink sm:col-span-4" />
               <input value={nTitleEn} onChange={(e) => setNTitleEn(e.target.value)} placeholder="Title (English)" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink sm:col-span-4" />
               <input value={nUrl} onChange={(e) => setNUrl(e.target.value)} placeholder="https://bpsc.gov.bd" style={{ backgroundColor: 'var(--glass-input-bg)' }} className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink sm:col-span-2" />
@@ -634,7 +671,11 @@ export function AdminPage() {
                 <button
                   type="button"
                   aria-label={lang === 'bn' ? 'নোটিশ মুছুন' : 'Delete notice'}
-                  onClick={() => deleteNotice(n.id)}
+                  onClick={() => {
+                    void deleteNotice(n.id)
+                      .then(() => showToast(lang === 'bn' ? 'নোটিশ মুছে ফেলা হয়েছে।' : 'Notice deleted.', 'info'))
+                      .catch((err: unknown) => showToast(err instanceof Error ? err.message : 'Delete failed', 'error'));
+                  }}
                   className="cursor-pointer rounded-full p-1.5 text-ink-muted hover:bg-danger-bg hover:text-danger"
                 >
                   <Trash2 className="h-4 w-4" />

@@ -5,13 +5,12 @@ import type { LeaderboardEntry } from '../types/domain';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useAuth } from '../auth/AuthContext';
 import { usePlatformData } from '../data/platformStore';
-import { SAMPLE_LEADERBOARD } from '../data/contentSeed';
 import { getSupabaseClient } from '../lib/supabase';
 import { SupabasePlatformRepository } from '../data/repositories/supabasePlatformRepository';
 import { formatNumber, formatPercent } from '../lib/format';
 import { GlassCard } from '../components/ui/GlassCard';
 import { GlassButton } from '../components/ui/GlassButton';
-import { Badge, SampleDataBadge } from '../components/ui/Badge';
+import { Badge } from '../components/ui/Badge';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { ScoreTrendChart } from '../components/dashboard/ScoreTrendChart';
 
@@ -35,7 +34,7 @@ export function ProgressPage() {
 
   useEffect(() => {
     let active = true;
-    if (!user || user.isDemo) {
+    if (!user) {
       setLiveBoard(null);
       setBoardError(null);
       return;
@@ -83,41 +82,7 @@ export function ProgressPage() {
     [derivedSubjectProgress],
   );
 
-  const leaderboard = useMemo(() => {
-    if (liveBoard && user && !user.isDemo) {
-      return liveBoard;
-    }
-
-    const valid = attempts.filter((a) => a.maxScore > 0);
-    const avgPct =
-      valid.length > 0
-        ? Number(
-            (
-              valid.reduce((sum, a) => sum + (a.score / a.maxScore) * 100, 0) / valid.length
-            ).toFixed(1),
-          )
-        : 0;
-    const bestPct =
-      valid.length > 0
-        ? Math.max(...valid.map((a) => Math.round((a.score / a.maxScore) * 100)))
-        : 0;
-
-    const baseBoard = user?.isDemo ? SAMPLE_LEADERBOARD : [];
-    const combined = [
-      ...baseBoard,
-      {
-        rank: 0,
-        displayName: user?.fullName || (lang === 'bn' ? 'আপনি' : 'You'),
-        attemptsCount: valid.length,
-        avgPct,
-        bestPct: Math.max(0, bestPct),
-        isCurrentUser: true,
-        isSample: valid.some((a) => a.isSample),
-      },
-    ].sort((a, b) => b.avgPct - a.avgPct);
-
-    return combined.map((entry, idx) => ({ ...entry, rank: idx + 1 }));
-  }, [liveBoard, attempts, user, lang]);
+  const leaderboard = useMemo(() => liveBoard ?? [], [liveBoard]);
 
   const labels = lang === 'bn' ? OPTION_BN : OPTION_EN;
 
@@ -270,9 +235,6 @@ export function ProgressPage() {
               {lang === 'bn' ? 'মডেল টেস্ট লিডারবোর্ড' : 'Model Test Leaderboard'}
             </h2>
           </div>
-          {leaderboard.some((r) => r.isSample) ? (
-            <SampleDataBadge label={lang === 'bn' ? 'নমুনা লিডারবোর্ড' : 'Sample Leaderboard'} />
-          ) : null}
         </div>
         {boardError ? (
           <p role="alert" className="text-xs font-medium text-danger">
@@ -280,6 +242,13 @@ export function ProgressPage() {
           </p>
         ) : null}
 
+        {leaderboard.length === 0 ? (
+          <p className="text-sm text-ink-muted">
+            {lang === 'bn'
+              ? 'এখনো কোনো র‍্যাংকিং তৈরি হয়নি। প্রথম মডেল টেস্ট শেষ করলেই আপনার অবস্থান লাইভ লিডারবোর্ডে যুক্ত হবে।'
+              : 'No rankings yet. Complete your first model test to appear on the live leaderboard.'}
+          </p>
+        ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
@@ -317,6 +286,7 @@ export function ProgressPage() {
             </tbody>
           </table>
         </div>
+        )}
       </GlassCard>
     </div>
   );

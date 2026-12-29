@@ -62,6 +62,7 @@ export function MaterialsSection() {
   function handlePdfFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     if (!file) return;
+    event.target.value = '';
     if (file.type !== 'application/pdf') {
       showToast(lang === 'bn' ? 'অনুগ্রহ করে কেবল PDF ফাইল নির্বাচন করুন।' : 'Please choose a valid PDF file.', 'error');
       return;

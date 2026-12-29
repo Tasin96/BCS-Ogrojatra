@@ -10,12 +10,11 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { usePlatformData } from '../data/platformStore';
-import { SAMPLE_STREAK } from '../data/sampleSeed';
 import { formatNumber } from '../lib/format';
 import { cn } from '../lib/cn';
 import { GlassCard } from '../components/ui/GlassCard';
 import { GlassButton } from '../components/ui/GlassButton';
-import { Badge, SampleDataBadge } from '../components/ui/Badge';
+import { Badge } from '../components/ui/Badge';
 import { Tabs } from '../components/ui/Tabs';
 import { StudyTimerWidget } from '../components/tools/StudyTimerWidget';
 import { useToast } from '../components/ui/Toast';
@@ -27,6 +26,7 @@ export function ToolsPage() {
   const { showToast } = useToast();
   const {
     subjects,
+    streak,
     routineBlocks,
     addRoutineBlock,
     deleteRoutineBlock,
@@ -224,6 +224,15 @@ export function ToolsPage() {
           </GlassCard>
 
           <div className="space-y-2.5">
+            {routineBlocks.length === 0 ? (
+              <GlassCard variant="reading" padding="sm">
+                <p className="text-sm text-ink-muted">
+                  {lang === 'bn'
+                    ? 'এখনো কোনো রুটিন ব্লক যোগ করা হয়নি। উপরের ফর্ম থেকে আপনার দৈনিক পড়ার সময়সূচি তৈরি করুন।'
+                    : 'No routine blocks yet. Add your daily study blocks using the form above.'}
+                </p>
+              </GlassCard>
+            ) : null}
             {routineBlocks.map((block) => (
               <GlassCard key={block.id} variant="compact" padding="sm" className="flex items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-3">
@@ -447,17 +456,16 @@ export function ToolsPage() {
                   {lang === 'bn' ? 'ধারাবাহিকতা (Streak)' : 'Study Streak'}
                 </h2>
               </div>
-              <SampleDataBadge label={lang === 'bn' ? 'নমুনা' : 'Sample'} />
             </div>
             <p className="text-4xl font-bold text-white tabular-nums">
-              {formatNumber(SAMPLE_STREAK.currentStreak, lang)}{' '}
+              {formatNumber(streak.currentStreak, lang)}{' '}
               <span className="text-base font-medium text-[#DDAEAD]">
                 {lang === 'bn' ? 'দিন' : 'days'}
               </span>
             </p>
             <p className="text-xs text-[#F7EEE5]/85">
               {lang === 'bn' ? 'সর্বোচ্চ স্ট্রিক' : 'Longest streak'}:{' '}
-              {formatNumber(SAMPLE_STREAK.longestStreak, lang)} {lang === 'bn' ? 'দিন' : 'days'}
+              {formatNumber(streak.longestStreak, lang)} {lang === 'bn' ? 'দিন' : 'days'}
             </p>
           </GlassCard>
 

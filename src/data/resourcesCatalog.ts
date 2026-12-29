@@ -67,7 +67,7 @@ export const BCS_RESOURCES: BcsResourceItem[] = [
     descriptionEn:
       'Legitimate free government PDFs for Class 9–10 Grammar, Math, Science, Geography and Class 11–12 ICT, Bangla & English.',
     domain: 'nctb.gov.bd',
-    url: 'http://nctb.gov.bd',
+    url: 'https://nctb.gov.bd',
     typeBn: 'সরকারি পাঠ্যবই PDF',
     typeEn: 'Official Textbook PDF',
     isOfficial: true,

@@ -4,8 +4,8 @@ import { getAppEnv } from './env';
 let cachedClient: SupabaseClient | null | undefined;
 
 /**
- * Returns a singleton Supabase client when configured, or null so the app
- * cleanly surfaces its Demo Preview mode without throwing or faking API calls.
+ * Returns a singleton Supabase client when configured, or null so callers
+ * fail closed with an explicit configuration error rather than faking API calls.
  */
 export function getSupabaseClient(): SupabaseClient | null {
   if (cachedClient !== undefined) {

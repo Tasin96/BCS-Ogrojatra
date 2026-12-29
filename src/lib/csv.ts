@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { QuestionItem } from '../types/domain';
+import { generateId, isSafeHttpUrl } from './url';
 
 /**
  * RFC-4180 aware CSV parser (handles quoted cells, commas, escaped quotes, CRLF/LF).
@@ -86,12 +87,12 @@ export const csvQuestionRowSchema = z.object({
     .string()
     .optional()
     .default('')
-    .refine((v) => v === '' || /^https?:\/\//.test(v), 'source_url must start with http(s)://'),
+    .refine((v) => v === '' || isSafeHttpUrl(v), 'source_url must start with http(s)://'),
   is_sample: z
     .string()
     .optional()
-    .default('true')
-    .transform((v) => v.toLowerCase() !== 'false' && v !== '0'),
+    .default('false')
+    .transform((v) => v.toLowerCase() === 'true' || v === '1'),
 });
 
 export interface CsvImportError {
@@ -150,7 +151,7 @@ export function parseQuestionsCsv(
     }
 
     items.push({
-      id: `q-csv-${Date.now()}-${i}`,
+      id: generateId('q-csv'),
       subjectId,
       topicNodeId: null,
       questionType: parsed.data.question_type,
@@ -179,5 +180,5 @@ export function parseQuestionsCsv(
 
 export const QUESTION_CSV_TEMPLATE = [
   'subject_code,question_type,exam_year_label,difficulty,prompt_bn,prompt_en,option_a_bn,option_b_bn,option_c_bn,option_d_bn,correct_option_index,explanation_bn,source_label,source_url,is_sample',
-  'bangla,practice,,easy,"নমুনা প্রশ্ন: এখানে বাংলা প্রশ্ন লিখুন","Sample question: Write prompt here","ক বিকল্প","খ বিকল্প","গ বিকল্প","ঘ বিকল্প",0,"এখানে সঠিক উত্তরের ব্যাখ্যা লিখুন","Admin Verified Source","https://bpsc.gov.bd",true',
+  'bangla,practice,,easy,"বাংলা প্রশ্ন লিখুন","Write English prompt here","ক বিকল্প","খ বিকল্প","গ বিকল্প","ঘ বিকল্প",0,"এখানে সঠিক উত্তরের ব্যাখ্যা লিখুন","Admin Verified Source","https://www.bpsc.gov.bd",false',
 ].join('\n');

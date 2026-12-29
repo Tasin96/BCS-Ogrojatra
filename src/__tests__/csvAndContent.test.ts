@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { escapeCsvCell, parseCsvRows, parseQuestionsCsv, QUESTION_CSV_TEMPLATE } from '../lib/csv';
 import {
+  SEED_CURRENT_AFFAIRS,
   SEED_FLASHCARDS,
   SEED_QUESTIONS,
+  SEED_ROUTINE_BLOCKS,
   SEED_STUDY_NOTES,
   SEED_SYLLABUS_NODES,
   SEED_VIVA_QUESTIONS,
@@ -12,7 +14,7 @@ import {
 import { BCS_BATCHES, PREVIOUS_YEAR_QUESTIONS } from '../data/previousYearsSeed';
 import { EXTRA_FLASHCARDS, EXTRA_STUDY_NOTES, EXTRA_SYLLABUS_NODES, EXTRA_VOCAB } from '../data/masterLibrary';
 import { BCS_RESOURCES } from '../data/resourcesCatalog';
-import { SAMPLE_EXAM_SUBJECTS } from '../data/sampleSeed';
+import { EXAM_SUBJECTS_REFERENCE } from '../data/examCatalog';
 
 describe('CSV parser, sanitizer, and bulk import', () => {
   it('handles quoted commas and escaped quotes', () => {
@@ -30,16 +32,16 @@ describe('CSV parser, sanitizer, and bulk import', () => {
   });
 
   it('parses the official CSV template cleanly', () => {
-    const codeMap = new Map(SAMPLE_EXAM_SUBJECTS.map((s) => [s.code, s.id]));
+    const codeMap = new Map(EXAM_SUBJECTS_REFERENCE.map((s) => [s.code, s.id]));
     const result = parseQuestionsCsv(QUESTION_CSV_TEMPLATE, codeMap);
     expect(result.errors).toHaveLength(0);
     expect(result.items).toHaveLength(1);
     expect(result.items[0]?.subjectId).toBe('subj-bangla');
-    expect(result.items[0]?.isSample).toBe(true);
+    expect(result.items[0]?.isSample).toBe(false);
   });
 
   it('rejects unknown subject codes and out-of-range answer indices', () => {
-    const codeMap = new Map(SAMPLE_EXAM_SUBJECTS.map((s) => [s.code, s.id]));
+    const codeMap = new Map(EXAM_SUBJECTS_REFERENCE.map((s) => [s.code, s.id]));
     const badCsv = [
       'subject_code,question_type,exam_year_label,difficulty,prompt_bn,option_a_bn,option_b_bn,option_c_bn,option_d_bn,correct_option_index,source_label',
       'unknown_subj,practice,,easy,"Valid prompt text","A","B","C","D",0,"Src"',
@@ -52,7 +54,7 @@ describe('CSV parser, sanitizer, and bulk import', () => {
 });
 
 describe('Content integrity & syllabus coverage', () => {
-  it('covers all 10 Preliminary subjects with sample practice questions', () => {
+  it('covers all 10 Preliminary subjects with original production practice questions', () => {
     const covered = new Set(SEED_QUESTIONS.map((q) => q.subjectId));
     expect(covered.size).toBe(10);
     for (const q of SEED_QUESTIONS) {
@@ -60,8 +62,10 @@ describe('Content integrity & syllabus coverage', () => {
       expect(q.correctOptionIndex).toBeGreaterThanOrEqual(0);
       expect(q.correctOptionIndex).toBeLessThanOrEqual(3);
       expect(q.sourceLabel.length).toBeGreaterThan(0);
-      expect(q.isSample).toBe(true);
+      expect(q.isSample).toBe(false);
     }
+    expect(SEED_CURRENT_AFFAIRS).toHaveLength(0);
+    expect(SEED_ROUTINE_BLOCKS).toHaveLength(0);
   });
 
   it('covers all 10 Preliminary subjects in the syllabus tree', () => {
@@ -70,7 +74,7 @@ describe('Content integrity & syllabus coverage', () => {
   });
 
   it('validates all verified previous-year BCS Q&As across all 6 batches and prevents ID collisions', () => {
-    const validSubjects = new Set(SAMPLE_EXAM_SUBJECTS.map((s) => s.id));
+    const validSubjects = new Set(EXAM_SUBJECTS_REFERENCE.map((s) => s.id));
     const validBatches = new Set(BCS_BATCHES.map((b) => b.id));
     const allIds = new Set<string>();
     const coveredBatches = new Set(PREVIOUS_YEAR_QUESTIONS.map((q) => q.examYearLabel));
@@ -109,19 +113,30 @@ describe('Content integrity & syllabus coverage', () => {
     expect([...SEED_VOCAB, ...EXTRA_VOCAB].length).toBeGreaterThanOrEqual(15);
   });
 
-  it('validates all curated BCS resource links use http(s)', () => {
+  it('validates all curated BCS resource links and study URLs use https://', () => {
     expect(BCS_RESOURCES.length).toBeGreaterThanOrEqual(15);
     const ids = new Set<string>();
     for (const res of BCS_RESOURCES) {
       expect(ids.has(res.id)).toBe(false);
       ids.add(res.id);
-      expect(/^https?:\/\//.test(res.url)).toBe(true);
+      expect(res.url.startsWith('https://')).toBe(true);
+    }
+    for (const item of [
+      ...PREVIOUS_YEAR_QUESTIONS,
+      ...SEED_STUDY_NOTES,
+      ...EXTRA_STUDY_NOTES,
+      ...SEED_SYLLABUS_NODES,
+      ...EXTRA_SYLLABUS_NODES,
+    ]) {
+      if (item.sourceUrl) {
+        expect(item.sourceUrl.startsWith('https://'), `Insecure URL: ${item.sourceUrl}`).toBe(true);
+      }
     }
   });
 
   it('validates Written 900-mark breakdown, 6 written prompts, and 8 viva cadre questions', () => {
-    const prelimSubjects = SAMPLE_EXAM_SUBJECTS.filter((s) => s.stageId === 'preliminary');
-    const writtenSubjects = SAMPLE_EXAM_SUBJECTS.filter((s) => s.stageId === 'written_general');
+    const prelimSubjects = EXAM_SUBJECTS_REFERENCE.filter((s) => s.stageId === 'preliminary');
+    const writtenSubjects = EXAM_SUBJECTS_REFERENCE.filter((s) => s.stageId === 'written_general');
 
     expect(prelimSubjects).toHaveLength(10);
     expect(prelimSubjects.reduce((sum, s) => sum + s.marks, 0)).toBe(200);

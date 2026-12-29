@@ -17,8 +17,9 @@ import { formatNumber, formatPercent, toBanglaDigits } from '../../lib/format';
 import { cn } from '../../lib/cn';
 import { GlassCard } from '../ui/GlassCard';
 import { GlassButton } from '../ui/GlassButton';
-import { Badge, SampleDataBadge } from '../ui/Badge';
+import { Badge } from '../ui/Badge';
 import { Modal } from '../ui/Modal';
+import { useToast } from '../ui/Toast';
 
 const OPTION_BN = ['ক', 'খ', 'গ', 'ঘ'] as const;
 const OPTION_EN = ['A', 'B', 'C', 'D'] as const;
@@ -28,6 +29,7 @@ type Phase = 'setup' | 'running' | 'result';
 export function ModelTestSection() {
   const { lang } = useLanguage();
   const { user } = useAuth();
+  const { showToast } = useToast();
   const {
     stages,
     subjects,
@@ -56,6 +58,7 @@ export function ModelTestSection() {
   const [secondsLeft, setSecondsLeft] = useState(0);
   const [totalSeconds, setTotalSeconds] = useState(0);
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
+  const [submittingResult, setSubmittingResult] = useState(false);
   const [lastResult, setLastResult] = useState<TestAttempt | null>(null);
 
   const answersRef = useRef<Record<string, number>>({});
@@ -74,7 +77,8 @@ export function ModelTestSection() {
   }, [prelimSubjects]);
 
   const finishTest = useCallback(
-    (elapsedOverride?: number) => {
+    async (elapsedOverride?: number) => {
+      if (!user) return;
       const currentAnswers = answersRef.current;
       const breakdownMap = new Map<
         string,
@@ -130,7 +134,7 @@ export function ModelTestSection() {
               ? 'সংরক্ষিত প্রশ্ন টেস্ট'
               : mode === 'errors'
                 ? 'ভুলের খাতা রিভিশন টেস্ট'
-                : 'পূর্ণাঙ্গ মডেল টেস্ট (নমুনা)';
+                : 'পূর্ণাঙ্গ মডেল টেস্ট';
       const titleEn =
         mode === 'subject' && subj
           ? `${subj.nameEn} Test`
@@ -140,40 +144,75 @@ export function ModelTestSection() {
               ? 'Saved Questions Test'
               : mode === 'errors'
                 ? 'Error Log Revision Test'
-                : 'Full Model Test (Sample)';
+                : 'Full Model Test';
 
-      const saved = recordTestAttempt({
-        userId: user?.id ?? 'demo-local-user',
-        stageId: prelimStage.id,
-        subjectId: mode === 'subject' ? selectedSubjectId : null,
-        titleBn,
-        titleEn,
-        totalQuestions: activeQuestions.length,
-        correctCount: correct,
-        wrongCount: wrong,
-        skippedCount: skipped,
-        score: netScore,
-        maxScore,
-        durationSeconds,
-        subjectBreakdown: Array.from(breakdownMap.values()).map((b) => ({
-          ...b,
-          score: Number(b.score.toFixed(2)),
-        })),
-        isSample: activeQuestions.some((q) => q.isSample),
-      });
-
-      setLastResult(saved);
-      setConfirmSubmitOpen(false);
-      setPhase('result');
+      setSubmittingResult(true);
+      try {
+        const saved = await recordTestAttempt({
+          userId: user.id,
+          stageId: prelimStage.id,
+          subjectId: mode === 'subject' ? selectedSubjectId : null,
+          titleBn,
+          titleEn,
+          totalQuestions: activeQuestions.length,
+          correctCount: correct,
+          wrongCount: wrong,
+          skippedCount: skipped,
+          score: netScore,
+          maxScore,
+          durationSeconds,
+          subjectBreakdown: Array.from(breakdownMap.values()).map((b) => ({
+            ...b,
+            score: Number(b.score.toFixed(2)),
+          })),
+          isSample: false,
+        });
+        setLastResult(saved);
+      } catch (err) {
+        showToast(
+          err instanceof Error
+            ? err.message
+            : lang === 'bn'
+              ? 'ফলাফল ডাটাবেসে সংরক্ষণ করা যায়নি।'
+              : 'Failed to save result to database.',
+          'error',
+        );
+        // Still display scored breakdown locally so the candidate never loses their review
+        setLastResult({
+          id: 'local-unsaved',
+          userId: user.id,
+          stageId: prelimStage.id,
+          subjectId: mode === 'subject' ? selectedSubjectId : null,
+          titleBn,
+          titleEn,
+          totalQuestions: activeQuestions.length,
+          correctCount: correct,
+          wrongCount: wrong,
+          skippedCount: skipped,
+          score: netScore,
+          maxScore,
+          durationSeconds,
+          subjectBreakdown: Array.from(breakdownMap.values()).map((b) => ({
+            ...b,
+            score: Number(b.score.toFixed(2)),
+          })),
+          takenAt: new Date().toISOString(),
+          isSample: false,
+        });
+      } finally {
+        setSubmittingResult(false);
+        setConfirmSubmitOpen(false);
+        setPhase('result');
+      }
     },
-    [activeQuestions, mode, negativeMark, prelimStage.id, recordTestAttempt, recordWrongQuestions, selectedSubjectId, subjectMap, totalSeconds, user?.id],
+    [activeQuestions, mode, negativeMark, prelimStage.id, recordTestAttempt, recordWrongQuestions, selectedSubjectId, subjectMap, totalSeconds, user, showToast, lang],
   );
 
   // Countdown timer (uses refs inside finishTest so timeout auto-submit is never stale)
   useEffect(() => {
     if (phase !== 'running') return;
     if (secondsLeft <= 0) {
-      finishTest(totalSeconds);
+      void finishTest(totalSeconds);
       return;
     }
     const id = window.setTimeout(() => setSecondsLeft((s) => s - 1), 1000);
@@ -278,9 +317,6 @@ export function ModelTestSection() {
                 {lang === 'bn' ? 'প্রশ্ন' : 'Q'} {formatNumber(currentIdx + 1, lang)} /{' '}
                 {formatNumber(activeQuestions.length, lang)}
               </Badge>
-              {q.isSample ? (
-                <SampleDataBadge label={lang === 'bn' ? 'নমুনা প্রশ্ন' : 'Sample'} />
-              ) : null}
             </div>
             <GlassButton
               variant={isFlagged ? 'accent' : 'secondary'}
@@ -417,7 +453,12 @@ export function ModelTestSection() {
               <GlassButton variant="ghost" size="sm" onClick={() => setConfirmSubmitOpen(false)}>
                 {lang === 'bn' ? 'ফিরে যান' : 'Keep Going'}
               </GlassButton>
-              <GlassButton variant="primary" size="sm" onClick={() => finishTest()}>
+              <GlassButton
+                variant="primary"
+                size="sm"
+                loading={submittingResult}
+                onClick={() => void finishTest()}
+              >
                 {lang === 'bn' ? 'নিশ্চিত ও জমা দিন' : 'Confirm Submit'}
               </GlassButton>
             </div>
@@ -566,7 +607,6 @@ export function ModelTestSection() {
               : `DB-driven negative marking: −${negativeMark.toFixed(2)} deducted per wrong answer.`}
           </p>
         </div>
-        <SampleDataBadge label={lang === 'bn' ? 'নমুনা প্রশ্ন সেট' : 'Sample Question Set'} />
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">

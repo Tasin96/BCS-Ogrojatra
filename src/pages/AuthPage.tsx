@@ -8,7 +8,6 @@ import {
   Lock,
   Mail,
   Moon,
-  Sparkles,
   Sun,
   User,
 } from 'lucide-react';
@@ -25,14 +24,22 @@ import { Input } from '../components/ui/Input';
 import { Tabs } from '../components/ui/Tabs';
 import { Badge } from '../components/ui/Badge';
 
-type AuthMode = 'signin' | 'signup' | 'forgot';
+type AuthMode = 'signin' | 'signup' | 'forgot' | 'recovery';
 
 export function AuthPage() {
   const { lang, toggleLang, t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
-  const { isSupabaseConfigured, signIn, signUp, requestPasswordReset, enterDemoMode } = useAuth();
+  const {
+    isSupabaseConfigured,
+    isPasswordRecovery,
+    signIn,
+    signUp,
+    requestPasswordReset,
+    completePasswordRecovery,
+  } = useAuth();
 
-  const [mode, setMode] = useState<AuthMode>('signin');
+  const [mode, setMode] = useState<AuthMode>(() => (isPasswordRecovery ? 'recovery' : 'signin'));
+  const activeMode: AuthMode = isPasswordRecovery ? 'recovery' : mode;
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -57,7 +64,35 @@ export function AuthPage() {
     setBannerError(null);
     setBannerSuccess(null);
 
-    if (mode === 'signin') {
+    if (activeMode === 'recovery') {
+      if (password.length < 8) {
+        setFieldErrors({ password: 'auth.errPasswordSignupMin' });
+        return;
+      }
+      if (password !== confirmPassword) {
+        setFieldErrors({ confirmPassword: 'auth.errPasswordMismatch' });
+        return;
+      }
+      setSubmitting(true);
+      try {
+        const result = await completePasswordRecovery(password);
+        if (result.errorMessageKey) setBannerError(t(result.errorMessageKey));
+        else if (result.errorText) setBannerError(result.errorText);
+        else {
+          setBannerSuccess(
+            lang === 'bn' ? 'নতুন পাসওয়ার্ড সফলভাবে সেট হয়েছে।' : 'Password updated successfully.',
+          );
+          setMode('signin');
+          setPassword('');
+          setConfirmPassword('');
+        }
+      } finally {
+        setSubmitting(false);
+      }
+      return;
+    }
+
+    if (activeMode === 'signin') {
       const parsed = signInSchema.safeParse({ email, password });
       if (!parsed.success) {
         const errors: Record<string, TranslationKey> = {};
@@ -80,7 +115,7 @@ export function AuthPage() {
       return;
     }
 
-    if (mode === 'signup') {
+    if (activeMode === 'signup') {
       const parsed = signUpSchema.safeParse({
         fullName,
         email,
@@ -230,7 +265,18 @@ export function AuthPage() {
 
           {/* Glass Auth form card */}
           <GlassCard padding="lg" className="flex flex-col justify-center lg:col-span-7">
-            {mode === 'forgot' ? (
+            {activeMode === 'recovery' ? (
+              <div className="mb-5">
+                <h2 className="text-xl font-bold text-heading">
+                  {lang === 'bn' ? 'নতুন পাসওয়ার্ড সেট করুন' : 'Set New Password'}
+                </h2>
+                <p className="mt-1 text-sm text-ink-muted">
+                  {lang === 'bn'
+                    ? 'কমপক্ষে ৮ অক্ষরের একটি শক্তিশালী নতুন পাসওয়ার্ড দিন।'
+                    : 'Choose a strong password of at least 8 characters.'}
+                </p>
+              </div>
+            ) : activeMode === 'forgot' ? (
               <div className="mb-5">
                 <button
                   type="button"
@@ -248,7 +294,7 @@ export function AuthPage() {
                 <Tabs
                   fullWidth
                   ariaLabel={lang === 'bn' ? 'প্রবেশের ধরন' : 'Authentication mode'}
-                  value={mode}
+                  value={activeMode}
                   onChange={switchMode}
                   items={[
                     { id: 'signin', label: t('auth.signInTab') },
@@ -277,7 +323,7 @@ export function AuthPage() {
             ) : null}
 
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-              {mode === 'signup' ? (
+              {activeMode === 'signup' ? (
                 <Input
                   id="auth-fullname"
                   name="fullName"
@@ -291,20 +337,22 @@ export function AuthPage() {
                 />
               ) : null}
 
-              <Input
-                id="auth-email"
-                name="email"
-                label={t('auth.email')}
-                type="email"
-                placeholder={t('auth.emailPlaceholder')}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                leftIcon={<Mail className="h-4 w-4" />}
-                autoComplete="email"
-                error={fieldErrors.email ? t(fieldErrors.email) : undefined}
-              />
+              {activeMode !== 'recovery' ? (
+                <Input
+                  id="auth-email"
+                  name="email"
+                  label={t('auth.email')}
+                  type="email"
+                  placeholder={t('auth.emailPlaceholder')}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  leftIcon={<Mail className="h-4 w-4" />}
+                  autoComplete="email"
+                  error={fieldErrors.email ? t(fieldErrors.email) : undefined}
+                />
+              ) : null}
 
-              {mode !== 'forgot' ? (
+              {activeMode !== 'forgot' ? (
                 <Input
                   id="auth-password"
                   name="password"
@@ -314,8 +362,8 @@ export function AuthPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   leftIcon={<Lock className="h-4 w-4" />}
-                  autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
-                  hint={mode === 'signup' ? t('auth.passwordSignupHint') : undefined}
+                  autoComplete={activeMode === 'signin' ? 'current-password' : 'new-password'}
+                  hint={activeMode !== 'signin' ? t('auth.passwordSignupHint') : undefined}
                   error={fieldErrors.password ? t(fieldErrors.password) : undefined}
                   rightSlot={
                     <button
@@ -338,34 +386,35 @@ export function AuthPage() {
                 />
               ) : null}
 
-              {mode === 'signup' ? (
-                <>
-                  <Input
-                    id="auth-confirm-password"
-                    name="confirmPassword"
-                    label={t('auth.confirmPassword')}
-                    type={showPassword ? 'text' : 'password'}
-                    value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    leftIcon={<Lock className="h-4 w-4" />}
-                    autoComplete="new-password"
-                    error={
-                      fieldErrors.confirmPassword ? t(fieldErrors.confirmPassword) : undefined
-                    }
-                  />
-                  <Input
-                    id="auth-target-bcs"
-                    name="targetBcsLabel"
-                    label={t('auth.targetBcs')}
-                    placeholder={t('auth.targetBcsPlaceholder')}
-                    value={targetBcsLabel}
-                    onChange={(e) => setTargetBcsLabel(e.target.value)}
-                    error={fieldErrors.targetBcsLabel ? t(fieldErrors.targetBcsLabel) : undefined}
-                  />
-                </>
+              {activeMode === 'signup' || activeMode === 'recovery' ? (
+                <Input
+                  id="auth-confirm-password"
+                  name="confirmPassword"
+                  label={t('auth.confirmPassword')}
+                  type={showPassword ? 'text' : 'password'}
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  leftIcon={<Lock className="h-4 w-4" />}
+                  autoComplete="new-password"
+                  error={
+                    fieldErrors.confirmPassword ? t(fieldErrors.confirmPassword) : undefined
+                  }
+                />
               ) : null}
 
-              {mode === 'signin' ? (
+              {activeMode === 'signup' ? (
+                <Input
+                  id="auth-target-bcs"
+                  name="targetBcsLabel"
+                  label={t('auth.targetBcs')}
+                  placeholder={t('auth.targetBcsPlaceholder')}
+                  value={targetBcsLabel}
+                  onChange={(e) => setTargetBcsLabel(e.target.value)}
+                  error={fieldErrors.targetBcsLabel ? t(fieldErrors.targetBcsLabel) : undefined}
+                />
+              ) : null}
+
+              {activeMode === 'signin' ? (
                 <div className="flex justify-end">
                   <button
                     type="button"
@@ -377,35 +426,35 @@ export function AuthPage() {
                 </div>
               ) : null}
 
-              <GlassButton type="submit" variant="primary" fullWidth size="lg" loading={submitting}>
-                {mode === 'signin'
-                  ? t('auth.signInBtn')
-                  : mode === 'signup'
-                    ? t('auth.signUpBtn')
-                    : t('auth.sendResetBtn')}
+              <GlassButton
+                type="submit"
+                variant="primary"
+                fullWidth
+                size="lg"
+                loading={submitting}
+                disabled={!isSupabaseConfigured}
+              >
+                {activeMode === 'recovery'
+                  ? lang === 'bn' ? 'পাসওয়ার্ড আপডেট করুন' : 'Update Password'
+                  : activeMode === 'signin'
+                    ? t('auth.signInBtn')
+                    : activeMode === 'signup'
+                      ? t('auth.signUpBtn')
+                      : t('auth.sendResetBtn')}
               </GlassButton>
             </form>
 
-            <div className="my-5 flex items-center gap-3 text-xs text-ink-muted">
-              <div className="h-px flex-1 bg-line-subtle" />
-              <span>{t('auth.orDivider')}</span>
-              <div className="h-px flex-1 bg-line-subtle" />
-            </div>
-
-            <div className="space-y-2.5">
-              <GlassButton
-                variant="secondary"
-                fullWidth
-                size="md"
-                onClick={enterDemoMode}
-                leftIcon={<Sparkles className="h-4 w-4 text-brand-secondary" aria-hidden="true" />}
-              >
-                {t('auth.demoBtn')}
-              </GlassButton>
-              <p className="text-center text-xs leading-relaxed text-ink-muted">
-                {isSupabaseConfigured ? t('auth.demoNoteConfigured') : t('auth.demoNote')}
+            {!isSupabaseConfigured ? (
+              <p role="alert" className="mt-4 text-center text-xs font-medium text-danger">
+                {t('auth.supabaseMissingErr')}
               </p>
-            </div>
+            ) : (
+              <p className="mt-5 text-center text-xs leading-relaxed text-ink-muted">
+                {lang === 'bn'
+                  ? 'আপনার সকল অগ্রগতি, মডেল টেস্ট স্কোর ও নোট নিরাপদ ক্লাউড অ্যাকাউন্টে সংরক্ষিত থাকবে।'
+                  : 'Your progress, model test scores, and study notes sync securely with your account.'}
+              </p>
+            )}
           </GlassCard>
         </div>
       </main>

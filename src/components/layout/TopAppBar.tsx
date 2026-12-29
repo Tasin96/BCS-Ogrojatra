@@ -2,14 +2,11 @@ import { useEffect, useState } from 'react';
 import { Globe, Moon, Sun, WifiOff } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { useTheme } from '../../theme/ThemeContext';
-import { useAuth } from '../../auth/AuthContext';
 import { AppLogo } from '../brand/AppLogo';
-import { Badge } from '../ui/Badge';
 
 export function TopAppBar() {
   const { lang, toggleLang, t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
-  const { user } = useAuth();
   const [isOnline, setIsOnline] = useState(
     typeof navigator !== 'undefined' ? navigator.onLine : true,
   );
@@ -37,11 +34,6 @@ export function TopAppBar() {
               <span className="truncate text-base font-bold leading-tight text-white sm:text-lg">
                 {t('app.name')}
               </span>
-              {user?.isDemo ? (
-                <Badge variant="accent" className="hidden sm:inline-flex">
-                  {t('app.demoBadge')}
-                </Badge>
-              ) : null}
             </div>
             <p className="truncate text-xs text-[#F7EEE5]/90">{t('app.tagline')}</p>
           </div>

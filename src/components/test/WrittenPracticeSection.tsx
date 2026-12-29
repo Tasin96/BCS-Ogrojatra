@@ -9,7 +9,7 @@ import { formatNumber } from '../../lib/format';
 import { cn } from '../../lib/cn';
 import { GlassCard } from '../ui/GlassCard';
 import { GlassButton } from '../ui/GlassButton';
-import { Badge, SampleDataBadge } from '../ui/Badge';
+import { Badge } from '../ui/Badge';
 import { useToast } from '../ui/Toast';
 
 export function WrittenPracticeSection() {
@@ -53,7 +53,7 @@ export function WrittenPracticeSection() {
     },
     attachmentPath: string | null,
   ) {
-    if (!user || user.isDemo) return;
+    if (!user) return;
     const client = getSupabaseClient();
     if (!client) return;
     try {
@@ -103,7 +103,7 @@ export function WrittenPracticeSection() {
       selfScore: existing?.selfScore ?? 0,
     };
 
-    const client = user && !user.isDemo ? getSupabaseClient() : null;
+    const client = user ? getSupabaseClient() : null;
     if (client && user) {
       setUploadingPromptId(promptId);
       try {
@@ -158,7 +158,6 @@ export function WrittenPracticeSection() {
                 : ''}
             </p>
           </div>
-          <SampleDataBadge label={lang === 'bn' ? 'নমুনা প্রশ্ন' : 'Sample Prompts'} />
         </div>
 
         {writtenPapers.length > 0 ? (

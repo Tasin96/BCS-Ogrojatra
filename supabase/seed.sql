@@ -1,7 +1,7 @@
 -- ============================================================================
--- BCS Ogrojatra (বিসিএস অগ্রযাত্রা) — Seed Data
--- Idempotent seed script for exam structure (exact specification provided)
--- and clearly labeled sample notices (no invented circular numbers or dates).
+-- BCS Ogrojatra (বিসিএস অগ্রযাত্রা) — Production Seed Data
+-- Idempotent seed script for exam structure ONLY (no sample/placeholder notices).
+-- Real circulars, exam dates, and results are published by admins with official URLs.
 -- ============================================================================
 
 insert into public.exam_stages (
@@ -19,7 +19,7 @@ values
     200, 200, 120, 0.50,
     1, true,
     'প্রকল্পের নির্ধারিত কাঠামো (সর্বশেষ পিএসসি বিজ্ঞপ্তি যাচাই করুন)',
-    'https://bpsc.gov.bd',
+    'https://www.bpsc.gov.bd',
     false
   ),
   (
@@ -31,7 +31,7 @@ values
     900, null, null, 0,
     2, true,
     'প্রকল্পের নির্ধারিত কাঠামো (সর্বশেষ পিএসসি বিজ্ঞপ্তি যাচাই করুন)',
-    'https://bpsc.gov.bd',
+    'https://www.bpsc.gov.bd',
     false
   ),
   (
@@ -43,7 +43,7 @@ values
     100, null, null, 0,
     3, true,
     'প্রকল্পের নির্ধারিত কাঠামো (সর্বশেষ পিএসসি বিজ্ঞপ্তি যাচাই করুন)',
-    'https://bpsc.gov.bd',
+    'https://www.bpsc.gov.bd',
     false
   )
 on conflict (id) do update set
@@ -66,16 +66,16 @@ insert into public.exam_subjects (
   is_active, source_label, source_url, is_sample
 )
 values
-  ('preliminary', 'bangla', 'বাংলা ভাষা ও সাহিত্য', 'Bangla Language & Literature', 30, 30, 1, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://bpsc.gov.bd', false),
-  ('preliminary', 'english', 'ইংরেজি ভাষা ও সাহিত্য', 'English Language & Literature', 30, 30, 2, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://bpsc.gov.bd', false),
-  ('preliminary', 'bangladesh_affairs', 'বাংলাদেশ বিষয়াবলি', 'Bangladesh Affairs', 25, 25, 3, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://bpsc.gov.bd', false),
-  ('preliminary', 'international_affairs', 'আন্তর্জাতিক বিষয়াবলি', 'International Affairs', 25, 25, 4, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://bpsc.gov.bd', false),
-  ('preliminary', 'math_reasoning', 'গাণিতিক যুক্তি', 'Mathematical Reasoning', 20, 20, 5, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://bpsc.gov.bd', false),
-  ('preliminary', 'general_science', 'সাধারণ বিজ্ঞান', 'General Science', 15, 15, 6, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://bpsc.gov.bd', false),
-  ('preliminary', 'computer_ict', 'কম্পিউটার ও তথ্য প্রযুক্তি', 'Computer & ICT', 15, 15, 7, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://bpsc.gov.bd', false),
-  ('preliminary', 'mental_ability', 'মানসিক দক্ষতা', 'Mental Ability', 15, 15, 8, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://bpsc.gov.bd', false),
-  ('preliminary', 'ethics_governance', 'নৈতিকতা, মূল্যবোধ ও সুশাসন', 'Ethics & Good Governance', 15, 15, 9, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://bpsc.gov.bd', false),
-  ('preliminary', 'geography_environment', 'ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা', 'Geography & Environment', 10, 10, 10, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://bpsc.gov.bd', false),
+  ('preliminary', 'bangla', 'বাংলা ভাষা ও সাহিত্য', 'Bangla Language & Literature', 30, 30, 1, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://www.bpsc.gov.bd', false),
+  ('preliminary', 'english', 'ইংরেজি ভাষা ও সাহিত্য', 'English Language & Literature', 30, 30, 2, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://www.bpsc.gov.bd', false),
+  ('preliminary', 'bangladesh_affairs', 'বাংলাদেশ বিষয়াবলি', 'Bangladesh Affairs', 25, 25, 3, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://www.bpsc.gov.bd', false),
+  ('preliminary', 'international_affairs', 'আন্তর্জাতিক বিষয়াবলি', 'International Affairs', 25, 25, 4, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://www.bpsc.gov.bd', false),
+  ('preliminary', 'math_reasoning', 'গাণিতিক যুক্তি', 'Mathematical Reasoning', 20, 20, 5, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://www.bpsc.gov.bd', false),
+  ('preliminary', 'general_science', 'সাধারণ বিজ্ঞান', 'General Science', 15, 15, 6, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://www.bpsc.gov.bd', false),
+  ('preliminary', 'computer_ict', 'কম্পিউটার ও তথ্য প্রযুক্তি', 'Computer & ICT', 15, 15, 7, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://www.bpsc.gov.bd', false),
+  ('preliminary', 'mental_ability', 'মানসিক দক্ষতা', 'Mental Ability', 15, 15, 8, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://www.bpsc.gov.bd', false),
+  ('preliminary', 'ethics_governance', 'নৈতিকতা, মূল্যবোধ ও সুশাসন', 'Ethics & Good Governance', 15, 15, 9, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://www.bpsc.gov.bd', false),
+  ('preliminary', 'geography_environment', 'ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা', 'Geography & Environment', 10, 10, 10, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://www.bpsc.gov.bd', false),
   -- Written (General Cadre) 6 papers summing to 900 marks
   ('written_general', 'written_bangla', 'বাংলা (লিখিত)', 'Bangla (Written)', 200, null, 1, true, 'বিপিএসসি লিখিত কাঠামো (যাচাইযোগ্য)', 'https://www.bpsc.gov.bd', false),
   ('written_general', 'written_english', 'ইংরেজি (লিখিত)', 'English (Written)', 200, null, 2, true, 'বিপিএসসি লিখিত কাঠামো (যাচাইযোগ্য)', 'https://www.bpsc.gov.bd', false),
@@ -93,34 +93,5 @@ on conflict (stage_id, code) do update set
   source_url = excluded.source_url,
   is_sample = excluded.is_sample;
 
--- Clearly labeled sample notice placeholders (NO invented circular numbers or dates)
-insert into public.notices (
-  title_bn, title_en, summary_bn, summary_en, category,
-  source_label, source_url, published_at, is_sample, is_published
-)
-values
-  (
-    'নমুনা: বিপিএসসি অফিশিয়াল বিজ্ঞপ্তি এখানে যুক্ত হবে',
-    'Sample: Official BPSC circulars will appear here',
-    'সর্বশেষ সরকারি বিজ্ঞপ্তি, আবেদন শুরুর তারিখ ও নির্দেশনা যাচাই করতে সরাসরি বিপিএসসি পোর্টাল দেখুন।',
-    'Visit the official BPSC portal directly to verify live circulars, deadlines, and instructions.',
-    'circular',
-    'Bangladesh Public Service Commission (BPSC)',
-    'https://bpsc.gov.bd',
-    null,
-    true,
-    true
-  ),
-  (
-    'নমুনা: পরীক্ষার সময়সূচি ও প্রবেশপত্র নির্দেশনা',
-    'Sample: Exam schedule and admit card notice',
-    'কোনো কাল্পনিক তারিখ দেখানো হয়নি; অ্যাডমিন প্যানেল থেকে (পর্ব ৪) যাচাইকৃত তারিখ যুক্ত করা হবে।',
-    'No invented dates are shown; verified exam schedules will be published via the Admin panel (Phase 4).',
-    'exam_date',
-    'Bangladesh Public Service Commission (BPSC)',
-    'https://bpsc.gov.bd',
-    null,
-    true,
-    true
-  )
-on conflict do nothing;
+-- Remove legacy sample placeholder notices if present from earlier setups
+delete from public.notices where is_sample = true;

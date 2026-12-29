@@ -22,7 +22,6 @@ export interface UserProfile {
   preferredLanguage: Language;
   targetBcsLabel: string;
   targetExamDate: string | null; // YYYY-MM-DD (user-defined; never fabricated)
-  isDemo: boolean;
   updatedAt: string;
 }
 

@@ -92,7 +92,7 @@ export function QuestionBankSection() {
           className="min-h-9 rounded-full border border-line px-3 text-xs font-medium text-ink"
         >
           <option value="all">{lang === 'bn' ? 'সব ধরন' : 'All types'}</option>
-          <option value="previous_year">{lang === 'bn' ? 'বিগত প্রশ্ন (টেমপ্লেট)' : 'Previous years (template)'}</option>
+          <option value="previous_year">{lang === 'bn' ? 'বিগত বছরের প্রশ্ন' : 'Previous years'}</option>
           <option value="practice">{lang === 'bn' ? 'অনুশীলন MCQ' : 'Practice MCQ'}</option>
           <option value="current_affairs">{lang === 'bn' ? 'সাম্প্রতিক' : 'Current Affairs'}</option>
         </select>

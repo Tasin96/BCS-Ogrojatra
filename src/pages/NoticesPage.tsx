@@ -7,6 +7,7 @@ import type { TranslationKey } from '../i18n/translations';
 import { formatShortDate } from '../lib/format';
 import { GlassCard } from '../components/ui/GlassCard';
 import { Badge, SampleDataBadge } from '../components/ui/Badge';
+import { EmptyState } from '../components/ui/EmptyState';
 
 const CATEGORY_KEY: Record<NoticeCategory, TranslationKey> = {
   circular: 'notice.circular',
@@ -46,7 +47,7 @@ export function NoticesPage() {
           </p>
         </div>
         <a
-          href="https://bpsc.gov.bd"
+          href="https://www.bpsc.gov.bd"
           target="_blank"
           rel="noopener noreferrer"
           className="glass-btn-primary inline-flex min-h-10 items-center gap-2 px-4 text-sm font-semibold"
@@ -87,6 +88,21 @@ export function NoticesPage() {
       </GlassCard>
 
       <div className="space-y-3">
+        {filtered.length === 0 ? (
+          <EmptyState
+            icon={<Bell className="h-6 w-6" aria-hidden="true" />}
+            title={
+              lang === 'bn'
+                ? 'কোনো বিজ্ঞপ্তি পাওয়া যায়নি'
+                : 'No official notices published yet'
+            }
+            description={
+              lang === 'bn'
+                ? 'যাচাইকৃত বিজ্ঞপ্তি অ্যাডমিন কর্তৃক প্রকাশিত হলে এখানে দেখা যাবে। সর্বশেষ আপডেটের জন্য উপরের বাটন থেকে বিপিএসসি ওয়েবসাইট দেখুন।'
+                : 'Verified circulars published by admins will appear here. Visit the official BPSC website above for live updates.'
+            }
+          />
+        ) : null}
         {filtered.map((notice) => (
           <GlassCard key={notice.id} variant="reading" className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">

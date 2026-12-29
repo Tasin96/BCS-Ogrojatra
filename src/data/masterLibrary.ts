@@ -22,19 +22,19 @@ export const EXTRA_SYLLABUS_NODES: SyllabusNode[] = [
   { id: 'syl-intl-1b', subjectId: 'subj-intl', parentId: 'syl-intl-1', level: 'subtopic', titleBn: 'আন্তর্জাতিক চুক্তি, পরিবেশ ও COP সম্মেলন', titleEn: 'Treaties, Climate & COP Summits', sortOrder: 2, sourceLabel: 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', sourceUrl: 'https://www.un.org', isSample: false, updatedAt: LIB_TS },
   { id: 'syl-intl-1c', subjectId: 'subj-intl', parentId: 'syl-intl-1', level: 'subtopic', titleBn: 'বৈশ্বিক অর্থনৈতিক প্রতিষ্ঠান (WB, IMF, WTO)', titleEn: 'Global Economic Institutions (WB, IMF, WTO)', sortOrder: 3, sourceLabel: 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', sourceUrl: 'https://www.un.org', isSample: false, updatedAt: LIB_TS },
   // Math extras
-  { id: 'syl-math-1c', subjectId: 'subj-math', parentId: 'syl-math-1', level: 'subtopic', titleBn: 'জ্যামিতি, ক্ষেত্রফল ও ত্রিকোণমিতি', titleEn: 'Geometry, Area & Trigonometry', sortOrder: 3, sourceLabel: 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', sourceUrl: 'http://nctb.gov.bd', isSample: false, updatedAt: LIB_TS },
-  { id: 'syl-math-1d', subjectId: 'subj-math', parentId: 'syl-math-1', level: 'subtopic', titleBn: 'বিন্যাস, সমাবেশ ও সম্ভাবনা', titleEn: 'Permutation, Combination & Probability', sortOrder: 4, sourceLabel: 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', sourceUrl: 'http://nctb.gov.bd', isSample: false, updatedAt: LIB_TS },
+  { id: 'syl-math-1c', subjectId: 'subj-math', parentId: 'syl-math-1', level: 'subtopic', titleBn: 'জ্যামিতি, ক্ষেত্রফল ও ত্রিকোণমিতি', titleEn: 'Geometry, Area & Trigonometry', sortOrder: 3, sourceLabel: 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', sourceUrl: 'https://nctb.gov.bd', isSample: false, updatedAt: LIB_TS },
+  { id: 'syl-math-1d', subjectId: 'subj-math', parentId: 'syl-math-1', level: 'subtopic', titleBn: 'বিন্যাস, সমাবেশ ও সম্ভাবনা', titleEn: 'Permutation, Combination & Probability', sortOrder: 4, sourceLabel: 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', sourceUrl: 'https://nctb.gov.bd', isSample: false, updatedAt: LIB_TS },
   // Science extras
-  { id: 'syl-sci-1b', subjectId: 'subj-sci', parentId: 'syl-sci-1', level: 'subtopic', titleBn: 'মানবদেহ, পুষ্টি, ভিটামিন ও রোগব্যাধি', titleEn: 'Human Body, Nutrition & Diseases', sortOrder: 2, sourceLabel: 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', sourceUrl: 'http://nctb.gov.bd', isSample: false, updatedAt: LIB_TS },
-  { id: 'syl-sci-1c', subjectId: 'subj-sci', parentId: 'syl-sci-1', level: 'subtopic', titleBn: 'দৈনন্দিন রসায়ন, এসিড-ক্ষার ও মৌল', titleEn: 'Chemistry Basics, Acids & Elements', sortOrder: 3, sourceLabel: 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', sourceUrl: 'http://nctb.gov.bd', isSample: false, updatedAt: LIB_TS },
+  { id: 'syl-sci-1b', subjectId: 'subj-sci', parentId: 'syl-sci-1', level: 'subtopic', titleBn: 'মানবদেহ, পুষ্টি, ভিটামিন ও রোগব্যাধি', titleEn: 'Human Body, Nutrition & Diseases', sortOrder: 2, sourceLabel: 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', sourceUrl: 'https://nctb.gov.bd', isSample: false, updatedAt: LIB_TS },
+  { id: 'syl-sci-1c', subjectId: 'subj-sci', parentId: 'syl-sci-1', level: 'subtopic', titleBn: 'দৈনন্দিন রসায়ন, এসিড-ক্ষার ও মৌল', titleEn: 'Chemistry Basics, Acids & Elements', sortOrder: 3, sourceLabel: 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', sourceUrl: 'https://nctb.gov.bd', isSample: false, updatedAt: LIB_TS },
   // ICT extras
-  { id: 'syl-ict-1c', subjectId: 'subj-ict', parentId: 'syl-ict-1', level: 'subtopic', titleBn: 'ক্লাউড কম্পিউটিং, নেটওয়ার্ক (LAN/WAN) ও AI', titleEn: 'Cloud Computing, Networks & AI', sortOrder: 3, sourceLabel: 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', sourceUrl: 'http://nctb.gov.bd', isSample: false, updatedAt: LIB_TS },
+  { id: 'syl-ict-1c', subjectId: 'subj-ict', parentId: 'syl-ict-1', level: 'subtopic', titleBn: 'ক্লাউড কম্পিউটিং, নেটওয়ার্ক (LAN/WAN) ও AI', titleEn: 'Cloud Computing, Networks & AI', sortOrder: 3, sourceLabel: 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', sourceUrl: 'https://nctb.gov.bd', isSample: false, updatedAt: LIB_TS },
   // Mental Ability extras
   { id: 'syl-mental-1b', subjectId: 'subj-mental', parentId: 'syl-mental-1', level: 'subtopic', titleBn: 'ঘড়ি, ক্যালেন্ডার ও দিক নির্ণয়', titleEn: 'Clocks, Calendar & Direction Sense', sortOrder: 2, sourceLabel: 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', sourceUrl: 'https://www.bpsc.gov.bd', isSample: false, updatedAt: LIB_TS },
   // Ethics extras
   { id: 'syl-ethics-1b', subjectId: 'subj-ethics', parentId: 'syl-ethics-1', level: 'subtopic', titleBn: 'মূল্যবোধের উৎস, নৈতিকতা ও নাগরিক দায়িত্ব', titleEn: 'Sources of Values, Ethics & Civic Duty', sortOrder: 2, sourceLabel: 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', sourceUrl: 'https://www.bpsc.gov.bd', isSample: false, updatedAt: LIB_TS },
   // Geography extras
-  { id: 'syl-geo-1b', subjectId: 'subj-geo', parentId: 'syl-geo-1', level: 'subtopic', titleBn: 'নদী, সীমানা, ভূ-প্রকৃতি ও প্রাকৃতিক সম্পদ', titleEn: 'Rivers, Borders, Physiography & Resources', sortOrder: 2, sourceLabel: 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', sourceUrl: 'http://nctb.gov.bd', isSample: false, updatedAt: LIB_TS },
+  { id: 'syl-geo-1b', subjectId: 'subj-geo', parentId: 'syl-geo-1', level: 'subtopic', titleBn: 'নদী, সীমানা, ভূ-প্রকৃতি ও প্রাকৃতিক সম্পদ', titleEn: 'Rivers, Borders, Physiography & Resources', sortOrder: 2, sourceLabel: 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', sourceUrl: 'https://nctb.gov.bd', isSample: false, updatedAt: LIB_TS },
 ];
 
 export const EXTRA_STUDY_NOTES: StudyNote[] = [
@@ -91,7 +91,7 @@ export const EXTRA_STUDY_NOTES: StudyNote[] = [
     pdfUrl: null,
     videoUrl: null,
     sourceLabel: 'বিসিএস অগ্রযাত্রা মৌলিক নোট (NCTB গণিত ভিত্তিক)',
-    sourceUrl: 'http://nctb.gov.bd',
+    sourceUrl: 'https://nctb.gov.bd',
     isSample: false,
     updatedAt: LIB_TS,
   },
@@ -110,7 +110,7 @@ export const EXTRA_STUDY_NOTES: StudyNote[] = [
     pdfUrl: null,
     videoUrl: null,
     sourceLabel: 'বিসিএস অগ্রযাত্রা মৌলিক নোট (NCTB সাধারণ বিজ্ঞান ভিত্তিক)',
-    sourceUrl: 'http://nctb.gov.bd',
+    sourceUrl: 'https://nctb.gov.bd',
     isSample: false,
     updatedAt: LIB_TS,
   },
@@ -148,7 +148,7 @@ export const EXTRA_STUDY_NOTES: StudyNote[] = [
     pdfUrl: null,
     videoUrl: null,
     sourceLabel: 'বিসিএস অগ্রযাত্রা মৌলিক নোট (NCTB ভূগোল ভিত্তিক)',
-    sourceUrl: 'http://nctb.gov.bd',
+    sourceUrl: 'https://nctb.gov.bd',
     isSample: false,
     updatedAt: LIB_TS,
   },
@@ -170,14 +170,14 @@ export const EXTRA_FLASHCARDS: FlashcardItem[] = [
 ];
 
 export const EXTRA_VOCAB: VocabItem[] = [
-  { id: 'vc-4', language: 'en', word: 'Acme', meaning: 'চূড়া, সর্বোচ্চ পর্যায়', synonym: 'Peak, zenith, pinnacle', example: 'He reached the acme of his literary career.', isBookmarked: true },
+  { id: 'vc-4', language: 'en', word: 'Acme', meaning: 'চূড়া, সর্বোচ্চ পর্যায়', synonym: 'Peak, zenith, pinnacle', example: 'He reached the acme of his literary career.', isBookmarked: false },
   { id: 'vc-5', language: 'en', word: 'Boisterous', meaning: 'কোলাহলপূর্ণ, উচ্ছৃঙ্খল', synonym: 'Noisy, rowdy (Ant: quiet)', example: 'The boisterous crowd grew silent as the speech began.', isBookmarked: false },
-  { id: 'vc-6', language: 'en', word: 'Dearth', meaning: 'অভাব, স্বল্পতা', synonym: 'Scarcity, shortage (Ant: abundance)', example: 'There is no dearth of talent among rural students.', isBookmarked: true },
+  { id: 'vc-6', language: 'en', word: 'Dearth', meaning: 'অভাব, স্বল্পতা', synonym: 'Scarcity, shortage (Ant: abundance)', example: 'There is no dearth of talent among rural students.', isBookmarked: false },
   { id: 'vc-7', language: 'en', word: 'Plagiarism', meaning: 'কুম্ভীলকবৃত্তি (অন্যের লেখা চুরি)', synonym: 'Literary theft, copying', example: 'Academic integrity forbids plagiarism in research.', isBookmarked: false },
   { id: 'vc-8', language: 'en', word: 'Put up with', meaning: 'সহ্য করা', synonym: 'Tolerate, endure', example: 'I cannot put up with careless mistakes anymore.', isBookmarked: false },
   { id: 'vc-9', language: 'en', word: 'Accountability', meaning: 'জবাবদিহিতা', synonym: 'Responsibility, answerability', example: 'Public institutions rely on strong accountability.', isBookmarked: false },
   { id: 'vc-10', language: 'en', word: 'Mitigation', meaning: 'প্রশমন, ক্ষয়ক্ষতি কমানো', synonym: 'Alleviation, reduction', example: 'Mitigation planning reduces cyclone losses.', isBookmarked: false },
-  { id: 'vc-11', language: 'bn', word: 'মুমূর্ষু', meaning: 'মৃত্যুকাল আসন্ন এমন (শুদ্ধ বানান)', synonym: 'মৃতপ্রায়', example: 'মুমূর্ষু বানানে প্রথম ও শেষ অক্ষরে উ-কার, মাঝে ঊ-কার।', isBookmarked: true },
+  { id: 'vc-11', language: 'bn', word: 'মুমূর্ষু', meaning: 'মৃত্যুকাল আসন্ন এমন (শুদ্ধ বানান)', synonym: 'মৃতপ্রায়', example: 'মুমূর্ষু বানানে প্রথম ও শেষ অক্ষরে উ-কার, মাঝে ঊ-কার।', isBookmarked: false },
   { id: 'vc-12', language: 'bn', word: 'ইতরবিশেষ', meaning: 'পার্থক্য বা ভিন্নতা', synonym: 'ভেদাভেদ, তফাত', example: 'সকলের জন্য আইনের দৃষ্টিতে কোনো ইতরবিশেষ নেই।', isBookmarked: false },
   { id: 'vc-13', language: 'bn', word: 'অভিরাম', meaning: 'সুন্দর বা মনোরম', synonym: 'মনোজ্ঞ, শোভন', example: 'নদীর তীরের অভিরাম দৃশ্য মন ভরিয়ে দেয়।', isBookmarked: false },
   { id: 'vc-14', language: 'bn', word: 'প্রোজ্জ্বল', meaning: 'অত্যন্ত উজ্জ্বল (শুদ্ধ বানান)', synonym: 'দীপ্তিমান, উজ্জ্বল', example: 'সন্ধির নিয়মে প্র + উজ্জ্বল = প্রোজ্জ্বল।', isBookmarked: false },

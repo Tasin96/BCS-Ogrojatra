@@ -190,7 +190,7 @@ export const OFFICIAL_BOOKLIST: BookResource[] = [
     titleEn: 'Constitution of Bangladesh & Official Economic Review',
     noteBn: 'সরকারি প্রকাশিত আইনি ও অর্থনৈতিক নথি সরাসরি পড়ুন।',
     noteEn: 'Refer directly to official published legal and fiscal documents.',
-    officialUrl: 'http://bdlaws.minlaw.gov.bd',
+    officialUrl: 'https://bdlaws.minlaw.gov.bd/',
   },
   {
     subjectBn: 'আইসিটি',

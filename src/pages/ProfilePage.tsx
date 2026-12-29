@@ -8,7 +8,6 @@ import {
   Moon,
   Palette,
   RefreshCw,
-  RotateCcw,
   Sun,
   Trash2,
   UserCircle,
@@ -20,7 +19,6 @@ import { usePlatformData } from '../data/platformStore';
 import { updateProfileSchema } from '../lib/validation';
 import { formatNumber, formatShortDate } from '../lib/format';
 import type { TranslationKey } from '../i18n/translations';
-import { LocalDemoRepository } from '../data/repositories/localDemoRepository';
 import { GlassCard } from '../components/ui/GlassCard';
 import { GlassButton } from '../components/ui/GlassButton';
 import { Input } from '../components/ui/Input';
@@ -29,7 +27,7 @@ import { Tabs } from '../components/ui/Tabs';
 import { useToast } from '../components/ui/Toast';
 
 export function ProfilePage() {
-  const { user, isSupabaseConfigured, signOut, updateProfile, refreshDemoProfile } = useAuth();
+  const { user, signOut, updateProfile } = useAuth();
   const { lang, setLang, t } = useLanguage();
   const { theme, setTheme } = useTheme();
   const { showToast } = useToast();
@@ -40,7 +38,6 @@ export function ProfilePage() {
     downloadOfflineStudyPack,
     syncNow,
     clearOfflineCache,
-    resetAllDemoContent,
   } = usePlatformData();
 
   const [fullName, setFullName] = useState(user?.fullName ?? '');
@@ -127,17 +124,6 @@ export function ProfilePage() {
     }
   }
 
-  function handleResetDemo() {
-    const repo = new LocalDemoRepository();
-    repo.resetDemoData();
-    resetAllDemoContent();
-    refreshDemoProfile();
-    setFullName('ডেমো পরীক্ষার্থী');
-    setTargetBcsLabel('নমুনা লক্ষ্য ব্যাচ');
-    setTargetExamDate('');
-    showToast(t('profile.resetDemoDone'), 'info');
-  }
-
   const roleLabel =
     user?.role === 'admin'
       ? t('profile.roleAdmin')
@@ -168,7 +154,6 @@ export function ProfilePage() {
               <Badge variant="accent">
                 {t('profile.roleLabel')}: {roleLabel}
               </Badge>
-              {user?.isDemo ? <Badge variant="warning">{t('app.demoBadge')}</Badge> : null}
             </div>
             <p className="truncate text-sm text-ink-muted">{user?.email}</p>
           </div>
@@ -349,30 +334,17 @@ export function ProfilePage() {
           <Database className="mt-0.5 h-5 w-5 shrink-0 text-[#A65F70]" aria-hidden="true" />
           <div>
             <p className="text-sm font-semibold text-ink">{t('profile.connectionTitle')}</p>
-            <p className="text-xs text-ink-muted">
-              {user?.isDemo || !isSupabaseConfigured
-                ? t('profile.modeDemo')
-                : t('profile.modeSupabase')}
-            </p>
+            <p className="text-xs text-ink-muted">{t('profile.modeSupabase')}</p>
           </div>
         </div>
 
         <div className="flex flex-wrap gap-2 border-t border-line-subtle pt-4">
-          <Link to="/design-system">
-            <GlassButton variant="secondary" size="sm" leftIcon={<Palette className="h-4 w-4" />}>
-              {t('profile.designSystemBtn')}
-            </GlassButton>
-          </Link>
-
-          {user?.isDemo ? (
-            <GlassButton
-              variant="ghost"
-              size="sm"
-              onClick={handleResetDemo}
-              leftIcon={<RotateCcw className="h-4 w-4" />}
-            >
-              {t('profile.resetDemoBtn')}
-            </GlassButton>
+          {user?.role === 'admin' ? (
+            <Link to="/design-system">
+              <GlassButton variant="secondary" size="sm" leftIcon={<Palette className="h-4 w-4" />}>
+                {t('profile.designSystemBtn')}
+              </GlassButton>
+            </Link>
           ) : null}
 
           <GlassButton
