@@ -1,8 +1,9 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import {
   CloudDownload,
   Database,
+  Download,
   Globe,
   LogOut,
   Moon,
@@ -10,6 +11,7 @@ import {
   RefreshCw,
   Sun,
   Trash2,
+  Upload,
   UserCircle,
 } from 'lucide-react';
 import { useAuth } from '../auth/AuthContext';
@@ -38,6 +40,8 @@ export function ProfilePage() {
     downloadOfflineStudyPack,
     syncNow,
     clearOfflineCache,
+    exportStudyBackup,
+    importStudyBackup,
   } = usePlatformData();
 
   const [fullName, setFullName] = useState(user?.fullName ?? '');
@@ -122,6 +126,54 @@ export function ProfilePage() {
     } finally {
       setSyncing(false);
     }
+  }
+
+  function handleExportBackup() {
+    const json = exportStudyBackup();
+    const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `bcs-ogrojatra-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+    showToast(
+      lang === 'bn' ? 'প্রস্তুতির ব্যাকআপ ডাউনলোড হয়েছে।' : 'Study backup downloaded.',
+      'success',
+    );
+  }
+
+  function handleImportBackup(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      showToast(lang === 'bn' ? 'ব্যাকআপ ফাইল সর্বোচ্চ ২MB হতে পারবে।' : 'Backup file must be 2 MB or smaller.', 'error');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      void importStudyBackup(String(reader.result ?? ''))
+        .then(() =>
+          showToast(
+            lang === 'bn' ? 'প্রস্তুতির ব্যাকআপ সফলভাবে পুনরুদ্ধার হয়েছে।' : 'Study backup restored.',
+            'success',
+          ),
+        )
+        .catch((err: unknown) =>
+          showToast(
+            err instanceof Error
+              ? err.message
+              : lang === 'bn'
+                ? 'ব্যাকআপ পুনরুদ্ধার করা যায়নি।'
+                : 'Backup restore failed.',
+            'error',
+          ),
+        );
+    };
+    reader.onerror = () =>
+      showToast(lang === 'bn' ? 'ফাইল পড়া যায়নি।' : 'Failed to read file.', 'error');
+    reader.readAsText(file, 'utf-8');
   }
 
   const roleLabel =
@@ -278,6 +330,32 @@ export function ProfilePage() {
           >
             {lang === 'bn' ? 'ক্যাশ পরিষ্কার' : 'Clear Cache'}
           </GlassButton>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 border-t border-line-subtle pt-3">
+          <GlassButton
+            variant="secondary"
+            size="sm"
+            leftIcon={<Download className="h-4 w-4" />}
+            onClick={handleExportBackup}
+          >
+            {lang === 'bn' ? 'ব্যাকআপ এক্সপোর্ট (.json)' : 'Export Backup (.json)'}
+          </GlassButton>
+          <label
+            htmlFor="profile-import-backup"
+            className="glass-btn-secondary inline-flex min-h-9 cursor-pointer items-center gap-1.5 px-3.5 text-xs font-semibold"
+          >
+            <Upload className="h-4 w-4 text-[#A65F70]" aria-hidden="true" />
+            <span>{lang === 'bn' ? 'ব্যাকআপ রিস্টোর' : 'Restore Backup'}</span>
+            <input
+              id="profile-import-backup"
+              name="backupFile"
+              type="file"
+              accept="application/json,.json"
+              onChange={handleImportBackup}
+              className="sr-only"
+            />
+          </label>
         </div>
       </GlassCard>
 

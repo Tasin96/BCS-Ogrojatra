@@ -1,10 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { escapeCsvCell, parseCsvRows, parseQuestionsCsv, QUESTION_CSV_TEMPLATE } from '../lib/csv';
 import {
-  SEED_CURRENT_AFFAIRS,
   SEED_FLASHCARDS,
   SEED_QUESTIONS,
-  SEED_ROUTINE_BLOCKS,
   SEED_STUDY_NOTES,
   SEED_SYLLABUS_NODES,
   SEED_VIVA_QUESTIONS,
@@ -103,8 +101,6 @@ describe('Content integrity & syllabus coverage', () => {
       expect(q.sourceLabel.length).toBeGreaterThan(0);
       expect(q.isSample).toBe(false);
     }
-    expect(SEED_CURRENT_AFFAIRS).toHaveLength(0);
-    expect(SEED_ROUTINE_BLOCKS).toHaveLength(0);
   });
 
   it('covers all 10 Preliminary subjects in the syllabus tree', () => {

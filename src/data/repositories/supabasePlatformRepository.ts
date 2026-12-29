@@ -14,6 +14,10 @@ import type {
 } from '../../types/domain';
 import { getTodayIsoDate } from '../../lib/format';
 import { isSafeHttpUrl } from '../../lib/url';
+import {
+  userStudyStateDeltaSchema,
+  type UserStudyStateDelta,
+} from '../../lib/studyStateBackup';
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -515,6 +519,41 @@ export class SupabasePlatformRepository {
     if (!isUuid(questionId)) return;
     const { error } = await this.client.from('questions').delete().eq('id', questionId);
     if (error) throw new Error(error.message);
+  }
+
+  /**
+   * Cross-device learner progress sync (owner-only RLS table `user_study_state`).
+   * Returns `null` gracefully if migration `000004` has not been applied yet.
+   */
+  async fetchUserStudyState(userId: string): Promise<UserStudyStateDelta | null> {
+    const { data, error } = await this.client
+      .from('user_study_state')
+      .select('state_json')
+      .eq('user_id', userId)
+      .maybeSingle();
+
+    if (error) {
+      if (error.code === '42P01' || error.code === 'PGRST205') return null;
+      throw new Error(error.message);
+    }
+    if (!data?.state_json) return null;
+    const parsed = userStudyStateDeltaSchema.safeParse(data.state_json);
+    return parsed.success ? parsed.data : null;
+  }
+
+  async upsertUserStudyState(userId: string, delta: UserStudyStateDelta): Promise<boolean> {
+    const { error } = await this.client.from('user_study_state').upsert(
+      {
+        user_id: userId,
+        state_json: delta,
+      },
+      { onConflict: 'user_id' },
+    );
+    if (error) {
+      if (error.code === '42P01' || error.code === 'PGRST205') return false;
+      throw new Error(error.message);
+    }
+    return true;
   }
 
   async adminBulkInsertQuestions(

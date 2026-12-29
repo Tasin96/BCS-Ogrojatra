@@ -31,10 +31,8 @@ import type {
 } from '../types/domain';
 import { EXAM_STAGES_REFERENCE, EXAM_SUBJECTS_REFERENCE } from './examCatalog';
 import {
-  SEED_CURRENT_AFFAIRS,
   SEED_FLASHCARDS,
   SEED_QUESTIONS,
-  SEED_ROUTINE_BLOCKS,
   SEED_STUDY_NOTES,
   SEED_SYLLABUS_NODES,
   SEED_VIVA_QUESTIONS,
@@ -95,6 +93,28 @@ import {
   saveOfflinePack,
   type CachedPackRecord,
 } from './offline/indexedDb';
+import {
+  extractStudyStateDelta,
+  mergeStudyStateDelta,
+  userStudyStateDeltaSchema,
+} from '../lib/studyStateBackup';
+
+const BASE_FLASHCARD_IDS = new Set(
+  [
+    ...SUPER_FLASHCARDS,
+    ...ALL_SUBJ_FLASHCARDS,
+    ...SEED_FLASHCARDS,
+    ...EXTRA_FLASHCARDS,
+    ...DEEP_FLASHCARDS,
+    ...MEGA_FLASHCARDS,
+  ].map((fc) => fc.id),
+);
+
+const BASE_VOCAB_IDS = new Set(
+  [...SEED_VOCAB, ...EXTRA_VOCAB, ...DEEP_VOCAB, ...MEGA_VOCAB, ...ALL_SUBJ_VOCAB].map(
+    (v) => v.id,
+  ),
+);
 
 const EMPTY_STREAK: UserStreak = {
   currentStreak: 0,
@@ -168,8 +188,8 @@ function createInitialUserState(): PersistedUserState {
     writtenSubmissions: {},
     vivaQuestions: [...SEED_VIVA_QUESTIONS, ...MEGA_VIVA_QUESTIONS],
     vivaChecklist: [],
-    currentAffairs: VERIFIED_CURRENT_AFFAIRS.length > 0 ? VERIFIED_CURRENT_AFFAIRS : SEED_CURRENT_AFFAIRS,
-    routineBlocks: SEED_ROUTINE_BLOCKS,
+    currentAffairs: VERIFIED_CURRENT_AFFAIRS,
+    routineBlocks: [],
     flashcards: [
       ...SUPER_FLASHCARDS,
       ...ALL_SUBJ_FLASHCARDS,
@@ -280,6 +300,8 @@ interface PlatformContextValue extends PersistedUserState {
   syncNow: () => Promise<void>;
   clearOfflineCache: () => Promise<void>;
   refreshLiveData: () => Promise<void>;
+  exportStudyBackup: () => string;
+  importStudyBackup: (rawJson: string) => Promise<void>;
 }
 
 const PlatformContext = createContext<PlatformContextValue | null>(null);
@@ -317,6 +339,10 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
   }, [state, userId]);
 
   const inFlightRefreshRef = useRef<{ key: string; promise: Promise<void> } | null>(null);
+  const remoteHydratedUserRef = useRef<string | null>(null);
+  const cloudSyncSupportedRef = useRef<boolean>(true);
+  const lastUploadedSigRef = useRef<string>('');
+  const syncTimerRef = useRef<number | null>(null);
 
   const refreshLiveData = useCallback(async () => {
     const client = getSupabaseClient();
@@ -334,9 +360,20 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
       setNotices(catalog.notices);
 
       if (userId) {
-        const stats = await repo.fetchUserStats(userId);
+        const [stats, remoteDelta] = await Promise.all([
+          repo.fetchUserStats(userId),
+          repo.fetchUserStudyState(userId).catch(() => null),
+        ]);
         setAttempts(stats.attempts);
         setStreak(stats.streak);
+        if (remoteDelta) {
+          setState((prev) => ({
+            ...prev,
+            ...mergeStudyStateDelta(prev, remoteDelta),
+            lastSyncedAt: remoteDelta.updatedAt,
+          }));
+        }
+        remoteHydratedUserRef.current = userId;
       }
     })().finally(() => {
       if (inFlightRefreshRef.current?.promise === promise) {
@@ -349,10 +386,50 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
   }, [userId]);
 
   useEffect(() => {
+    remoteHydratedUserRef.current = null;
+    lastUploadedSigRef.current = '';
     void refreshLiveData().catch(() => {
       // Keep cached catalog on transient offline load
     });
   }, [refreshLiveData]);
+
+  // Debounced automatic cross-device cloud sync when authenticated learner updates progress
+  useEffect(() => {
+    if (!userId || remoteHydratedUserRef.current !== userId || !cloudSyncSupportedRef.current) {
+      return;
+    }
+    if (typeof navigator !== 'undefined' && !navigator.onLine) return;
+    const client = getSupabaseClient();
+    if (!client) return;
+
+    const delta = extractStudyStateDelta(state, BASE_FLASHCARD_IDS, BASE_VOCAB_IDS);
+    const sig = JSON.stringify({ ...delta, updatedAt: '' });
+    if (sig === lastUploadedSigRef.current) return;
+
+    if (syncTimerRef.current !== null) {
+      window.clearTimeout(syncTimerRef.current);
+    }
+    syncTimerRef.current = window.setTimeout(() => {
+      const repo = new SupabasePlatformRepository(client);
+      void repo
+        .upsertUserStudyState(userId, delta)
+        .then((supported) => {
+          cloudSyncSupportedRef.current = supported;
+          if (supported) {
+            lastUploadedSigRef.current = sig;
+          }
+        })
+        .catch(() => {
+          // Transient offline/network error — local copy remains intact and retries on next change or Sync Now
+        });
+    }, 1500);
+
+    return () => {
+      if (syncTimerRef.current !== null) {
+        window.clearTimeout(syncTimerRef.current);
+      }
+    };
+  }, [userId, state]);
 
   // Keep reference subject IDs consistent for curated syllabus/questions while exposing live DB marks/metadata
   const subjects = useMemo<ExamSubject[]>(() => {
@@ -846,6 +923,16 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
       throw new Error('Cannot sync while offline.');
     }
+    const client = getSupabaseClient();
+    if (client && userId) {
+      const repo = new SupabasePlatformRepository(client);
+      const delta = extractStudyStateDelta(state, BASE_FLASHCARD_IDS, BASE_VOCAB_IDS);
+      const supported = await repo.upsertUserStudyState(userId, delta);
+      cloudSyncSupportedRef.current = supported;
+      if (supported) {
+        lastUploadedSigRef.current = JSON.stringify({ ...delta, updatedAt: '' });
+      }
+    }
     await refreshLiveData();
     await saveOfflinePack('study_core_pack_v2', {
       stages,
@@ -865,7 +952,47 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
 
     setState((prev) => ({ ...prev, lastSyncedAt: new Date().toISOString() }));
     await refreshOfflineMeta();
-  }, [refreshLiveData, stages, subjects, state, refreshOfflineMeta]);
+  }, [userId, refreshLiveData, stages, subjects, state, refreshOfflineMeta]);
+
+  const exportStudyBackup = useCallback((): string => {
+    const delta = extractStudyStateDelta(state, BASE_FLASHCARD_IDS, BASE_VOCAB_IDS);
+    return JSON.stringify(delta, null, 2);
+  }, [state]);
+
+  const importStudyBackup = useCallback(
+    async (rawJson: string): Promise<void> => {
+      if (rawJson.length > 2 * 1024 * 1024) {
+        throw new Error('Backup file must be 2 MB or smaller.');
+      }
+      let parsedRaw: unknown;
+      try {
+        parsedRaw = JSON.parse(rawJson);
+      } catch {
+        throw new Error('Invalid JSON backup file.');
+      }
+      const result = userStudyStateDeltaSchema.safeParse(parsedRaw);
+      if (!result.success) {
+        throw new Error('Backup file format is invalid or corrupted.');
+      }
+      let mergedNext: PersistedUserState | null = null;
+      setState((prev) => {
+        const next = {
+          ...prev,
+          ...mergeStudyStateDelta(prev, result.data),
+          lastSyncedAt: new Date().toISOString(),
+        };
+        mergedNext = next;
+        return next;
+      });
+      const client = getSupabaseClient();
+      if (client && userId && mergedNext && (typeof navigator === 'undefined' || navigator.onLine)) {
+        const repo = new SupabasePlatformRepository(client);
+        const delta = extractStudyStateDelta(mergedNext, BASE_FLASHCARD_IDS, BASE_VOCAB_IDS);
+        await repo.upsertUserStudyState(userId, delta).catch(() => false);
+      }
+    },
+    [userId],
+  );
 
   const clearOfflineCache = useCallback(async () => {
     await clearAllOfflineData();
@@ -918,6 +1045,8 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
       syncNow,
       clearOfflineCache,
       refreshLiveData,
+      exportStudyBackup,
+      importStudyBackup,
     }),
     [
       state,
@@ -964,6 +1093,8 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
       syncNow,
       clearOfflineCache,
       refreshLiveData,
+      exportStudyBackup,
+      importStudyBackup,
     ],
   );
 

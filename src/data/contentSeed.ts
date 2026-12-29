@@ -1,8 +1,6 @@
 import type {
-  CurrentAffairsItem,
   FlashcardItem,
   QuestionItem,
-  RoutineBlock,
   StudyNote,
   SyllabusNode,
   VivaQuestion,
@@ -504,10 +502,6 @@ export const VIVA_CHECKLIST_ITEMS = [
   { key: 'current', labelBn: 'সাম্প্রতিক জাতীয় ও আন্তর্জাতিক গুরুত্বপূর্ণ বিষয়াবলি ঝালাই', labelEn: 'Recent national & international affairs brushed up' },
   { key: 'mock', labelBn: 'কমপক্ষে ২টি মক ইন্টারভিউ অনুশীলন সম্পন্ন', labelEn: 'Completed at least 2 practice mock interviews' },
 ] as const;
-
-export const SEED_CURRENT_AFFAIRS: CurrentAffairsItem[] = [];
-
-export const SEED_ROUTINE_BLOCKS: RoutineBlock[] = [];
 
 export const SEED_FLASHCARDS: FlashcardItem[] = [
   { id: 'fc-1', subjectId: 'subj-bangla', front: 'সন্ধি কাকে বলে?', back: 'পাশাপাশি অবস্থিত দুটি ধ্বনির মিলনকে সন্ধি বলে।', confidence: 'new', reviewCount: 0, nextReviewAt: SEED_TS },
