@@ -45,8 +45,25 @@ export function AdminPage() {
   const [stageDrafts, setStageDrafts] = useState<Record<string, ExamStage>>({});
   const [subjectDrafts, setSubjectDrafts] = useState<Record<string, ExamSubject>>({});
 
+  const prelimSubjects = useMemo(
+    () => subjects.filter((s) => s.stageId === 'preliminary'),
+    [subjects],
+  );
+  const writtenSubjects = useMemo(
+    () => subjects.filter((s) => s.stageId === 'written_general'),
+    [subjects],
+  );
+  const prelimTotal = useMemo(
+    () => prelimSubjects.reduce((sum, s) => sum + s.marks, 0),
+    [prelimSubjects],
+  );
+  const writtenTotal = useMemo(
+    () => writtenSubjects.reduce((sum, s) => sum + s.marks, 0),
+    [writtenSubjects],
+  );
+
   // Quick Add MCQ form
-  const [qSubjectId, setQSubjectId] = useState(subjects[0]?.id ?? '');
+  const [qSubjectId, setQSubjectId] = useState(prelimSubjects[0]?.id ?? '');
   const [qPrompt, setQPrompt] = useState('');
   const [qOptA, setQOptA] = useState('');
   const [qOptB, setQOptB] = useState('');
@@ -68,9 +85,9 @@ export function AdminPage() {
 
   const subjectCodeMap = useMemo(() => {
     const map = new Map<string, string>();
-    for (const s of subjects) map.set(s.code, s.id);
+    for (const s of prelimSubjects) map.set(s.code, s.id);
     return map;
-  }, [subjects]);
+  }, [prelimSubjects]);
 
   function downloadTemplate() {
     const blob = new Blob([QUESTION_CSV_TEMPLATE], { type: 'text/csv;charset=utf-8' });
@@ -115,7 +132,7 @@ export function AdminPage() {
       return;
     }
     upsertQuestion({
-      subjectId: qSubjectId || subjects[0]!.id,
+      subjectId: qSubjectId || prelimSubjects[0]?.id || subjects[0]!.id,
       topicNodeId: null,
       questionType: 'practice',
       examYearLabel: '',
@@ -226,25 +243,7 @@ export function AdminPage() {
             </h2>
             {stages.map((stage) => {
               const draft = stageDrafts[stage.id] ?? stage;
-              if (user && !user.isDemo && user.role !== 'admin') {
-    return (
-      <GlassCard variant="reading" padding="lg" className="mx-auto max-w-lg space-y-3 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-danger-bg text-danger">
-          <ShieldCheck className="h-6 w-6" aria-hidden="true" />
-        </div>
-        <h1 className="text-xl font-bold text-heading">
-          {lang === 'bn' ? 'অ্যাডমিন অনুমতি প্রয়োজন' : 'Admin Access Required'}
-        </h1>
-        <p className="text-sm text-ink-muted">
-          {lang === 'bn'
-            ? 'এই পৃষ্ঠাটি কেবল অনুমোদিত অ্যাডমিন অ্যাকাউন্টের জন্য সংরক্ষিত।'
-            : 'This panel is restricted to accounts with the admin role.'}
-        </p>
-      </GlassCard>
-    );
-  }
-
-  return (
+              return (
                 <div
                   key={stage.id}
                   className="glass-compact grid grid-cols-1 gap-2.5 p-3 sm:grid-cols-12 sm:items-end"
@@ -334,32 +333,19 @@ export function AdminPage() {
             })}
           </GlassCard>
 
-          <GlassCard className="space-y-3">
-            <h2 className="text-lg font-bold text-heading">
-              {lang === 'bn' ? 'বিষয়ভিত্তিক নম্বর বণ্টন' : 'Subject Allocations'}
-            </h2>
+          <GlassCard className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-lg font-bold text-heading">
+                {lang === 'bn' ? 'প্রিলিমিনারি বিষয়ভিত্তিক নম্বর বণ্টন' : 'Preliminary Subject Allocations'}
+              </h2>
+              <Badge variant={prelimTotal === 200 ? 'accent' : 'warning'}>
+                {lang === 'bn' ? 'মোট' : 'Total'}: {formatNumber(prelimTotal, lang)}
+              </Badge>
+            </div>
             <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
-              {subjects.map((subj) => {
+              {prelimSubjects.map((subj) => {
                 const draft = subjectDrafts[subj.id] ?? subj;
-                if (user && !user.isDemo && user.role !== 'admin') {
-    return (
-      <GlassCard variant="reading" padding="lg" className="mx-auto max-w-lg space-y-3 text-center">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-danger-bg text-danger">
-          <ShieldCheck className="h-6 w-6" aria-hidden="true" />
-        </div>
-        <h1 className="text-xl font-bold text-heading">
-          {lang === 'bn' ? 'অ্যাডমিন অনুমতি প্রয়োজন' : 'Admin Access Required'}
-        </h1>
-        <p className="text-sm text-ink-muted">
-          {lang === 'bn'
-            ? 'এই পৃষ্ঠাটি কেবল অনুমোদিত অ্যাডমিন অ্যাকাউন্টের জন্য সংরক্ষিত।'
-            : 'This panel is restricted to accounts with the admin role.'}
-        </p>
-      </GlassCard>
-    );
-  }
-
-  return (
+                return (
                   <div key={subj.id} className="glass-compact flex items-center gap-2 p-2.5">
                     <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">
                       {lang === 'bn' ? subj.nameBn : subj.nameEn}
@@ -395,6 +381,58 @@ export function AdminPage() {
                 );
               })}
             </div>
+
+            {writtenSubjects.length > 0 ? (
+              <div className="space-y-3 border-t border-line-subtle pt-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-base font-bold text-heading">
+                    {lang === 'bn' ? 'লিখিত পরীক্ষা (সাধারণ ক্যাডার) নম্বর বণ্টন' : 'Written (General Cadre) Paper Allocations'}
+                  </h3>
+                  <Badge variant={writtenTotal === 900 ? 'accent' : 'warning'}>
+                    {lang === 'bn' ? 'মোট' : 'Total'}: {formatNumber(writtenTotal, lang)}
+                  </Badge>
+                </div>
+                <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+                  {writtenSubjects.map((subj) => {
+                    const draft = subjectDrafts[subj.id] ?? subj;
+                    return (
+                      <div key={subj.id} className="glass-compact flex items-center gap-2 p-2.5">
+                        <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">
+                          {lang === 'bn' ? subj.nameBn : subj.nameEn}
+                        </span>
+                        <input
+                          type="number"
+                          value={draft.marks}
+                          aria-label={lang === 'bn' ? `${subj.nameBn} নম্বর` : `${subj.nameEn} marks`}
+                          onChange={(e) =>
+                            setSubjectDrafts((prev) => ({
+                              ...prev,
+                              [subj.id]: { ...draft, marks: Number(e.target.value) },
+                            }))
+                          }
+                          style={{ backgroundColor: 'var(--glass-input-bg)' }}
+                          className="min-h-8 w-20 rounded-lg border border-line px-2 text-sm text-ink"
+                        />
+                        <GlassButton
+                          variant="secondary"
+                          size="sm"
+                          onClick={() => {
+                            if (!Number.isFinite(draft.marks) || draft.marks <= 0) {
+                              showToast(lang === 'bn' ? 'বিষয়ের নম্বর অবশ্যই ০-এর বেশি হতে হবে।' : 'Subject marks must be greater than 0.', 'error');
+                              return;
+                            }
+                            updateExamSubject(draft);
+                            showToast(lang === 'bn' ? 'বিষয়ের নম্বর আপডেট হয়েছে।' : 'Subject saved.', 'success');
+                          }}
+                        >
+                          {lang === 'bn' ? 'সেভ' : 'Save'}
+                        </GlassButton>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : null}
           </GlassCard>
         </div>
       ) : null}
@@ -414,7 +452,7 @@ export function AdminPage() {
                   style={{ backgroundColor: 'var(--glass-input-bg)' }}
                   className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink"
                 >
-                  {subjects.map((s) => (
+                  {prelimSubjects.map((s) => (
                     <option key={s.id} value={s.id}>
                       {lang === 'bn' ? s.nameBn : s.nameEn}
                     </option>

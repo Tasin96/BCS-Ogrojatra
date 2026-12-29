@@ -428,6 +428,29 @@
   display: none;
 }
 
+/* Crisp black-on-white print layout for study notes & syllabus sheets */
+@media print {
+  header,
+  aside,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  main,
+  .glass-panel,
+  .glass-reading,
+  .glass-compact {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    box-shadow: none !important;
+    border-color: #DDDDDD !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
 @keyframes splash-rise {
   from {
     opacity: 0;

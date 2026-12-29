@@ -49,6 +49,11 @@ export function SyllabusSection() {
     });
   }
 
+  const prelimSubjects = useMemo(
+    () => subjects.filter((s) => s.stageId === 'preliminary'),
+    [subjects],
+  );
+
   return (
     <div className="space-y-4">
       <GlassCard padding="sm" className="flex flex-wrap items-center gap-3">
@@ -92,7 +97,7 @@ export function SyllabusSection() {
       </GlassCard>
 
       <div className="space-y-3">
-        {subjects.map((subject) => {
+        {prelimSubjects.map((subject) => {
           const topics = tree.topicsBySubject.get(subject.id) ?? [];
           let totalSub = 0;
           let doneSub = 0;

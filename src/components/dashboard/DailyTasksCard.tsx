@@ -41,11 +41,16 @@ export function DailyTasksCard({
   const [submitting, setSubmitting] = useState(false);
   const [errorKey, setErrorKey] = useState<TranslationKey | null>(null);
 
+  const prelimSubjects = useMemo(
+    () => subjects.filter((s) => s.stageId === 'preliminary'),
+    [subjects],
+  );
+
   const subjectMap = useMemo(() => {
     const map = new Map<string, ExamSubject>();
-    for (const s of subjects) map.set(s.id, s);
+    for (const s of prelimSubjects) map.set(s.id, s);
     return map;
-  }, [subjects]);
+  }, [prelimSubjects]);
 
   const filteredTasks = useMemo(() => {
     if (filter === 'pending') return tasks.filter((item) => !item.isCompleted);
@@ -148,7 +153,7 @@ export function DailyTasksCard({
             className="min-h-8 rounded-full border border-line-subtle px-3 text-xs text-ink"
           >
             <option value="">{t('tasks.noSubject')}</option>
-            {subjects.map((subject) => (
+            {prelimSubjects.map((subject) => (
               <option key={subject.id} value={subject.id}>
                 {lang === 'bn' ? subject.nameBn : subject.nameEn}
               </option>

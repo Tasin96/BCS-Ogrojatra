@@ -386,7 +386,7 @@ export const SEED_QUESTIONS: QuestionItem[] = [
 export const SEED_WRITTEN_PROMPTS: WrittenPrompt[] = [
   {
     id: 'wr-1',
-    subjectId: 'subj-bd',
+    subjectId: 'wr-subj-bd',
     categoryBn: 'বাংলাদেশ বিষয়াবলি (নমুনা)',
     categoryEn: 'Bangladesh Affairs (Sample)',
     promptBn: 'নমুনা প্রশ্ন: বাংলাদেশের টেকসই উন্নয়নে সুশাসন ও ডিজিটাল পাবলিক সার্ভিসের ভূমিকা মূল্যায়ন করুন।',
@@ -408,7 +408,7 @@ export const SEED_WRITTEN_PROMPTS: WrittenPrompt[] = [
   },
   {
     id: 'wr-2',
-    subjectId: 'subj-english',
+    subjectId: 'wr-subj-english',
     categoryBn: 'ইংরেজি রচনা ও বিশ্লেষণ (নমুনা)',
     categoryEn: 'English Essay Outline (Sample)',
     promptBn: 'নমুনা প্রশ্ন: Draft a structured outline on "Climate Resilience and Youth Participation in Bangladesh".',
@@ -427,6 +427,88 @@ export const SEED_WRITTEN_PROMPTS: WrittenPrompt[] = [
     isSample: true,
     updatedAt: SEED_TS,
   },
+  {
+    id: 'wr-3',
+    subjectId: 'wr-subj-bangla',
+    categoryBn: 'বাংলা রচনা ও ব্যাকরণ (২০০ নম্বর — নমুনা)',
+    categoryEn: 'Bangla Essay & Grammar (200 Marks — Sample)',
+    promptBn: 'নমুনা প্রশ্ন: "মাতৃভাষার মর্যাদা রক্ষা ও ডিজিটাল যুগে বাংলা ভাষার বিকাশ" — একটি সংক্ষিপ্ত প্রবন্ধ কাঠামো লিখুন।',
+    promptEn: 'Sample Prompt: Draft a Bangla essay outline on preserving linguistic dignity and growing Bangla in the digital era.',
+    marks: 40,
+    modelAnswerBn:
+      'ভূমিকা: ভাষা আন্দোলনের ঐতিহাসিক তাৎপর্য ও আন্তর্জাতিক মাতৃভাষা দিবস।\nমূল অংশ:\n১) ইউনিকোড, বাংলা ফন্ট ও সফটওয়্যার লোকালাইজেশন।\n২) উচ্চশিক্ষা, বিজ্ঞান ও দাপ্তরিক কাজে বাংলা ব্যবহারের চ্যালেঞ্জ ও সম্ভাবনা।\nউপসংহার: প্রযুক্তি ও গবেষণায় বাংলার প্রয়োগ বাড়িয়ে সমৃদ্ধি নিশ্চিত করা।',
+    modelAnswerEn:
+      'Intro: Heritage of the Language Movement.\nBody: Unicode/tooling adoption, AI/NLP for Bangla, higher education & administrative usage.\nConclusion: Pair pride in heritage with modern digital innovation.',
+    rubric: [
+      { id: 'r1', labelBn: 'প্রাসঙ্গিক ভূমিকা ও ভাষাগত শুদ্ধতা', labelEn: 'Strong intro & language accuracy', maxPoints: 10 },
+      { id: 'r2', labelBn: 'ডিজিটাল ও দাপ্তরিক বিকাশের যুক্তি', labelEn: 'Digital & official-use arguments', maxPoints: 20 },
+      { id: 'r3', labelBn: 'সুসংগঠিত উপসংহার', labelEn: 'Cohesive conclusion', maxPoints: 10 },
+    ],
+    sourceLabel: 'বিসিএস অগ্রযাত্রা নমুনা লিখিত প্রশ্ন',
+    isSample: true,
+    updatedAt: SEED_TS,
+  },
+  {
+    id: 'wr-4',
+    subjectId: 'wr-subj-intl',
+    categoryBn: 'আন্তর্জাতিক বিষয়াবলি (১০০ নম্বর — নমুনা)',
+    categoryEn: 'International Affairs (100 Marks — Sample)',
+    promptBn: 'নমুনা প্রশ্ন: আঞ্চলিক যোগাযোগ ও অর্থনৈতিক কূটনীতি বাংলাদেশের বৈশ্বিক অবস্থানকে কীভাবে শক্তিশালী করতে পারে?',
+    promptEn: 'Sample Prompt: How can regional connectivity and economic diplomacy strengthen Bangladesh’s global standing?',
+    marks: 20,
+    modelAnswerBn:
+      'ভূমিকা: ভৌগোলিক অবস্থান (দক্ষিণ ও দক্ষিণ-পূর্ব এশিয়ার সেতুবন্ধন)।\nমূল অংশ:\n১) বন্দর, সড়ক ও জ্বালানি সংযোগ।\n২) রপ্তানি বৈচিত্র্য, বাণিজ্য চুক্তি ও বিনিয়োগ কূটনীতি।\nউপসংহার: সবার সাথে বন্ধুত্ব নীতির আলোকে ভারসাম্যপূর্ণ কৌশল।',
+    modelAnswerEn:
+      'Intro: Strategic crossroads linking South and Southeast Asia.\nBody: Port/transport corridors, diversified exports, trade agreements, investment diplomacy.\nConclusion: Balanced multilateral engagement.',
+    rubric: [
+      { id: 'r1', labelBn: 'ভূরাজনৈতিক প্রেক্ষাপট', labelEn: 'Geopolitical context', maxPoints: 5 },
+      { id: 'r2', labelBn: 'অর্থনৈতিক কূটনীতির বাস্তব উদাহরণ', labelEn: 'Practical economic diplomacy points', maxPoints: 10 },
+      { id: 'r3', labelBn: 'সমন্বিত উপসংহার', labelEn: 'Balanced conclusion', maxPoints: 5 },
+    ],
+    sourceLabel: 'বিসিএস অগ্রযাত্রা নমুনা লিখিত প্রশ্ন',
+    isSample: true,
+    updatedAt: SEED_TS,
+  },
+  {
+    id: 'wr-5',
+    subjectId: 'wr-subj-math',
+    categoryBn: 'গাণিতিক যুক্তি ও মানসিক দক্ষতা (১০০ নম্বর — নমুনা)',
+    categoryEn: 'Math & Mental Ability (100 Marks — Sample)',
+    promptBn: 'নমুনা প্রশ্ন: বার্ষিক ৮% মুনাফায় কত টাকার ২ বছরের চক্রবৃদ্ধি ও সরল মুনাফার পার্থক্য ৬৪ টাকা হবে? ধাপে ধাপে সমাধান করুন।',
+    promptEn: 'Sample Prompt: At 8% annual interest for 2 years, what principal gives a Tk. 64 difference between compound and simple interest?',
+    marks: 10,
+    modelAnswerBn:
+      'আমরা জানি, ২ বছরের জন্য (CI − SI) = P(r/100)²।\nএখানে, 64 = P × (8/100)² = P × (64 / 10000)।\nঅতএব, P = 64 × 10000 / 64 = ১০,০০০ টাকা।',
+    modelAnswerEn:
+      'For 2 years, CI − SI = P(r/100)².\n64 = P × (64 / 10000) ⇒ P = Tk. 10,000.',
+    rubric: [
+      { id: 'r1', labelBn: 'সঠিক সূত্র নির্ণয়', labelEn: 'Correct formula', maxPoints: 4 },
+      { id: 'r2', labelBn: 'ধাপে ধাপে নির্ভুল গণনা', labelEn: 'Accurate step-by-step algebra', maxPoints: 6 },
+    ],
+    sourceLabel: 'বিসিএস অগ্রযাত্রা নমুনা লিখিত প্রশ্ন',
+    isSample: true,
+    updatedAt: SEED_TS,
+  },
+  {
+    id: 'wr-6',
+    subjectId: 'wr-subj-sci',
+    categoryBn: 'সাধারণ বিজ্ঞান ও প্রযুক্তি (১০০ নম্বর — নমুনা)',
+    categoryEn: 'Science & ICT (100 Marks — Sample)',
+    promptBn: 'নমুনা প্রশ্ন: নবায়নযোগ্য জ্বালানির গুরুত্ব এবং বাংলাদেশের প্রেক্ষাপটে সৌরবিদ্যুতের সম্ভাবনা ও সীমাবদ্ধতা ব্যাখ্যা করুন।',
+    promptEn: 'Sample Prompt: Explain the importance of renewable energy and assess solar power potential and constraints in Bangladesh.',
+    marks: 15,
+    modelAnswerBn:
+      'ভূমিকা: জলবায়ু পরিবর্তন ও জীবাশ্ম জ্বালানির সীমাবদ্ধতা।\nসম্ভাবনা: অফ-গ্রিড এলাকায় সোলার হোম সিস্টেম, ছাদভিত্তিক নেট মিটারিং।\nসীমাবদ্ধতা: জমির স্বল্পতা, ব্যাটারি স্টোরেজ খরচ ও বর্ষাকালীন উৎপাদন হ্রাস।\nউপসংহার: গ্রিড আধুনিকীকরণ ও গবেষণা বিনিয়োগ।',
+    modelAnswerEn:
+      'Intro: Energy security & decarbonization.\nPotential: Rooftop solar, net metering, rural off-grid reach.\nConstraints: Land scarcity, storage cost, seasonal cloud cover.\nConclusion: Hybrid grid and storage investment.',
+    rubric: [
+      { id: 'r1', labelBn: 'বৈজ্ঞানিক ব্যাখ্যা ও পরিচ্ছন্ন কাঠামো', labelEn: 'Scientific accuracy & structure', maxPoints: 5 },
+      { id: 'r2', labelBn: 'বাংলাদেশের সম্ভাবনা ও সীমাবদ্ধতা', labelEn: 'Local potential & constraints', maxPoints: 10 },
+    ],
+    sourceLabel: 'বিসিএস অগ্রযাত্রা নমুনা লিখিত প্রশ্ন',
+    isSample: true,
+    updatedAt: SEED_TS,
+  },
 ];
 
 export const SEED_VIVA_QUESTIONS: VivaQuestion[] = [
@@ -434,6 +516,10 @@ export const SEED_VIVA_QUESTIONS: VivaQuestion[] = [
   { id: 'viva-2', cadreCode: 'admin', cadreBn: 'বিসিএস (প্রশাসন)', cadreEn: 'BCS (Administration)', questionBn: 'নমুনা: মাঠপ্রশাসনে নাগরিক সেবা নিশ্চিত করতে একজন উপজেলা নির্বাহী কর্মকর্তার ভূমিকা কী?', questionEn: 'Sample: How does field administration ensure citizen-centric service delivery at the local level?', guidanceBn: 'সমন্বয়, আইন-শৃঙ্খলা রক্ষা, সরকারি কর্মসূচি বাস্তবায়ন এবং গণশুনানির মতো উদাহরণ দিন।', guidanceEn: 'Highlight inter-agency coordination, transparent program delivery, and responsive grievance redressal.', sourceLabel: 'নমুনা ভাইভা প্রস্তুতি গাইড', isSample: true, updatedAt: SEED_TS },
   { id: 'viva-3', cadreCode: 'foreign', cadreBn: 'বিসিএস (পররাষ্ট্র)', cadreEn: 'BCS (Foreign Affairs)', questionBn: 'নমুনা: অর্থনৈতিক কূটনীতি (Economic Diplomacy) কীভাবে বাংলাদেশের উন্নয়নে ভূমিকা রাখতে পারে?', questionEn: 'Sample: How can economic diplomacy support Bangladesh’s development priorities?', guidanceBn: 'রপ্তানি বৈচিত্র্য, বিনিয়োগ আকর্ষণ ও প্রবাসী কর্মসংস্থানের ওপর গুরুত্ব দিয়ে উত্তর দিন।', guidanceEn: 'Connect trade diversification, investment attraction, and diaspora engagement clearly.', sourceLabel: 'নমুনা ভাইভা প্রস্তুতি গাইড', isSample: true, updatedAt: SEED_TS },
   { id: 'viva-4', cadreCode: 'police', cadreBn: 'বিসিএস (পুলিশ)', cadreEn: 'BCS (Police)', questionBn: 'নমুনা: জনবান্ধব পুলিশিং গড়ে তুলতে আপনার মতে কোন দুটি পদক্ষেপ সবচেয়ে জরুরি?', questionEn: 'Sample: Which two steps do you consider most vital for building community-oriented policing?', guidanceBn: 'স্বচ্ছতা, দ্রুত সাড়া, কমিউনিটি সংযোগ ও প্রযুক্তিনির্ভর অভিযোগ নিষ্পত্তির কথা বলুন।', guidanceEn: 'Focus on trust-building, responsiveness, impartiality, and citizen-accessible complaint channels.', sourceLabel: 'নমুনা ভাইভা প্রস্তুতি গাইড', isSample: true, updatedAt: SEED_TS },
+  { id: 'viva-5', cadreCode: 'tax', cadreBn: 'বিসিএস (কর)', cadreEn: 'BCS (Taxation)', questionBn: 'নমুনা: কর-জিডিপি অনুপাত বাড়াতে কর-জাল সম্প্রসারণ কীভাবে সহায়ক হতে পারে?', questionEn: 'Sample: How can expanding the tax net raise Bangladesh’s tax-to-GDP ratio?', guidanceBn: 'অটোমেশন, করদাতার আস্থা, প্রত্যক্ষ কর বৃদ্ধি ও সহজ রিটার্ন দাখিল প্রক্রিয়ার ওপর জোর দিন।', guidanceEn: 'Emphasize digital filing, taxpayer trust, direct-tax broadening, and compliance incentives.', sourceLabel: 'নমুনা ভাইভা প্রস্তুতি গাইড', isSample: true, updatedAt: SEED_TS },
+  { id: 'viva-6', cadreCode: 'customs', cadreBn: 'বিসিএস (শুল্ক ও আবগারি)', cadreEn: 'BCS (Customs & Excise)', questionBn: 'নমুনা: দ্রুত পণ্য খালাস ও রাজস্ব সুরক্ষার মধ্যে ভারসাম্য কীভাবে রক্ষা করবেন?', questionEn: 'Sample: How would you balance trade facilitation with revenue protection?', guidanceBn: 'রিস্ক-বেজড অডিট, অটোমেটেড স্ক্যানিং ও আন্তর্জাতিক মানদণ্ড অনুসরণের কথা বলুন।', guidanceEn: 'Discuss risk-based inspection, digital customs clearance, and transparency.', sourceLabel: 'নমুনা ভাইভা প্রস্তুতি গাইড', isSample: true, updatedAt: SEED_TS },
+  { id: 'viva-7', cadreCode: 'audit', cadreBn: 'বিসিএস (নিরীক্ষা ও হিসাব)', cadreEn: 'BCS (Audit & Accounts)', questionBn: 'নমুনা: সরকারি অর্থের স্বচ্ছতা নিশ্চিত করতে স্বাধীন অডিটের ভূমিকা কী?', questionEn: 'Sample: What role does independent auditing play in public financial accountability?', guidanceBn: 'অভ্যন্তরীণ নিয়ন্ত্রণ, অনিয়ম প্রতিরোধ ও পার্লামেন্টারি জবাবদিহিতার সংযোগ ব্যাখ্যা করুন।', guidanceEn: 'Connect internal controls, waste prevention, and parliamentary oversight.', sourceLabel: 'নমুনা ভাইভা প্রস্তুতি গাইড', isSample: true, updatedAt: SEED_TS },
+  { id: 'viva-8', cadreCode: 'education', cadreBn: 'বিসিএস (সাধারণ শিক্ষা)', cadreEn: 'BCS (General Education)', questionBn: 'নমুনা: উচ্চশিক্ষায় মুখস্থনির্ভরতা কমিয়ে গবেষণামুখী পাঠদান কীভাবে বাড়ানো যায়?', questionEn: 'Sample: How can higher education shift from rote learning toward research-driven inquiry?', guidanceBn: 'প্রজেক্ট-ভিত্তিক মূল্যায়ন, লাইব্রেরি/ল্যাব ব্যবহার ও শিক্ষক প্রশিক্ষণের বাস্তব উদাহরণ দিন।', guidanceEn: 'Highlight project-based assessment, open lab/library access, and faculty mentoring.', sourceLabel: 'নমুনা ভাইভা প্রস্তুতি গাইড', isSample: true, updatedAt: SEED_TS },
 ];
 
 export const VIVA_CHECKLIST_ITEMS = [

@@ -91,6 +91,10 @@ export function VivaSection() {
             { code: 'admin', bn: 'প্রশাসন', en: 'Admin' },
             { code: 'foreign', bn: 'পররাষ্ট্র', en: 'Foreign' },
             { code: 'police', bn: 'পুলিশ', en: 'Police' },
+            { code: 'tax', bn: 'কর', en: 'Tax' },
+            { code: 'customs', bn: 'শুল্ক', en: 'Customs' },
+            { code: 'audit', bn: 'নিরীক্ষা', en: 'Audit' },
+            { code: 'education', bn: 'শিক্ষা', en: 'Education' },
           ].map((c) => (
             <button
               key={c.code}

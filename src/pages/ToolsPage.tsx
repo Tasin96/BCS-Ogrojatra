@@ -209,11 +209,13 @@ export function ToolsPage() {
                 className="min-h-10 rounded-xl border border-line px-2 text-xs text-ink sm:col-span-2"
               >
                 <option value="">{lang === 'bn' ? 'বিষয় (ঐচ্ছিক)' : 'Subject'}</option>
-                {subjects.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {lang === 'bn' ? s.nameBn : s.nameEn}
-                  </option>
-                ))}
+                {subjects
+                  .filter((s) => s.stageId === 'preliminary')
+                  .map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {lang === 'bn' ? s.nameBn : s.nameEn}
+                    </option>
+                  ))}
               </select>
               <GlassButton type="submit" size="sm" leftIcon={<Plus className="h-4 w-4" />} className="sm:col-span-2">
                 {lang === 'bn' ? 'যোগ করুন' : 'Add'}

@@ -1,7 +1,10 @@
-import { useState, type ChangeEvent } from 'react';
+import { useMemo, useState, type ChangeEvent } from 'react';
 import { Check, Eye, EyeOff, FileUp, Save, X } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { useAuth } from '../../auth/AuthContext';
 import { usePlatformData } from '../../data/platformStore';
+import { getSupabaseClient } from '../../lib/supabase';
+import { SupabasePlatformRepository } from '../../data/repositories/supabasePlatformRepository';
 import { formatNumber } from '../../lib/format';
 import { cn } from '../../lib/cn';
 import { GlassCard } from '../ui/GlassCard';
@@ -11,13 +14,25 @@ import { useToast } from '../ui/Toast';
 
 export function WrittenPracticeSection() {
   const { lang } = useLanguage();
-  const { stages, writtenPrompts, writtenSubmissions, saveWrittenSubmission } = usePlatformData();
+  const { user } = useAuth();
+  const { stages, subjects, writtenPrompts, writtenSubmissions, saveWrittenSubmission } =
+    usePlatformData();
   const { showToast } = useToast();
 
   const writtenStage = stages.find((s) => s.id === 'written_general');
+  const writtenPapers = useMemo(
+    () => subjects.filter((s) => s.stageId === 'written_general'),
+    [subjects],
+  );
+  const writtenPapersTotal = useMemo(
+    () => writtenPapers.reduce((sum, p) => sum + p.marks, 0),
+    [writtenPapers],
+  );
   const [openModelIds, setOpenModelIds] = useState<Set<string>>(new Set());
   const [draftTexts, setDraftTexts] = useState<Record<string, string>>({});
   const [draftFiles, setDraftFiles] = useState<Record<string, string>>({});
+  const [storagePaths, setStoragePaths] = useState<Record<string, string>>({});
+  const [uploadingPromptId, setUploadingPromptId] = useState<string | null>(null);
 
   function toggleModelAnswer(id: string) {
     setOpenModelIds((prev) => {
@@ -28,7 +43,39 @@ export function WrittenPracticeSection() {
     });
   }
 
-  function handleFileUpload(promptId: string, event: ChangeEvent<HTMLInputElement>) {
+  async function syncSubmissionToSupabase(
+    promptId: string,
+    payload: {
+      answerText: string;
+      attachmentName: string | null;
+      checkedRubricIds: string[];
+      selfScore: number;
+    },
+    attachmentPath: string | null,
+  ) {
+    if (!user || user.isDemo) return;
+    const client = getSupabaseClient();
+    if (!client) return;
+    try {
+      const repo = new SupabasePlatformRepository(client);
+      await repo.saveWrittenSubmission(
+        user.id,
+        { promptId, ...payload, updatedAt: new Date().toISOString() },
+        attachmentPath,
+      );
+    } catch (err) {
+      showToast(
+        err instanceof Error
+          ? err.message
+          : lang === 'bn'
+            ? 'ক্লাউডে সংরক্ষণ করা যায়নি।'
+            : 'Failed to sync submission.',
+        'error',
+      );
+    }
+  }
+
+  async function handleFileUpload(promptId: string, event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     event.target.value = '';
     if (!file) return;
@@ -46,35 +93,91 @@ export function WrittenPracticeSection() {
       showToast(lang === 'bn' ? 'ফাইল ৫MB-এর কম হতে হবে।' : 'File must be under 5 MB.', 'error');
       return;
     }
+
     const existing = writtenSubmissions[promptId];
-    setDraftFiles((prev) => ({ ...prev, [promptId]: file.name }));
-    saveWrittenSubmission({
+    const nextPayload = {
       promptId,
       answerText: draftTexts[promptId] ?? existing?.answerText ?? '',
       attachmentName: file.name,
       checkedRubricIds: existing?.checkedRubricIds ?? [],
       selfScore: existing?.selfScore ?? 0,
-    });
+    };
+
+    const client = user && !user.isDemo ? getSupabaseClient() : null;
+    if (client && user) {
+      setUploadingPromptId(promptId);
+      try {
+        const repo = new SupabasePlatformRepository(client);
+        const path = await repo.uploadWrittenAnswerFile(user.id, promptId, file);
+        setStoragePaths((prev) => ({ ...prev, [promptId]: path }));
+        await repo.saveWrittenSubmission(
+          user.id,
+          { ...nextPayload, updatedAt: new Date().toISOString() },
+          path,
+        );
+      } catch (err) {
+        showToast(
+          err instanceof Error
+            ? err.message
+            : lang === 'bn'
+              ? 'ফাইল আপলোড ব্যর্থ হয়েছে।'
+              : 'File upload failed.',
+          'error',
+        );
+        return;
+      } finally {
+        setUploadingPromptId(null);
+      }
+    }
+
+    setDraftFiles((prev) => ({ ...prev, [promptId]: file.name }));
+    saveWrittenSubmission(nextPayload);
     showToast(
-      lang === 'bn' ? `ফাইল সংযুক্ত হয়েছে: ${file.name}` : `Attached: ${file.name}`,
+      client
+        ? lang === 'bn'
+          ? `নিরাপদ স্টোরেজে আপলোড হয়েছে: ${file.name}`
+          : `Uploaded to secure storage: ${file.name}`
+        : lang === 'bn'
+          ? `লোকালি সংযুক্ত হয়েছে: ${file.name}`
+          : `Attached locally: ${file.name}`,
       'success',
     );
   }
 
   return (
     <div className="space-y-4">
-      <GlassCard padding="sm" className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 className="text-lg font-bold text-heading">
-            {lang === 'bn' ? 'লিখিত পরীক্ষা অনুশীলন' : 'Written Exam Practice'}
-          </h2>
-          <p className="text-xs text-ink-muted">
-            {writtenStage
-              ? `${lang === 'bn' ? writtenStage.nameBn : writtenStage.nameEn}: ${formatNumber(writtenStage.totalMarks, lang)} ${lang === 'bn' ? 'নম্বর' : 'marks'}`
-              : ''}
-          </p>
+      <GlassCard padding="sm" className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-bold text-heading">
+              {lang === 'bn' ? 'লিখিত পরীক্ষা অনুশীলন' : 'Written Exam Practice'}
+            </h2>
+            <p className="text-xs text-ink-muted">
+              {writtenStage
+                ? `${lang === 'bn' ? writtenStage.nameBn : writtenStage.nameEn}: ${formatNumber(writtenPapersTotal || writtenStage.totalMarks, lang)} ${lang === 'bn' ? 'নম্বর' : 'marks'}`
+                : ''}
+            </p>
+          </div>
+          <SampleDataBadge label={lang === 'bn' ? 'নমুনা প্রশ্ন' : 'Sample Prompts'} />
         </div>
-        <SampleDataBadge label={lang === 'bn' ? 'নমুনা প্রশ্ন' : 'Sample Prompts'} />
+
+        {writtenPapers.length > 0 ? (
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {writtenPapers.map((paper) => (
+              <div
+                key={paper.id}
+                className="glass-compact flex items-center justify-between gap-2 px-3 py-2 text-xs"
+              >
+                <span className="truncate font-semibold text-ink">
+                  {lang === 'bn' ? paper.nameBn : paper.nameEn}
+                </span>
+                <Badge variant="accent">
+                  {formatNumber(paper.marks, lang)} {lang === 'bn' ? 'নম্বর' : 'm'}
+                </Badge>
+              </div>
+            ))}
+          </div>
+        ) : null}
       </GlassCard>
 
       {writtenPrompts.map((prompt) => {
@@ -101,6 +204,16 @@ export function WrittenPracticeSection() {
             checkedRubricIds: nextChecked,
             selfScore: nextScore,
           });
+          void syncSubmissionToSupabase(
+            prompt.id,
+            {
+              answerText: text,
+              attachmentName: fileName,
+              checkedRubricIds: nextChecked,
+              selfScore: nextScore,
+            },
+            storagePaths[prompt.id] ?? null,
+          );
         }
 
         return (
@@ -136,13 +249,25 @@ export function WrittenPracticeSection() {
             />
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <label className="glass-btn-secondary inline-flex min-h-9 cursor-pointer items-center gap-1.5 px-3.5 text-xs font-semibold">
+              <label
+                className={cn(
+                  'glass-btn-secondary inline-flex min-h-9 cursor-pointer items-center gap-1.5 px-3.5 text-xs font-semibold',
+                  uploadingPromptId === prompt.id && 'opacity-60 pointer-events-none',
+                )}
+              >
                 <FileUp className="h-4 w-4 text-[#A65F70]" aria-hidden="true" />
-                <span>{fileName ?? (lang === 'bn' ? 'উত্তর আপলোড (PDF/ছবি)' : 'Upload answer (PDF/Img)')}</span>
+                <span>
+                  {uploadingPromptId === prompt.id
+                    ? lang === 'bn'
+                      ? 'আপলোড হচ্ছে...'
+                      : 'Uploading...'
+                    : (fileName ?? (lang === 'bn' ? 'উত্তর আপলোড (PDF/ছবি)' : 'Upload answer (PDF/Img)'))}
+                </span>
                 <input
                   type="file"
                   accept="application/pdf,image/png,image/jpeg,image/webp"
-                  onChange={(e) => handleFileUpload(prompt.id, e)}
+                  disabled={uploadingPromptId === prompt.id}
+                  onChange={(e) => void handleFileUpload(prompt.id, e)}
                   className="sr-only"
                 />
               </label>
@@ -156,6 +281,11 @@ export function WrittenPracticeSection() {
                       delete next[prompt.id];
                       return next;
                     });
+                    setStoragePaths((prev) => {
+                      const next = { ...prev };
+                      delete next[prompt.id];
+                      return next;
+                    });
                     saveWrittenSubmission({
                       promptId: prompt.id,
                       answerText: text,
@@ -163,6 +293,11 @@ export function WrittenPracticeSection() {
                       checkedRubricIds: checkedIds,
                       selfScore,
                     });
+                    void syncSubmissionToSupabase(
+                      prompt.id,
+                      { answerText: text, attachmentName: null, checkedRubricIds: checkedIds, selfScore },
+                      null,
+                    );
                   }}
                   className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-line text-ink-muted hover:bg-danger-bg hover:text-danger"
                 >
@@ -182,6 +317,11 @@ export function WrittenPracticeSection() {
                     checkedRubricIds: checkedIds,
                     selfScore,
                   });
+                  void syncSubmissionToSupabase(
+                    prompt.id,
+                    { answerText: text, attachmentName: fileName, checkedRubricIds: checkedIds, selfScore },
+                    storagePaths[prompt.id] ?? null,
+                  );
                   showToast(lang === 'bn' ? 'উত্তর খসড়া সংরক্ষিত হয়েছে।' : 'Draft saved.', 'success');
                 }}
               >

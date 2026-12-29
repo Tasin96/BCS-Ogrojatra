@@ -4,6 +4,7 @@ import {
   ExternalLink,
   FileUp,
   Highlighter,
+  Printer,
   Video,
   X,
 } from 'lucide-react';
@@ -207,24 +208,36 @@ export function MaterialsSection() {
                   </h2>
                 </div>
 
-                <GlassButton
-                  variant={noteAnnotations[activeNote.id]?.isBookmarked ? 'primary' : 'secondary'}
-                  size="sm"
-                  onClick={() => toggleNoteBookmark(activeNote.id)}
-                  leftIcon={
-                    <Bookmark
-                      className={cn(
-                        'h-4 w-4',
-                        noteAnnotations[activeNote.id]?.isBookmarked && 'fill-current',
-                      )}
-                      aria-hidden="true"
-                    />
-                  }
-                >
-                  {noteAnnotations[activeNote.id]?.isBookmarked
-                    ? lang === 'bn' ? 'সংরক্ষিত' : 'Saved'
-                    : lang === 'bn' ? 'বুকমার্ক' : 'Bookmark'}
-                </GlassButton>
+                <div className="flex flex-wrap items-center gap-2">
+                  <GlassButton
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => window.print()}
+                    leftIcon={<Printer className="h-4 w-4" aria-hidden="true" />}
+                    className="no-print"
+                  >
+                    {lang === 'bn' ? 'প্রিন্ট / PDF' : 'Print / PDF'}
+                  </GlassButton>
+                  <GlassButton
+                    variant={noteAnnotations[activeNote.id]?.isBookmarked ? 'primary' : 'secondary'}
+                    size="sm"
+                    onClick={() => toggleNoteBookmark(activeNote.id)}
+                    leftIcon={
+                      <Bookmark
+                        className={cn(
+                          'h-4 w-4',
+                          noteAnnotations[activeNote.id]?.isBookmarked && 'fill-current',
+                        )}
+                        aria-hidden="true"
+                      />
+                    }
+                    className="no-print"
+                  >
+                    {noteAnnotations[activeNote.id]?.isBookmarked
+                      ? lang === 'bn' ? 'সংরক্ষিত' : 'Saved'
+                      : lang === 'bn' ? 'বুকমার্ক' : 'Bookmark'}
+                  </GlassButton>
+                </div>
               </div>
 
               <p className="inline-flex items-center gap-1.5 text-xs text-ink-muted">

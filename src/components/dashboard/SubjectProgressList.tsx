@@ -25,9 +25,14 @@ export function SubjectProgressList({ subjects, progress }: SubjectProgressListP
     return map;
   }, [progress]);
 
-  const totalMarks = useMemo(
-    () => subjects.reduce((sum, subject) => sum + subject.marks, 0),
+  const prelimSubjects = useMemo(
+    () => subjects.filter((s) => s.stageId === 'preliminary'),
     [subjects],
+  );
+
+  const totalMarks = useMemo(
+    () => prelimSubjects.reduce((sum, subject) => sum + subject.marks, 0),
+    [prelimSubjects],
   );
 
   return (
@@ -53,7 +58,7 @@ export function SubjectProgressList({ subjects, progress }: SubjectProgressListP
 
       {/* Uses lightweight compact variant (no blur) inside long lists for smooth Android scrolling */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        {subjects.map((subject) => {
+        {prelimSubjects.map((subject) => {
           const item = progressMap.get(subject.id);
           const completed = item?.completedTopics ?? 0;
           const total = item?.totalTopics ?? 0;

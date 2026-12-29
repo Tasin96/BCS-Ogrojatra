@@ -28,14 +28,26 @@ type Phase = 'setup' | 'running' | 'result';
 export function ModelTestSection() {
   const { lang } = useLanguage();
   const { user } = useAuth();
-  const { stages, subjects, questions, bookmarkedQuestionIds, recordTestAttempt } = usePlatformData();
+  const {
+    stages,
+    subjects,
+    questions,
+    bookmarkedQuestionIds,
+    wrongQuestionIds,
+    recordTestAttempt,
+    recordWrongQuestions,
+  } = usePlatformData();
 
+  const prelimSubjects = useMemo(
+    () => subjects.filter((s) => s.stageId === 'preliminary'),
+    [subjects],
+  );
   const prelimStage = stages.find((s) => s.id === 'preliminary') ?? stages[0]!;
   const negativeMark = prelimStage.negativeMarkPerWrong;
 
-  const [mode, setMode] = useState<'full' | 'subject' | 'previous_year' | 'saved'>('full');
+  const [mode, setMode] = useState<'full' | 'subject' | 'previous_year' | 'saved' | 'errors'>('full');
   const [questionLimit, setQuestionLimit] = useState<5 | 10 | 20 | 0>(10);
-  const [selectedSubjectId, setSelectedSubjectId] = useState<string>(subjects[0]?.id ?? '');
+  const [selectedSubjectId, setSelectedSubjectId] = useState<string>(prelimSubjects[0]?.id ?? '');
   const [phase, setPhase] = useState<Phase>('setup');
   const [activeQuestions, setActiveQuestions] = useState<QuestionItem[]>([]);
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -57,9 +69,9 @@ export function ModelTestSection() {
 
   const subjectMap = useMemo(() => {
     const map = new Map<string, (typeof subjects)[number]>();
-    for (const s of subjects) map.set(s.id, s);
+    for (const s of prelimSubjects) map.set(s.id, s);
     return map;
-  }, [subjects]);
+  }, [prelimSubjects]);
 
   const finishTest = useCallback(
     (elapsedOverride?: number) => {
@@ -71,6 +83,7 @@ export function ModelTestSection() {
       let correct = 0;
       let wrong = 0;
       let skipped = 0;
+      const wrongIds: string[] = [];
 
       for (const q of activeQuestions) {
         const bucket = breakdownMap.get(q.subjectId) ?? {
@@ -95,21 +108,46 @@ export function ModelTestSection() {
           wrong += 1;
           bucket.wrong += 1;
           bucket.score -= negativeMark;
+          wrongIds.push(q.id);
         }
         breakdownMap.set(q.subjectId, bucket);
+      }
+
+      if (wrongIds.length > 0) {
+        recordWrongQuestions(wrongIds);
       }
 
       const netScore = Number((correct - wrong * negativeMark).toFixed(2));
       const maxScore = activeQuestions.length;
       const durationSeconds = elapsedOverride ?? Math.max(0, totalSeconds - secondsLeftRef.current);
       const subj = mode === 'subject' ? subjectMap.get(selectedSubjectId) : undefined;
+      const titleBn =
+        mode === 'subject' && subj
+          ? `${subj.nameBn} টেস্ট`
+          : mode === 'previous_year'
+            ? 'বিগত বছরের প্রশ্ন টেস্ট'
+            : mode === 'saved'
+              ? 'সংরক্ষিত প্রশ্ন টেস্ট'
+              : mode === 'errors'
+                ? 'ভুলের খাতা রিভিশন টেস্ট'
+                : 'পূর্ণাঙ্গ মডেল টেস্ট (নমুনা)';
+      const titleEn =
+        mode === 'subject' && subj
+          ? `${subj.nameEn} Test`
+          : mode === 'previous_year'
+            ? 'Previous Years Test'
+            : mode === 'saved'
+              ? 'Saved Questions Test'
+              : mode === 'errors'
+                ? 'Error Log Revision Test'
+                : 'Full Model Test (Sample)';
 
       const saved = recordTestAttempt({
         userId: user?.id ?? 'demo-local-user',
         stageId: prelimStage.id,
         subjectId: mode === 'subject' ? selectedSubjectId : null,
-        titleBn: subj ? `${subj.nameBn} টেস্ট (নমুনা)` : 'পূর্ণাঙ্গ মডেল টেস্ট (নমুনা)',
-        titleEn: subj ? `${subj.nameEn} Test (Sample)` : 'Full Model Test (Sample)',
+        titleBn,
+        titleEn,
         totalQuestions: activeQuestions.length,
         correctCount: correct,
         wrongCount: wrong,
@@ -128,7 +166,7 @@ export function ModelTestSection() {
       setConfirmSubmitOpen(false);
       setPhase('result');
     },
-    [activeQuestions, mode, negativeMark, prelimStage.id, recordTestAttempt, selectedSubjectId, subjectMap, totalSeconds, user?.id],
+    [activeQuestions, mode, negativeMark, prelimStage.id, recordTestAttempt, recordWrongQuestions, selectedSubjectId, subjectMap, totalSeconds, user?.id],
   );
 
   // Countdown timer (uses refs inside finishTest so timeout auto-submit is never stale)
@@ -153,8 +191,12 @@ export function ModelTestSection() {
       const savedSet = new Set(bookmarkedQuestionIds);
       return questions.filter((q) => savedSet.has(q.id));
     }
+    if (mode === 'errors') {
+      const wrongSet = new Set(wrongQuestionIds);
+      return questions.filter((q) => wrongSet.has(q.id));
+    }
     return questions;
-  }, [mode, questions, selectedSubjectId, bookmarkedQuestionIds]);
+  }, [mode, questions, selectedSubjectId, bookmarkedQuestionIds, wrongQuestionIds]);
 
   function startTest() {
     if (availablePool.length === 0) return;
@@ -426,6 +468,21 @@ export function ModelTestSection() {
           </div>
         </GlassCard>
 
+        {lastResult.wrongCount > 0 ? (
+          <GlassCard variant="reading" padding="sm" className="flex flex-wrap items-center justify-between gap-2 border-danger/30">
+            <p className="text-xs font-medium text-ink sm:text-sm">
+              {lang === 'bn'
+                ? `${formatNumber(lastResult.wrongCount, lang)}টি ভুল প্রশ্ন স্বয়ংক্রিয়ভাবে “ভুলের খাতা”-য় যুক্ত হয়েছে।`
+                : `${lastResult.wrongCount} wrong question(s) were automatically added to your Error Log.`}
+            </p>
+            <Link to="/progress#error-log">
+              <GlassButton variant="secondary" size="sm">
+                {lang === 'bn' ? 'ভুলের খাতা দেখুন' : 'Open Error Log'}
+              </GlassButton>
+            </Link>
+          </GlassCard>
+        ) : null}
+
         {weakTopics.length > 0 ? (
           <GlassCard variant="reading" className="space-y-3 border-warning/40">
             <div className="flex items-center gap-2 text-warning">
@@ -512,7 +569,7 @@ export function ModelTestSection() {
         <SampleDataBadge label={lang === 'bn' ? 'নমুনা প্রশ্ন সেট' : 'Sample Question Set'} />
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <button
           type="button"
           onClick={() => setMode('full')}
@@ -578,6 +635,23 @@ export function ModelTestSection() {
             {lang === 'bn' ? 'টি বুকমার্ক' : 'bookmarked'}
           </p>
         </button>
+
+        <button
+          type="button"
+          onClick={() => setMode('errors')}
+          className={cn(
+            'cursor-pointer rounded-2xl border p-4 text-left transition-all',
+            mode === 'errors' ? 'glass-chip-accent shadow-sm' : 'glass-compact hover:border-line',
+          )}
+        >
+          <p className="text-sm font-bold">
+            {lang === 'bn' ? 'ভুলের খাতা' : 'Error Log'}
+          </p>
+          <p className="mt-1 text-xs opacity-85">
+            {formatNumber(wrongQuestionIds.length, lang)}{' '}
+            {lang === 'bn' ? 'টি রিভিশন প্রশ্ন' : 'to review'}
+          </p>
+        </button>
       </div>
 
       <div className="flex flex-wrap items-center gap-2.5">
@@ -613,7 +687,7 @@ export function ModelTestSection() {
             style={{ backgroundColor: 'var(--glass-input-bg)' }}
             className="min-h-11 w-full rounded-xl border border-line px-3.5 text-sm text-ink"
           >
-            {subjects.map((s) => (
+            {prelimSubjects.map((s) => (
               <option key={s.id} value={s.id}>
                 {lang === 'bn' ? s.nameBn : s.nameEn}
               </option>

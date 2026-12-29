@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { escapeCsvCell, parseCsvRows, parseQuestionsCsv, QUESTION_CSV_TEMPLATE } from '../lib/csv';
-import { SEED_FLASHCARDS, SEED_QUESTIONS, SEED_STUDY_NOTES, SEED_SYLLABUS_NODES, SEED_VOCAB } from '../data/contentSeed';
+import {
+  SEED_FLASHCARDS,
+  SEED_QUESTIONS,
+  SEED_STUDY_NOTES,
+  SEED_SYLLABUS_NODES,
+  SEED_VIVA_QUESTIONS,
+  SEED_VOCAB,
+  SEED_WRITTEN_PROMPTS,
+} from '../data/contentSeed';
 import { BCS_BATCHES, PREVIOUS_YEAR_QUESTIONS } from '../data/previousYearsSeed';
 import { EXTRA_FLASHCARDS, EXTRA_STUDY_NOTES, EXTRA_SYLLABUS_NODES, EXTRA_VOCAB } from '../data/masterLibrary';
 import { BCS_RESOURCES } from '../data/resourcesCatalog';
@@ -109,5 +117,31 @@ describe('Content integrity & syllabus coverage', () => {
       ids.add(res.id);
       expect(/^https?:\/\//.test(res.url)).toBe(true);
     }
+  });
+
+  it('validates Written 900-mark breakdown, 6 written prompts, and 8 viva cadre questions', () => {
+    const prelimSubjects = SAMPLE_EXAM_SUBJECTS.filter((s) => s.stageId === 'preliminary');
+    const writtenSubjects = SAMPLE_EXAM_SUBJECTS.filter((s) => s.stageId === 'written_general');
+
+    expect(prelimSubjects).toHaveLength(10);
+    expect(prelimSubjects.reduce((sum, s) => sum + s.marks, 0)).toBe(200);
+
+    expect(writtenSubjects).toHaveLength(6);
+    expect(writtenSubjects.reduce((sum, s) => sum + s.marks, 0)).toBe(900);
+
+    const writtenSubjectIds = new Set(writtenSubjects.map((s) => s.id));
+    expect(SEED_WRITTEN_PROMPTS).toHaveLength(6);
+    const coveredWritten = new Set<string>();
+    for (const prompt of SEED_WRITTEN_PROMPTS) {
+      expect(prompt.subjectId).not.toBeNull();
+      expect(writtenSubjectIds.has(prompt.subjectId!)).toBe(true);
+      coveredWritten.add(prompt.subjectId!);
+      expect(prompt.rubric.reduce((sum, r) => sum + r.maxPoints, 0)).toBe(prompt.marks);
+    }
+    expect(coveredWritten.size).toBe(6);
+
+    expect(SEED_VIVA_QUESTIONS).toHaveLength(8);
+    const cadreCodes = new Set(SEED_VIVA_QUESTIONS.map((v) => v.cadreCode));
+    expect(cadreCodes.size).toBe(8);
   });
 });

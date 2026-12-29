@@ -75,6 +75,7 @@ interface PersistedPlatformState {
   noteAnnotations: Record<string, NoteAnnotation>;
   questions: QuestionItem[];
   bookmarkedQuestionIds: string[];
+  wrongQuestionIds: string[];
   writtenPrompts: WrittenPrompt[];
   writtenSubmissions: Record<string, WrittenSubmission>;
   vivaQuestions: VivaQuestion[];
@@ -105,6 +106,7 @@ function createInitialState(): PersistedPlatformState {
     noteAnnotations: {},
     questions: [...PREVIOUS_YEAR_QUESTIONS, ...SEED_QUESTIONS],
     bookmarkedQuestionIds: ['q-bn-1', 'q-ict-1', 'pyq-46-bd-1'],
+    wrongQuestionIds: [],
     writtenPrompts: SEED_WRITTEN_PROMPTS,
     writtenSubmissions: {},
     vivaQuestions: SEED_VIVA_QUESTIONS,
@@ -125,9 +127,12 @@ function loadState(): PersistedPlatformState {
     const parsed = JSON.parse(raw) as Partial<PersistedPlatformState>;
     const merged = { ...createInitialState(), ...parsed };
     // Non-destructively merge newly added curated library items without wiping user progress
+    merged.subjects = mergeById(merged.subjects, SAMPLE_EXAM_SUBJECTS);
     merged.questions = mergeById(merged.questions, PREVIOUS_YEAR_QUESTIONS);
     merged.syllabusNodes = mergeById(merged.syllabusNodes, EXTRA_SYLLABUS_NODES);
     merged.notes = mergeById(merged.notes, EXTRA_STUDY_NOTES);
+    merged.writtenPrompts = mergeById(merged.writtenPrompts, SEED_WRITTEN_PROMPTS);
+    merged.vivaQuestions = mergeById(merged.vivaQuestions, SEED_VIVA_QUESTIONS);
     merged.flashcards = mergeById(merged.flashcards, EXTRA_FLASHCARDS);
     merged.vocabItems = mergeById(merged.vocabItems, EXTRA_VOCAB);
     return merged;
@@ -148,6 +153,9 @@ interface PlatformContextValue extends PersistedPlatformState {
   upsertNote: (note: Omit<StudyNote, 'id' | 'updatedAt'> & { id?: string }) => void;
   deleteNote: (noteId: string) => void;
   toggleQuestionBookmark: (questionId: string) => void;
+  recordWrongQuestions: (questionIds: string[]) => void;
+  markQuestionMastered: (questionId: string) => void;
+  clearErrorLog: () => void;
   upsertQuestion: (question: Omit<QuestionItem, 'id' | 'updatedAt'> & { id?: string }) => void;
   bulkImportQuestions: (items: QuestionItem[]) => void;
   deleteQuestion: (questionId: string) => void;
@@ -254,18 +262,20 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
     }
 
     const now = new Date().toISOString();
-    return state.subjects.map((subject) => {
-      const counts = countsBySubject.get(subject.id) ?? { completed: 0, total: 0 };
-      const acc = accuracyBySubject.get(subject.id);
-      return {
-        subjectId: subject.id,
-        completedTopics: counts.completed,
-        totalTopics: counts.total,
-        accuracyPct:
-          acc && acc.attempted > 0 ? Math.round((acc.correct / acc.attempted) * 100) : null,
-        updatedAt: now,
-      };
-    });
+    return state.subjects
+      .filter((s) => s.stageId === 'preliminary')
+      .map((subject) => {
+        const counts = countsBySubject.get(subject.id) ?? { completed: 0, total: 0 };
+        const acc = accuracyBySubject.get(subject.id);
+        return {
+          subjectId: subject.id,
+          completedTopics: counts.completed,
+          totalTopics: counts.total,
+          accuracyPct:
+            acc && acc.attempted > 0 ? Math.round((acc.correct / acc.attempted) * 100) : null,
+          updatedAt: now,
+        };
+      });
   }, [state.syllabusNodes, state.completedSyllabusIds, state.subjects, state.attempts]);
 
   const toggleSyllabusNode = useCallback(
@@ -384,6 +394,25 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
     },
     [queueSync],
   );
+
+  const recordWrongQuestions = useCallback((questionIds: string[]) => {
+    if (questionIds.length === 0) return;
+    setState((prev) => {
+      const merged = new Set([...prev.wrongQuestionIds, ...questionIds]);
+      return { ...prev, wrongQuestionIds: Array.from(merged) };
+    });
+  }, []);
+
+  const markQuestionMastered = useCallback((questionId: string) => {
+    setState((prev) => ({
+      ...prev,
+      wrongQuestionIds: prev.wrongQuestionIds.filter((id) => id !== questionId),
+    }));
+  }, []);
+
+  const clearErrorLog = useCallback(() => {
+    setState((prev) => ({ ...prev, wrongQuestionIds: [] }));
+  }, []);
 
   const upsertQuestion = useCallback(
     (question: Omit<QuestionItem, 'id' | 'updatedAt'> & { id?: string }) => {
@@ -623,6 +652,9 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
       upsertNote,
       deleteNote,
       toggleQuestionBookmark,
+      recordWrongQuestions,
+      markQuestionMastered,
+      clearErrorLog,
       upsertQuestion,
       bulkImportQuestions,
       deleteQuestion,
@@ -660,6 +692,9 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
       upsertNote,
       deleteNote,
       toggleQuestionBookmark,
+      recordWrongQuestions,
+      markQuestionMastered,
+      clearErrorLog,
       upsertQuestion,
       bulkImportQuestions,
       deleteQuestion,

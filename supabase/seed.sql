@@ -75,7 +75,14 @@ values
   ('preliminary', 'computer_ict', 'কম্পিউটার ও তথ্য প্রযুক্তি', 'Computer & ICT', 15, 15, 7, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://bpsc.gov.bd', false),
   ('preliminary', 'mental_ability', 'মানসিক দক্ষতা', 'Mental Ability', 15, 15, 8, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://bpsc.gov.bd', false),
   ('preliminary', 'ethics_governance', 'নৈতিকতা, মূল্যবোধ ও সুশাসন', 'Ethics & Good Governance', 15, 15, 9, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://bpsc.gov.bd', false),
-  ('preliminary', 'geography_environment', 'ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা', 'Geography & Environment', 10, 10, 10, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://bpsc.gov.bd', false)
+  ('preliminary', 'geography_environment', 'ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা', 'Geography & Environment', 10, 10, 10, true, 'নির্ধারিত বিসিএস সিলেবাস কাঠামো', 'https://bpsc.gov.bd', false),
+  -- Written (General Cadre) 6 papers summing to 900 marks
+  ('written_general', 'written_bangla', 'বাংলা (লিখিত)', 'Bangla (Written)', 200, null, 1, true, 'বিপিএসসি লিখিত কাঠামো (যাচাইযোগ্য)', 'https://www.bpsc.gov.bd', false),
+  ('written_general', 'written_english', 'ইংরেজি (লিখিত)', 'English (Written)', 200, null, 2, true, 'বিপিএসসি লিখিত কাঠামো (যাচাইযোগ্য)', 'https://www.bpsc.gov.bd', false),
+  ('written_general', 'written_bd', 'বাংলাদেশ বিষয়াবলি (লিখিত)', 'Bangladesh Affairs (Written)', 200, null, 3, true, 'বিপিএসসি লিখিত কাঠামো (যাচাইযোগ্য)', 'https://www.bpsc.gov.bd', false),
+  ('written_general', 'written_intl', 'আন্তর্জাতিক বিষয়াবলি (লিখিত)', 'International Affairs (Written)', 100, null, 4, true, 'বিপিএসসি লিখিত কাঠামো (যাচাইযোগ্য)', 'https://www.bpsc.gov.bd', false),
+  ('written_general', 'written_math_mental', 'গাণিতিক যুক্তি ও মানসিক দক্ষতা (লিখিত)', 'Math & Mental Ability (Written)', 100, null, 5, true, 'বিপিএসসি লিখিত কাঠামো (যাচাইযোগ্য)', 'https://www.bpsc.gov.bd', false),
+  ('written_general', 'written_science_ict', 'সাধারণ বিজ্ঞান ও প্রযুক্তি (লিখিত)', 'General Science & Technology (Written)', 100, null, 6, true, 'বিপিএসসি লিখিত কাঠামো (যাচাইযোগ্য)', 'https://www.bpsc.gov.bd', false)
 on conflict (stage_id, code) do update set
   name_bn = excluded.name_bn,
   name_en = excluded.name_en,

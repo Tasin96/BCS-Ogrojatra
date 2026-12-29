@@ -37,12 +37,16 @@ export function PreviousYearsSection() {
   const [pickedMap, setPickedMap] = useState<Record<string, number>>({});
   const [revealedIds, setRevealedIds] = useState<Set<string>>(new Set());
 
+  const prelimSubjects = useMemo(
+    () => subjects.filter((s) => s.stageId === 'preliminary'),
+    [subjects],
+  );
   const bookmarkedSet = useMemo(() => new Set(bookmarkedQuestionIds), [bookmarkedQuestionIds]);
   const subjectMap = useMemo(() => {
     const map = new Map<string, (typeof subjects)[number]>();
-    for (const s of subjects) map.set(s.id, s);
+    for (const s of prelimSubjects) map.set(s.id, s);
     return map;
-  }, [subjects]);
+  }, [prelimSubjects]);
 
   const pyqList = useMemo(
     () => questions.filter((q) => q.questionType === 'previous_year'),
@@ -188,7 +192,7 @@ export function PreviousYearsSection() {
           className="min-h-9 rounded-full border border-line px-3 text-xs font-medium text-ink"
         >
           <option value="all">{lang === 'bn' ? 'সকল বিষয়' : 'All subjects'}</option>
-          {subjects.map((s) => (
+          {prelimSubjects.map((s) => (
             <option key={s.id} value={s.id}>
               {lang === 'bn' ? s.nameBn : s.nameEn}
             </option>
