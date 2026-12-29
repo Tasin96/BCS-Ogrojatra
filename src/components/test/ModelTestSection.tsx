@@ -13,6 +13,7 @@ import type { QuestionItem, TestAttempt } from '../../types/domain';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { useAuth } from '../../auth/AuthContext';
 import { usePlatformData } from '../../data/platformStore';
+import { buildProportionalBlueprint } from '../../lib/examBlueprint';
 import { formatNumber, formatPercent, toBanglaDigits } from '../../lib/format';
 import { cn } from '../../lib/cn';
 import { GlassCard } from '../ui/GlassCard';
@@ -47,8 +48,8 @@ export function ModelTestSection() {
   const prelimStage = stages.find((s) => s.id === 'preliminary') ?? stages[0]!;
   const negativeMark = prelimStage.negativeMarkPerWrong;
 
-  const [mode, setMode] = useState<'full' | 'subject' | 'previous_year' | 'saved' | 'errors'>('full');
-  const [questionLimit, setQuestionLimit] = useState<10 | 20 | 50 | 100 | 0>(10);
+  const [mode, setMode] = useState<'blueprint' | 'full' | 'subject' | 'previous_year' | 'saved' | 'errors'>('blueprint');
+  const [questionLimit, setQuestionLimit] = useState<10 | 20 | 50 | 100 | 200 | 0>(20);
   const [resultFilter, setResultFilter] = useState<'all' | 'wrong' | 'skipped'>('all');
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>(prelimSubjects[0]?.id ?? '');
   const [phase, setPhase] = useState<Phase>('setup');
@@ -127,25 +128,29 @@ export function ModelTestSection() {
       const durationSeconds = elapsedOverride ?? Math.max(0, totalSeconds - secondsLeftRef.current);
       const subj = mode === 'subject' ? subjectMap.get(selectedSubjectId) : undefined;
       const titleBn =
-        mode === 'subject' && subj
-          ? `${subj.nameBn} টেস্ট`
-          : mode === 'previous_year'
-            ? 'বিগত বছরের প্রশ্ন টেস্ট'
-            : mode === 'saved'
-              ? 'সংরক্ষিত প্রশ্ন টেস্ট'
-              : mode === 'errors'
-                ? 'ভুলের খাতা রিভিশন টেস্ট'
-                : 'পূর্ণাঙ্গ মডেল টেস্ট';
+        mode === 'blueprint'
+          ? 'বিসিএস ব্লুপ্রিন্ট মক টেস্ট'
+          : mode === 'subject' && subj
+            ? `${subj.nameBn} টেস্ট`
+            : mode === 'previous_year'
+              ? 'বিগত বছরের প্রশ্ন টেস্ট'
+              : mode === 'saved'
+                ? 'সংরক্ষিত প্রশ্ন টেস্ট'
+                : mode === 'errors'
+                  ? 'ভুলের খাতা রিভিশন টেস্ট'
+                  : 'পূর্ণাঙ্গ মডেল টেস্ট';
       const titleEn =
-        mode === 'subject' && subj
-          ? `${subj.nameEn} Test`
-          : mode === 'previous_year'
-            ? 'Previous Years Test'
-            : mode === 'saved'
-              ? 'Saved Questions Test'
-              : mode === 'errors'
-                ? 'Error Log Revision Test'
-                : 'Full Model Test';
+        mode === 'blueprint'
+          ? 'BCS Blueprint Mock Test'
+          : mode === 'subject' && subj
+            ? `${subj.nameEn} Test`
+            : mode === 'previous_year'
+              ? 'Previous Years Test'
+              : mode === 'saved'
+                ? 'Saved Questions Test'
+                : mode === 'errors'
+                  ? 'Error Log Revision Test'
+                  : 'Full Model Test';
 
       setSubmittingResult(true);
       try {
@@ -241,17 +246,25 @@ export function ModelTestSection() {
   function startTest() {
     if (availablePool.length === 0) return;
 
-    const shuffled = [...availablePool];
-    for (let i = shuffled.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(Math.random() * (i + 1));
-      const tmp = shuffled[i]!;
-      shuffled[i] = shuffled[j]!;
-      shuffled[j] = tmp;
+    let chosen: QuestionItem[];
+    if (mode === 'blueprint') {
+      const target =
+        questionLimit === 0 ? (prelimStage.totalQuestions ?? 200) : questionLimit;
+      const bp = buildProportionalBlueprint(questions, prelimSubjects, target);
+      chosen = bp.selected;
+    } else {
+      const shuffled = [...availablePool];
+      for (let i = shuffled.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = shuffled[i]!;
+        shuffled[i] = shuffled[j]!;
+        shuffled[j] = tmp;
+      }
+      chosen =
+        questionLimit > 0 && questionLimit < shuffled.length
+          ? shuffled.slice(0, questionLimit)
+          : shuffled;
     }
-    const chosen =
-      questionLimit > 0 && questionLimit < shuffled.length
-        ? shuffled.slice(0, questionLimit)
-        : shuffled;
 
     // Proportional duration based on DB stage ratio (e.g. 120 min / 200 MCQ = 36s per MCQ)
     const perQuestionSec =
@@ -675,7 +688,25 @@ export function ModelTestSection() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <button
+          type="button"
+          onClick={() => setMode('blueprint')}
+          className={cn(
+            'cursor-pointer rounded-2xl border p-4 text-left transition-all',
+            mode === 'blueprint' ? 'glass-chip-accent shadow-sm' : 'glass-compact hover:border-line',
+          )}
+        >
+          <p className="text-sm font-bold">
+            {lang === 'bn' ? 'বিসিএস ব্লুপ্রিন্ট (আনুপাতিক)' : 'BCS Blueprint (Weighted)'}
+          </p>
+          <p className="mt-1 text-xs opacity-85">
+            {lang === 'bn'
+              ? '১০ বিষয়ের আসল নম্বর অনুপাতে প্রশ্ন'
+              : 'Exact DB subject-mark weighting'}
+          </p>
+        </button>
+
         <button
           type="button"
           onClick={() => setMode('full')}
@@ -764,7 +795,7 @@ export function ModelTestSection() {
         <span className="text-xs font-semibold text-ink-muted">
           {lang === 'bn' ? 'প্রশ্ন সংখ্যা:' : 'Questions:'}
         </span>
-        {([10, 20, 50, 100, 0] as const).map((cnt) => (
+        {([10, 20, 50, 100, 200, 0] as const).map((cnt) => (
           <button
             key={cnt}
             type="button"

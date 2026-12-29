@@ -256,6 +256,9 @@ export function DashboardPage() {
         targetBcsLabel={user?.targetBcsLabel ?? ''}
         targetExamDate={user?.targetExamDate ?? null}
         onSaveTarget={handleSaveTarget}
+        remainingSubtopics={Math.max(0, metrics.totalTopics - metrics.completedTopics)}
+        totalQuestions={platform.questions.length}
+        dueFlashcards={platform.flashcards.filter((fc) => Date.parse(fc.nextReviewAt) <= Date.now()).length}
       />
 
       <NextStudyCard />

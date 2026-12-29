@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { CalendarClock, Edit3 } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { computeExamCountdown, formatNumber, formatShortDate } from '../../lib/format';
+import { calculateStudyPace } from '../../lib/studyPace';
 import { GlassCard } from '../ui/GlassCard';
 import { GlassButton } from '../ui/GlassButton';
 import { Modal } from '../ui/Modal';
@@ -11,12 +12,18 @@ interface ExamCountdownCardProps {
   targetBcsLabel: string;
   targetExamDate: string | null;
   onSaveTarget: (label: string, date: string | null) => Promise<void>;
+  remainingSubtopics?: number;
+  totalQuestions?: number;
+  dueFlashcards?: number;
 }
 
 export function ExamCountdownCard({
   targetBcsLabel,
   targetExamDate,
   onSaveTarget,
+  remainingSubtopics,
+  totalQuestions,
+  dueFlashcards,
 }: ExamCountdownCardProps) {
   const { lang, t } = useLanguage();
   const [modalOpen, setModalOpen] = useState(false);
@@ -26,6 +33,19 @@ export function ExamCountdownCard({
   const [error, setError] = useState<string | null>(null);
 
   const countdown = computeExamCountdown(targetExamDate);
+  const hasPaceInputs =
+    remainingSubtopics !== undefined &&
+    totalQuestions !== undefined &&
+    dueFlashcards !== undefined;
+  const pace =
+    hasPaceInputs && (countdown.status === 'upcoming' || countdown.status === 'today')
+      ? calculateStudyPace({
+          daysLeft: countdown.status === 'today' ? 0 : countdown.days,
+          remainingSubtopics,
+          totalQuestions,
+          dueFlashcards,
+        })
+      : null;
 
   function openEditor() {
     setLabelDraft(targetBcsLabel);
@@ -113,6 +133,39 @@ export function ExamCountdownCard({
             {t('dash.countdownSetBtn')}
           </GlassButton>
         </div>
+
+        {pace ? (
+          <div className="relative mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-white/15 pt-3 text-xs text-[#F7EEE5]/95">
+            <span className="font-semibold text-[#DDAEAD]">
+              {pace.mode === 'final_revision'
+                ? lang === 'bn'
+                  ? 'চূড়ান্ত রিভিশন:'
+                  : 'Final Revision:'
+                : pace.mode === 'complete'
+                  ? lang === 'bn'
+                    ? 'মক টেস্ট লক্ষ্য:'
+                    : 'Mock Target:'
+                  : lang === 'bn'
+                    ? 'দৈনিক লক্ষ্য:'
+                    : 'Daily Pace:'}
+            </span>
+            {pace.dailyTopics > 0 ? (
+              <span>
+                {formatNumber(pace.dailyTopics, lang)}{' '}
+                {lang === 'bn' ? 'টপিক' : 'topic(s)'}
+              </span>
+            ) : null}
+            <span>
+              {formatNumber(pace.dailyMcqs, lang)} MCQ
+            </span>
+            {pace.dailyFlashcards > 0 ? (
+              <span>
+                {formatNumber(pace.dailyFlashcards, lang)}{' '}
+                {lang === 'bn' ? 'ফ্ল্যাশকার্ড' : 'cards'}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
       </GlassCard>
 
       <Modal
