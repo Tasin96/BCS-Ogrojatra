@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -31,6 +31,17 @@ export function ModelTestSection() {
   const { lang } = useLanguage();
   const { user } = useAuth();
   const { showToast } = useToast();
+  const [searchParams] = useSearchParams();
+  const rawMode = searchParams.get('mode');
+  const initialMode =
+    rawMode === 'blueprint' ||
+    rawMode === 'full' ||
+    rawMode === 'subject' ||
+    rawMode === 'previous_year' ||
+    rawMode === 'saved' ||
+    rawMode === 'errors'
+      ? rawMode
+      : 'blueprint';
   const {
     stages,
     subjects,
@@ -48,7 +59,7 @@ export function ModelTestSection() {
   const prelimStage = stages.find((s) => s.id === 'preliminary') ?? stages[0]!;
   const negativeMark = prelimStage.negativeMarkPerWrong;
 
-  const [mode, setMode] = useState<'blueprint' | 'full' | 'subject' | 'previous_year' | 'saved' | 'errors'>('blueprint');
+  const [mode, setMode] = useState<'blueprint' | 'full' | 'subject' | 'previous_year' | 'saved' | 'errors'>(initialMode);
   const [questionLimit, setQuestionLimit] = useState<10 | 20 | 50 | 100 | 200 | 0>(20);
   const [resultFilter, setResultFilter] = useState<'all' | 'wrong' | 'skipped'>('all');
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>(prelimSubjects[0]?.id ?? '');

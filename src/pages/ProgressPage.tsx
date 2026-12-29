@@ -5,6 +5,7 @@ import type { LeaderboardEntry } from '../types/domain';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useAuth } from '../auth/AuthContext';
 import { usePlatformData } from '../data/platformStore';
+import { BCS_BATCHES } from '../data/previousYearsSeed';
 import { getSupabaseClient } from '../lib/supabase';
 import { SupabasePlatformRepository } from '../data/repositories/supabasePlatformRepository';
 import { formatNumber, formatPercent } from '../lib/format';
@@ -65,6 +66,7 @@ export function ProgressPage() {
     for (const s of subjects) map.set(s.id, s);
     return map;
   }, [subjects]);
+  const batchMap = useMemo(() => new Map(BCS_BATCHES.map((b) => [b.id, b])), []);
 
   const wrongQuestions = useMemo(() => {
     const wrongSet = new Set(wrongQuestionIds);
@@ -159,7 +161,7 @@ export function ProgressPage() {
             </div>
             {wrongQuestions.length > 0 ? (
               <div className="flex flex-wrap items-center gap-2">
-                <Link to="/test?tab=model">
+                <Link to="/test?tab=model&mode=errors">
                   <GlassButton variant="primary" size="sm">
                     {lang === 'bn' ? 'ভুলের খাতা টেস্ট দিন' : 'Practice Error Log'}
                   </GlassButton>
@@ -193,7 +195,18 @@ export function ProgressPage() {
                         {subj ? (
                           <Badge variant="soft">{lang === 'bn' ? subj.nameBn : subj.nameEn}</Badge>
                         ) : null}
-                        {q.examYearLabel ? <Badge variant="neutral">{q.examYearLabel}</Badge> : null}
+                        {q.examYearLabel ? (
+                          <Badge variant="neutral">
+                            {(() => {
+                              const batch = batchMap.get(q.examYearLabel);
+                              return batch
+                                ? lang === 'bn'
+                                  ? batch.labelBn
+                                  : batch.labelEn
+                                : q.examYearLabel;
+                            })()}
+                          </Badge>
+                        ) : null}
                       </div>
                       <GlassButton
                         variant="secondary"

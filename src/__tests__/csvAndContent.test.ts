@@ -14,6 +14,10 @@ import {
 import { BCS_BATCHES, PREVIOUS_YEAR_QUESTIONS } from '../data/previousYearsSeed';
 import { LEGACY_PREVIOUS_YEAR_QUESTIONS } from '../data/previousYearsLegacySeed';
 import { PYQ_30_TO_34_QUESTIONS } from '../data/previousYears30to34Seed';
+import {
+  VERIFIED_CA_QUESTIONS,
+  VERIFIED_CURRENT_AFFAIRS,
+} from '../data/verifiedCurrentAffairs';
 import { EXTRA_FLASHCARDS, EXTRA_STUDY_NOTES, EXTRA_SYLLABUS_NODES, EXTRA_VOCAB } from '../data/masterLibrary';
 import { DEEP_FLASHCARDS, DEEP_STUDY_NOTES, DEEP_SYLLABUS_NODES, DEEP_VOCAB } from '../data/deepNotesLibrary';
 import { DEEP_PRACTICE_QUESTIONS } from '../data/deepPracticeQuestions';
@@ -116,6 +120,7 @@ describe('Content integrity & syllabus coverage', () => {
       ...MEGA_QUESTIONS,
       ...SUPER_QUESTIONS,
       ...ALL_SUBJ_QUESTIONS,
+      ...VERIFIED_CA_QUESTIONS,
       ...allPyqs,
     ]) {
       expect(allIds.has(q.id), `Duplicate id: ${q.id}`).toBe(false);
@@ -127,8 +132,9 @@ describe('Content integrity & syllabus coverage', () => {
         MEGA_QUESTIONS.length +
         SUPER_QUESTIONS.length +
         ALL_SUBJ_QUESTIONS.length +
+        VERIFIED_CA_QUESTIONS.length +
         allPyqs.length,
-    ).toBeGreaterThanOrEqual(293);
+    ).toBeGreaterThanOrEqual(299);
 
     for (const q of allPyqs) {
       expect(q.questionType).toBe('previous_year');
@@ -231,6 +237,24 @@ describe('Content integrity & syllabus coverage', () => {
       if (item.sourceUrl) {
         expect(item.sourceUrl.startsWith('https://'), `Insecure URL: ${item.sourceUrl}`).toBe(true);
       }
+    }
+  });
+
+  it('validates verified 2025-2026 Current Affairs briefings and quiz MCQs', () => {
+    expect(VERIFIED_CURRENT_AFFAIRS.length).toBeGreaterThanOrEqual(8);
+    expect(VERIFIED_CA_QUESTIONS.length).toBeGreaterThanOrEqual(6);
+    const ids = new Set<string>();
+    for (const item of VERIFIED_CURRENT_AFFAIRS) {
+      expect(ids.has(item.id)).toBe(false);
+      ids.add(item.id);
+      expect(item.isSample).toBe(false);
+      expect(item.sourceUrl?.startsWith('https://')).toBe(true);
+    }
+    for (const q of VERIFIED_CA_QUESTIONS) {
+      expect(q.questionType).toBe('current_affairs');
+      expect(q.isSample).toBe(false);
+      expect(q.sourceUrl?.startsWith('https://')).toBe(true);
+      expect(q.options).toHaveLength(4);
     }
   });
 

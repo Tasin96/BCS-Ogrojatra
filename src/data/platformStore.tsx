@@ -45,6 +45,10 @@ import { PREVIOUS_YEAR_QUESTIONS } from './previousYearsSeed';
 import { LEGACY_PREVIOUS_YEAR_QUESTIONS } from './previousYearsLegacySeed';
 import { PYQ_30_TO_34_QUESTIONS } from './previousYears30to34Seed';
 import {
+  VERIFIED_CA_QUESTIONS,
+  VERIFIED_CURRENT_AFFAIRS,
+} from './verifiedCurrentAffairs';
+import {
   EXTRA_FLASHCARDS,
   EXTRA_STUDY_NOTES,
   EXTRA_SYLLABUS_NODES,
@@ -149,6 +153,7 @@ function createInitialUserState(): PersistedUserState {
       ...PREVIOUS_YEAR_QUESTIONS,
       ...LEGACY_PREVIOUS_YEAR_QUESTIONS,
       ...PYQ_30_TO_34_QUESTIONS,
+      ...VERIFIED_CA_QUESTIONS,
       ...SUPER_QUESTIONS,
       ...ALL_SUBJ_QUESTIONS,
       ...DEEP_PRACTICE_QUESTIONS,
@@ -161,7 +166,7 @@ function createInitialUserState(): PersistedUserState {
     writtenSubmissions: {},
     vivaQuestions: [...SEED_VIVA_QUESTIONS, ...MEGA_VIVA_QUESTIONS],
     vivaChecklist: [],
-    currentAffairs: SEED_CURRENT_AFFAIRS,
+    currentAffairs: VERIFIED_CURRENT_AFFAIRS.length > 0 ? VERIFIED_CURRENT_AFFAIRS : SEED_CURRENT_AFFAIRS,
     routineBlocks: SEED_ROUTINE_BLOCKS,
     flashcards: [
       ...SUPER_FLASHCARDS,
@@ -188,6 +193,7 @@ function loadUserState(userId: string | null): PersistedUserState {
       ...PREVIOUS_YEAR_QUESTIONS,
       ...LEGACY_PREVIOUS_YEAR_QUESTIONS,
       ...PYQ_30_TO_34_QUESTIONS,
+      ...VERIFIED_CA_QUESTIONS,
       ...SUPER_QUESTIONS,
       ...ALL_SUBJ_QUESTIONS,
       ...DEEP_PRACTICE_QUESTIONS,
@@ -201,6 +207,7 @@ function loadUserState(userId: string | null): PersistedUserState {
       ...DEEP_STUDY_NOTES,
       ...MEGA_STUDY_NOTES,
     ]);
+    merged.currentAffairs = mergeById(merged.currentAffairs, VERIFIED_CURRENT_AFFAIRS);
     merged.writtenPrompts = mergeById(merged.writtenPrompts, [
       ...SEED_WRITTEN_PROMPTS,
       ...MEGA_WRITTEN_PROMPTS,

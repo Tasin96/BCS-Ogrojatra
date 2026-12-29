@@ -6,13 +6,32 @@ import { cn } from '../../lib/cn';
 import { GlassCard } from '../ui/GlassCard';
 import { GlassButton } from '../ui/GlassButton';
 import { Badge } from '../ui/Badge';
+import { ProgressBar } from '../ui/ProgressBar';
 import { useToast } from '../ui/Toast';
 
 const SESSION_COUNT_KEY = 'bcs_ogrojatra_pomodoro_count';
+const DAILY_LOG_KEY = 'bcs_ogrojatra_pomodoro_daily_v1';
+const DAILY_TARGET = 4;
+
+function todayKey(): string {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
 
 function readSessions(): number {
   try {
     return Number(localStorage.getItem(SESSION_COUNT_KEY) ?? 0) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+function readTodaySessions(): number {
+  try {
+    const raw = localStorage.getItem(DAILY_LOG_KEY);
+    if (!raw) return 0;
+    const parsed = JSON.parse(raw) as { date?: string; count?: number };
+    return parsed.date === todayKey() ? Number(parsed.count ?? 0) || 0 : 0;
   } catch {
     return 0;
   }
@@ -26,6 +45,7 @@ export function StudyTimerWidget() {
   const [secondsLeft, setSecondsLeft] = useState(25 * 60);
   const [running, setRunning] = useState(false);
   const [sessions, setSessions] = useState<number>(readSessions);
+  const [todaySessions, setTodaySessions] = useState<number>(readTodaySessions);
 
   const totalSeconds = presetMinutes * 60;
   const progress = totalSeconds > 0 ? (totalSeconds - secondsLeft) / totalSeconds : 0;
@@ -42,6 +62,15 @@ export function StudyTimerWidget() {
           const next = prev + 1;
           try {
             localStorage.setItem(SESSION_COUNT_KEY, String(next));
+          } catch {
+            // ignore
+          }
+          return next;
+        });
+        setTodaySessions((prev) => {
+          const next = prev + 1;
+          try {
+            localStorage.setItem(DAILY_LOG_KEY, JSON.stringify({ date: todayKey(), count: next }));
           } catch {
             // ignore
           }
@@ -81,8 +110,25 @@ export function StudyTimerWidget() {
           </h2>
         </div>
         <Badge variant="accent">
-          {lang === 'bn' ? 'সম্পন্ন সেশন:' : 'Completed:'} {formatNumber(sessions, lang)}
+          {lang === 'bn' ? 'মোট:' : 'Total:'} {formatNumber(sessions, lang)}
         </Badge>
+      </div>
+
+      {/* Daily 4-session focus target */}
+      <div className="w-full max-w-sm space-y-1.5 text-left">
+        <div className="flex items-center justify-between text-xs font-medium text-ink-muted">
+          <span>
+            {lang === 'bn' ? 'আজকের ফোকাস লক্ষ্য' : 'Today’s Focus Goal'}
+          </span>
+          <span className="font-bold text-heading tabular-nums">
+            {formatNumber(todaySessions, lang)} / {formatNumber(DAILY_TARGET, lang)}
+          </span>
+        </div>
+        <ProgressBar
+          value={Math.min(100, (todaySessions / DAILY_TARGET) * 100)}
+          label={lang === 'bn' ? 'আজকের ফোকাস লক্ষ্য' : 'Today’s Focus Goal'}
+          size="sm"
+        />
       </div>
 
       {/* Preset buttons */}
