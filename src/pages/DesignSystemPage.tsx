@@ -163,7 +163,7 @@ export function DesignSystemPage() {
           Body copy (16px on 95% reading surface): প্রিলিমিনারি পরীক্ষায় ২০০ নম্বরের বহুনির্বাচনী প্রশ্ন থাকে। সময় ২ ঘণ্টা এবং প্রতিটি ভুল উত্তরের জন্য ০.৫০ নম্বর কাটা যায়।
         </p>
         <p className="text-sm text-ink-muted">
-          Secondary caption (14px): Readable offline via bundled Hind Siliguri + Inter font weights (400–700).
+          Secondary caption (14px): Readable offline via self-hosted Kalpurush (SIL OFL) + Inter font family.
         </p>
       </GlassCard>
     </div>

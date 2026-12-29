@@ -1,5 +1,5 @@
 /* BCS Ogrojatra — Offline-first Service Worker for App Shell & Bundled Fonts */
-const CACHE_NAME = 'bcs-ogrojatra-v2';
+const CACHE_NAME = 'bcs-ogrojatra-v3';
 const APP_SHELL = ['/', '/index.html', '/theme-init.js', '/manifest.webmanifest', '/icons/app-mark.svg'];
 
 self.addEventListener('install', (event) => {

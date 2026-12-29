@@ -61,7 +61,8 @@ import {
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, 'public', 'pdfs');
-const FONT_DIR = path.join(ROOT, 'node_modules', '@fontsource', 'hind-siliguri', 'files');
+const KALPURUSH_PATH = path.join(ROOT, 'src', 'assets', 'fonts', 'kalpurush.woff2');
+const INTER_DIR = path.join(ROOT, 'node_modules', '@fontsource', 'inter', 'files');
 
 const BROWSER_CANDIDATES = [
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
@@ -74,36 +75,27 @@ if (!BROWSER_PATH) {
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
-function loadFontDataUri(filename) {
-  const buf = fs.readFileSync(path.join(FONT_DIR, filename));
+function loadFontDataUri(fullPath) {
+  const buf = fs.readFileSync(fullPath);
   return `data:font/woff2;base64,${buf.toString('base64')}`;
 }
 
 const FONT_CSS = `
 @font-face {
-  font-family: 'HindSiliguri';
-  src: url('${loadFontDataUri('hind-siliguri-bengali-400-normal.woff2')}') format('woff2');
+  font-family: 'Kalpurush';
+  src: url('${loadFontDataUri(KALPURUSH_PATH)}') format('woff2');
+  font-weight: 400; font-style: normal;
+  unicode-range: U+0964-0965, U+0980-09FF, U+200C-200D, U+25CC;
+}
+@font-face {
+  font-family: 'InterPdf';
+  src: url('${loadFontDataUri(path.join(INTER_DIR, 'inter-latin-400-normal.woff2'))}') format('woff2');
   font-weight: 400; font-style: normal;
 }
 @font-face {
-  font-family: 'HindSiliguri';
-  src: url('${loadFontDataUri('hind-siliguri-latin-400-normal.woff2')}') format('woff2');
-  font-weight: 400; font-style: normal; unicode-range: U+0000-00FF, U+2000-206F, U+2212;
-}
-@font-face {
-  font-family: 'HindSiliguri';
-  src: url('${loadFontDataUri('hind-siliguri-bengali-600-normal.woff2')}') format('woff2');
-  font-weight: 600; font-style: normal;
-}
-@font-face {
-  font-family: 'HindSiliguri';
-  src: url('${loadFontDataUri('hind-siliguri-bengali-700-normal.woff2')}') format('woff2');
+  font-family: 'InterPdf';
+  src: url('${loadFontDataUri(path.join(INTER_DIR, 'inter-latin-700-normal.woff2'))}') format('woff2');
   font-weight: 700; font-style: normal;
-}
-@font-face {
-  font-family: 'HindSiliguri';
-  src: url('${loadFontDataUri('hind-siliguri-latin-700-normal.woff2')}') format('woff2');
-  font-weight: 700; font-style: normal; unicode-range: U+0000-00FF, U+2000-206F, U+2212;
 }
 `;
 
@@ -112,11 +104,11 @@ ${FONT_CSS}
 @page { size: A4; margin: 14mm 12mm 16mm 12mm; }
 * { box-sizing: border-box; }
 body {
-  font-family: 'HindSiliguri', sans-serif;
+  font-family: 'Kalpurush', 'InterPdf', sans-serif;
   color: #2B1D21;
   background: #FFFFFF;
-  font-size: 10.2pt;
-  line-height: 1.55;
+  font-size: 10.6pt;
+  line-height: 1.58;
   margin: 0;
 }
 .hero {

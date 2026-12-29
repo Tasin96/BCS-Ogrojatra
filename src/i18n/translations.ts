@@ -206,7 +206,7 @@ export const translations = {
     'ds.buttonsTitle': 'বাটন ভ্যারিয়েন্ট',
     'ds.chipsTitle': 'চিপস ও ব্যাজ',
     'ds.progressTitle': 'প্রগ্রেস বার ও ইনপুট',
-    'ds.typoTitle': 'বাংলা টাইপোগ্রাফি (Hind Siliguri)',
+    'ds.typoTitle': 'বাংলা টাইপোগ্রাফি (Kalpurush + Inter)',
   },
   en: {
     'app.name': 'BCS Ogrojatra',
@@ -413,7 +413,7 @@ export const translations = {
     'ds.buttonsTitle': 'Button Variants',
     'ds.chipsTitle': 'Chips & Badges',
     'ds.progressTitle': 'Progress Bars & Inputs',
-    'ds.typoTitle': 'Typography Scale (Hind Siliguri + Inter)',
+    'ds.typoTitle': 'Typography Scale (Kalpurush + Inter)',
   },
 } as const;
 

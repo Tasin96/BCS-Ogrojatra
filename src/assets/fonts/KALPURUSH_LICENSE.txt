@@ -1,0 +1,9 @@
+Kalpurush (v0.258)
+Designer: Md. Tanbin Islam Siyam
+Project: Avro Free Bangla Font Project — OmicronLab
+License: SIL Open Font License (OFL), Version 1.1
+Source: https://www.omicronlab.com/bangla-fonts.html (served via https://fonts.maateen.me/kalpurush/)
+
+This font software is free and open-source under the SIL Open Font License 1.1.
+You may use, embed, study, modify, and redistribute it freely with copyright attribution,
+and it may not be sold by itself.
