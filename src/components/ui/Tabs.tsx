@@ -27,7 +27,7 @@ export function Tabs<T extends string>({
       role="tablist"
       aria-label={ariaLabel}
       className={cn(
-        'inline-flex rounded-full border border-line-subtle bg-surface-elevated p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]',
+        'inline-flex rounded-full border border-line/65 bg-brand-accent-soft/45 p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)] dark:border-line-subtle dark:bg-surface-elevated dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]',
         fullWidth && 'w-full',
         className,
       )}

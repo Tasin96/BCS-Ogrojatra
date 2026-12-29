@@ -201,6 +201,8 @@ const esc = (s) =>
 
 const OPTION_BN = ['ক', 'খ', 'গ', 'ঘ'];
 const subjectById = new Map(EXAM_SUBJECTS_REFERENCE.map((s) => [s.id, s]));
+const subjectMapLabel = (n) =>
+  n.id === 'note-super-one-liners' ? 'সকল ১০ বিষয় (সমন্বিত)' : (subjectById.get(n.subjectId)?.nameBn ?? '');
 const prelimSubjects = EXAM_SUBJECTS_REFERENCE.filter((s) => s.stageId === 'preliminary');
 const writtenSubjects = EXAM_SUBJECTS_REFERENCE.filter((s) => s.stageId === 'written_general');
 const allSyllabus = [...SEED_SYLLABUS_NODES, ...EXTRA_SYLLABUS_NODES, ...DEEP_SYLLABUS_NODES];
@@ -406,14 +408,14 @@ function renderPdf(filename, html) {
 {
   const body = allNotes
     .map((n, i) => {
-      const subj = subjectById.get(n.subjectId);
+      const subj = subjectMapLabel(n);
       const paras = n.bodyBn
         .split('\n\n')
         .map((p) => `<p class="para">${esc(p)}</p>`)
         .join('');
       return `<div class="card${n.bodyBn.length > 900 ? ' flow' : ''}">
         <span class="badge">${bn(i + 1)}</span>
-        ${subj ? `<span class="badge soft">${esc(subj.nameBn)}</span>` : ''}
+        ${subj ? `<span class="badge soft">${esc(subj)}</span>` : ''}
         <h3>${esc(n.titleBn)}</h3>
         <p style="font-size:9pt;color:#5A4148;margin:0 0 6px 0">${esc(n.summaryBn)}</p>
         ${paras}
@@ -614,14 +616,14 @@ function renderNotesPack(filename, titleBn, subtitleBn, badgeBn, noteIds) {
   const chosen = allNotes.filter((n) => noteIds.includes(n.id));
   const body = chosen
     .map((n, i) => {
-      const subj = subjectById.get(n.subjectId);
+      const subj = subjectMapLabel(n);
       const paras = n.bodyBn
         .split('\n\n')
         .map((p) => `<p class="para">${esc(p)}</p>`)
         .join('');
       return `<div class="card${n.bodyBn.length > 900 ? ' flow' : ''}">
         <span class="badge">${bn(i + 1)}</span>
-        ${subj ? `<span class="badge soft">${esc(subj.nameBn)}</span>` : ''}
+        ${subj ? `<span class="badge soft">${esc(subj)}</span>` : ''}
         <h3>${esc(n.titleBn)}</h3>
         <p style="font-size:9pt;color:#5A4148;margin:0 0 6px 0">${esc(n.summaryBn)}</p>
         ${paras}
