@@ -10,6 +10,8 @@ import {
   ClipboardCheck,
   Flame,
   FlaskConical,
+  History,
+  Library,
   ShieldCheck,
   Target,
   Wrench,
@@ -178,10 +180,12 @@ export function DashboardPage() {
   const displayName = user?.fullName?.trim() || t('dash.defaultName');
 
   const quickLinks = [
+    { to: '/previous-years', label: lang === 'bn' ? 'বিগত প্রশ্ন ও উত্তর' : 'Previous Q&A', icon: History },
+    { to: '/resources', label: lang === 'bn' ? 'রিসোর্স হাব' : 'Resources', icon: Library },
     { to: '/study?tab=syllabus', label: lang === 'bn' ? 'সিলেবাস' : 'Syllabus', icon: BookOpenCheck },
     { to: '/study?tab=questions', label: lang === 'bn' ? 'প্রশ্নব্যাংক' : 'Q-Bank', icon: BookOpen },
     { to: '/test?tab=model', label: lang === 'bn' ? 'মডেল টেস্ট' : 'Model Test', icon: ClipboardCheck },
-    { to: '/tools', label: lang === 'bn' ? 'টুলস ও ফ্ল্যাশকার্ড' : 'Tools', icon: Wrench },
+    { to: '/tools', label: lang === 'bn' ? 'টুলস' : 'Tools', icon: Wrench },
     { to: '/notices', label: lang === 'bn' ? 'নোটিশ' : 'Notices', icon: Bell },
     ...(isDemo || user?.role === 'admin'
       ? [{ to: '/admin', label: lang === 'bn' ? 'অ্যাডমিন' : 'Admin', icon: ShieldCheck }]

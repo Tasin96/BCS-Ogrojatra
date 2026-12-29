@@ -4,7 +4,9 @@ import {
   Bell,
   BookOpen,
   ClipboardCheck,
+  History,
   Home,
+  Library,
   Palette,
   ShieldCheck,
   UserCircle,
@@ -29,6 +31,8 @@ export function SidebarNav() {
   const { user } = useAuth();
 
   const secondaryItems = [
+    { to: '/previous-years', label: lang === 'bn' ? 'বিগত প্রশ্ন ও উত্তর' : 'Previous Q&A', icon: History },
+    { to: '/resources', label: lang === 'bn' ? 'রিসোর্স হাব' : 'Resources Hub', icon: Library },
     { to: '/tools', label: lang === 'bn' ? 'টুলস ও ফ্ল্যাশকার্ড' : 'Study Tools', icon: Wrench },
     { to: '/notices', label: lang === 'bn' ? 'নোটিশ বোর্ড' : 'Notices', icon: Bell },
     ...(user?.isDemo || user?.role === 'admin'

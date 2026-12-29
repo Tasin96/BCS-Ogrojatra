@@ -45,6 +45,7 @@ import {
   SEED_VOCAB,
   SEED_WRITTEN_PROMPTS,
 } from './contentSeed';
+import { PREVIOUS_YEAR_QUESTIONS } from './previousYearsSeed';
 import {
   clearAllOfflineData,
   clearSyncQueueItem,
@@ -90,8 +91,8 @@ function createInitialState(): PersistedPlatformState {
     completedSyllabusIds: INITIAL_COMPLETED_SYLLABUS_IDS,
     notes: SEED_STUDY_NOTES,
     noteAnnotations: {},
-    questions: SEED_QUESTIONS,
-    bookmarkedQuestionIds: ['q-bn-1', 'q-ict-1'],
+    questions: [...PREVIOUS_YEAR_QUESTIONS, ...SEED_QUESTIONS],
+    bookmarkedQuestionIds: ['q-bn-1', 'q-ict-1', 'pyq-46-bd-1'],
     writtenPrompts: SEED_WRITTEN_PROMPTS,
     writtenSubmissions: {},
     vivaQuestions: SEED_VIVA_QUESTIONS,
@@ -110,7 +111,14 @@ function loadState(): PersistedPlatformState {
     const raw = localStorage.getItem(STORE_KEY);
     if (!raw) return createInitialState();
     const parsed = JSON.parse(raw) as Partial<PersistedPlatformState>;
-    return { ...createInitialState(), ...parsed };
+    const merged = { ...createInitialState(), ...parsed };
+    // Ensure newly added verified previous-year questions appear without wiping user progress
+    const existingIds = new Set(merged.questions.map((q) => q.id));
+    const missingPyqs = PREVIOUS_YEAR_QUESTIONS.filter((q) => !existingIds.has(q.id));
+    if (missingPyqs.length > 0) {
+      merged.questions = [...missingPyqs, ...merged.questions];
+    }
+    return merged;
   } catch {
     return createInitialState();
   }

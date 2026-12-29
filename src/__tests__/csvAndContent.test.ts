@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { escapeCsvCell, parseCsvRows, parseQuestionsCsv, QUESTION_CSV_TEMPLATE } from '../lib/csv';
 import { SEED_QUESTIONS, SEED_SYLLABUS_NODES } from '../data/contentSeed';
+import { BCS_BATCHES, PREVIOUS_YEAR_QUESTIONS } from '../data/previousYearsSeed';
+import { BCS_RESOURCES } from '../data/resourcesCatalog';
 import { SAMPLE_EXAM_SUBJECTS } from '../data/sampleSeed';
 
 describe('CSV parser, sanitizer, and bulk import', () => {
@@ -56,5 +58,41 @@ describe('Content integrity & syllabus coverage', () => {
   it('covers all 10 Preliminary subjects in the syllabus tree', () => {
     const covered = new Set(SEED_SYLLABUS_NODES.map((n) => n.subjectId));
     expect(covered.size).toBe(10);
+  });
+
+  it('validates all verified previous-year BCS Q&As and prevents ID collisions', () => {
+    const validSubjects = new Set(SAMPLE_EXAM_SUBJECTS.map((s) => s.id));
+    const validBatches = new Set(BCS_BATCHES.map((b) => b.id));
+    const allIds = new Set<string>();
+
+    expect(PREVIOUS_YEAR_QUESTIONS.length).toBeGreaterThanOrEqual(30);
+    for (const q of [...SEED_QUESTIONS, ...PREVIOUS_YEAR_QUESTIONS]) {
+      expect(allIds.has(q.id), `Duplicate id: ${q.id}`).toBe(false);
+      allIds.add(q.id);
+    }
+
+    for (const q of PREVIOUS_YEAR_QUESTIONS) {
+      expect(q.questionType).toBe('previous_year');
+      expect(validSubjects.has(q.subjectId)).toBe(true);
+      expect(validBatches.has(q.examYearLabel)).toBe(true);
+      expect(q.options).toHaveLength(4);
+      expect(q.correctOptionIndex).toBeGreaterThanOrEqual(0);
+      expect(q.correctOptionIndex).toBeLessThanOrEqual(3);
+      expect(q.sourceLabel.length).toBeGreaterThan(0);
+      expect(q.isSample).toBe(false);
+      if (q.sourceUrl) {
+        expect(/^https?:\/\//.test(q.sourceUrl)).toBe(true);
+      }
+    }
+  });
+
+  it('validates all curated BCS resource links use http(s)', () => {
+    expect(BCS_RESOURCES.length).toBeGreaterThanOrEqual(15);
+    const ids = new Set<string>();
+    for (const res of BCS_RESOURCES) {
+      expect(ids.has(res.id)).toBe(false);
+      ids.add(res.id);
+      expect(/^https?:\/\//.test(res.url)).toBe(true);
+    }
   });
 });

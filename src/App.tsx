@@ -60,6 +60,22 @@ function AppRoutes() {
         }
       />
       <Route
+        path="/previous-years"
+        element={
+          <ProtectedShell>
+            <StudyPage defaultTab="previous" />
+          </ProtectedShell>
+        }
+      />
+      <Route
+        path="/resources"
+        element={
+          <ProtectedShell>
+            <StudyPage defaultTab="resources" />
+          </ProtectedShell>
+        }
+      />
+      <Route
         path="/test"
         element={
           <ProtectedShell>
