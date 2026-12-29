@@ -14,6 +14,7 @@ import {
 import { BCS_BATCHES, PREVIOUS_YEAR_QUESTIONS } from '../data/previousYearsSeed';
 import { LEGACY_PREVIOUS_YEAR_QUESTIONS } from '../data/previousYearsLegacySeed';
 import { PYQ_30_TO_34_QUESTIONS } from '../data/previousYears30to34Seed';
+import { PYQ_25_TO_29_QUESTIONS } from '../data/previousYears25to29Seed';
 import {
   VERIFIED_CA_QUESTIONS,
   VERIFIED_CURRENT_AFFAIRS,
@@ -101,7 +102,7 @@ describe('Content integrity & syllabus coverage', () => {
     expect(covered.size).toBe(10);
   });
 
-  it('validates all verified previous-year BCS Q&As across all 16 batches and prevents ID collisions', () => {
+  it('validates all verified previous-year BCS Q&As across all 21 batches and prevents ID collisions', () => {
     const validSubjects = new Set(EXAM_SUBJECTS_REFERENCE.map((s) => s.id));
     const validBatches = new Set(BCS_BATCHES.map((b) => b.id));
     const allIds = new Set<string>();
@@ -109,11 +110,12 @@ describe('Content integrity & syllabus coverage', () => {
       ...PREVIOUS_YEAR_QUESTIONS,
       ...LEGACY_PREVIOUS_YEAR_QUESTIONS,
       ...PYQ_30_TO_34_QUESTIONS,
+      ...PYQ_25_TO_29_QUESTIONS,
     ];
     const coveredBatches = new Set(allPyqs.map((q) => q.examYearLabel));
 
-    expect(allPyqs.length).toBeGreaterThanOrEqual(114);
-    expect(coveredBatches.size).toBe(16);
+    expect(allPyqs.length).toBeGreaterThanOrEqual(139);
+    expect(coveredBatches.size).toBe(21);
     for (const q of [
       ...SEED_QUESTIONS,
       ...DEEP_PRACTICE_QUESTIONS,
@@ -134,7 +136,7 @@ describe('Content integrity & syllabus coverage', () => {
         ALL_SUBJ_QUESTIONS.length +
         VERIFIED_CA_QUESTIONS.length +
         allPyqs.length,
-    ).toBeGreaterThanOrEqual(299);
+    ).toBeGreaterThanOrEqual(324);
 
     for (const q of allPyqs) {
       expect(q.questionType).toBe('previous_year');
@@ -191,7 +193,7 @@ describe('Content integrity & syllabus coverage', () => {
   });
 
   it('validates all curated BCS PDF library entries, priority ordering, and resource links', () => {
-    expect(BCS_PDF_LIBRARY.length).toBeGreaterThanOrEqual(26);
+    expect(BCS_PDF_LIBRARY.length).toBeGreaterThanOrEqual(27);
     expect(BCS_PDF_LIBRARY[0]?.isPriority).toBe(true);
     const firstNonPriorityIdx = BCS_PDF_LIBRARY.findIndex((p) => !p.isPriority);
     if (firstNonPriorityIdx !== -1) {

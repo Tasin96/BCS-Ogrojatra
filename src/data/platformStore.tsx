@@ -44,6 +44,7 @@ import {
 import { PREVIOUS_YEAR_QUESTIONS } from './previousYearsSeed';
 import { LEGACY_PREVIOUS_YEAR_QUESTIONS } from './previousYearsLegacySeed';
 import { PYQ_30_TO_34_QUESTIONS } from './previousYears30to34Seed';
+import { PYQ_25_TO_29_QUESTIONS } from './previousYears25to29Seed';
 import {
   VERIFIED_CA_QUESTIONS,
   VERIFIED_CURRENT_AFFAIRS,
@@ -153,6 +154,7 @@ function createInitialUserState(): PersistedUserState {
       ...PREVIOUS_YEAR_QUESTIONS,
       ...LEGACY_PREVIOUS_YEAR_QUESTIONS,
       ...PYQ_30_TO_34_QUESTIONS,
+      ...PYQ_25_TO_29_QUESTIONS,
       ...VERIFIED_CA_QUESTIONS,
       ...SUPER_QUESTIONS,
       ...ALL_SUBJ_QUESTIONS,
@@ -193,6 +195,7 @@ function loadUserState(userId: string | null): PersistedUserState {
       ...PREVIOUS_YEAR_QUESTIONS,
       ...LEGACY_PREVIOUS_YEAR_QUESTIONS,
       ...PYQ_30_TO_34_QUESTIONS,
+      ...PYQ_25_TO_29_QUESTIONS,
       ...VERIFIED_CA_QUESTIONS,
       ...SUPER_QUESTIONS,
       ...ALL_SUBJ_QUESTIONS,

@@ -438,6 +438,8 @@ export function AdminPage() {
                           {lang === 'bn' ? subj.nameBn : subj.nameEn}
                         </span>
                         <input
+                          id={`subj-marks-${subj.id}`}
+                          name={`subjMarks_${subj.code}`}
                           type="number"
                           value={draft.marks}
                           aria-label={lang === 'bn' ? `${subj.nameBn} নম্বর` : `${subj.nameEn} marks`}
@@ -458,8 +460,9 @@ export function AdminPage() {
                               showToast(lang === 'bn' ? 'বিষয়ের নম্বর অবশ্যই ০-এর বেশি হতে হবে।' : 'Subject marks must be greater than 0.', 'error');
                               return;
                             }
-                            updateExamSubject(draft);
-                            showToast(lang === 'bn' ? 'বিষয়ের নম্বর আপডেট হয়েছে।' : 'Subject saved.', 'success');
+                            void updateExamSubject(draft)
+                              .then(() => showToast(lang === 'bn' ? 'বিষয়ের নম্বর আপডেট হয়েছে।' : 'Subject saved.', 'success'))
+                              .catch((err: unknown) => showToast(err instanceof Error ? err.message : 'Save failed', 'error'));
                           }}
                         >
                           {lang === 'bn' ? 'সেভ' : 'Save'}
@@ -596,13 +599,40 @@ export function AdminPage() {
             </GlassButton>
           </div>
 
-          <label className="glass-btn-secondary inline-flex min-h-10 cursor-pointer items-center gap-2 px-4 text-sm font-semibold">
+          <div className="rounded-xl border border-line-subtle bg-brand-accent-soft/35 p-3 text-xs leading-relaxed text-ink">
+            <p className="font-bold text-heading">
+              {lang === 'bn'
+                ? '২০০ প্রশ্নের বিসিএস ব্যাচ শিট ইম্পোর্ট নির্দেশিকা (UTF-8 CSV):'
+                : '200-Question BCS Batch Import Guide (UTF-8 CSV):'}
+            </p>
+            <ul className="mt-1 list-disc space-y-0.5 pl-4 text-ink-muted">
+              <li>
+                {lang === 'bn'
+                  ? 'বিগত ব্যাচের জন্য question_type ঘরে previous_year এবং exam_year_label ঘরে ব্যাচ নম্বর (যেমন 46, 45, 32, 25) লিখুন।'
+                  : 'Use question_type=previous_year and exam_year_label (e.g. 46, 45, 32, 25) for historical batches.'}
+              </li>
+              <li>
+                {lang === 'bn'
+                  ? 'subject_code মান: bangla, english, bd_affairs, intl_affairs, math, science, ict, mental, ethics, geography।'
+                  : 'Valid subject_code values: bangla, english, bd_affairs, intl_affairs, math, science, ict, mental, ethics, geography.'}
+              </li>
+              <li>
+                {lang === 'bn'
+                  ? 'correct_option_index হলো 0–3 (0 = ক/A, 1 = খ/B, 2 = গ/C, 3 = ঘ/D); ফাইলটি UTF-8 এনকোডিং ও সর্বোচ্চ ২ MB হতে হবে।'
+                  : 'correct_option_index is 0–3 (0=A, 1=B, 2=C, 3=D); save as UTF-8 CSV (max 2 MB).'}
+              </li>
+            </ul>
+          </div>
+
+          <label htmlFor="admin-csv-file" className="glass-btn-secondary inline-flex min-h-10 cursor-pointer items-center gap-2 px-4 text-sm font-semibold">
             <FileSpreadsheet className="h-4 w-4 text-[#A65F70]" />
             <span>{lang === 'bn' ? 'CSV ফাইল নির্বাচন করুন' : 'Choose CSV File'}</span>
-            <input type="file" accept=".csv,text/csv" onChange={handleCsvFile} className="sr-only" />
+            <input id="admin-csv-file" name="csvFile" type="file" accept=".csv,text/csv" onChange={handleCsvFile} className="sr-only" />
           </label>
 
           <textarea
+            id="admin-csv-text"
+            name="csvText"
             rows={7}
             value={csvText}
             onChange={(e) => setCsvText(e.target.value)}

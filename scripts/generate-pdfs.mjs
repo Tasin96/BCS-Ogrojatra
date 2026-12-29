@@ -26,6 +26,7 @@ import {
 import { BCS_BATCHES, PREVIOUS_YEAR_QUESTIONS } from '../src/data/previousYearsSeed.ts';
 import { LEGACY_PREVIOUS_YEAR_QUESTIONS } from '../src/data/previousYearsLegacySeed.ts';
 import { PYQ_30_TO_34_QUESTIONS } from '../src/data/previousYears30to34Seed.ts';
+import { PYQ_25_TO_29_QUESTIONS } from '../src/data/previousYears25to29Seed.ts';
 import {
   EXTRA_FLASHCARDS,
   EXTRA_STUDY_NOTES,
@@ -860,6 +861,57 @@ renderNotesPack(
       'বিগত প্রশ্ন আর্কাইভ PDF',
       sections,
       'ব্যাচ: ৩০, ৩১, ৩২ বিশেষ, ৩৩ ও ৩৪তম',
+    ),
+  );
+}
+
+// 25. Previous Years' BCS Q&A (25th–29th, 25 verified questions)
+{
+  const byBatch = new Map();
+  for (const q of PYQ_25_TO_29_QUESTIONS) {
+    const list = byBatch.get(q.examYearLabel) ?? [];
+    list.push(q);
+    byBatch.set(q.examYearLabel, list);
+  }
+  const sections = BCS_BATCHES.filter((b) => ['29', '28', '27', '26', '25'].includes(b.id))
+    .map((b) => {
+      const list = byBatch.get(b.id) ?? [];
+      if (list.length === 0) return '';
+      return `
+        <h2>${esc(b.labelBn)} — ${esc(b.examDateBn)} (${bn(list.length)}টি যাচাইকৃত প্রশ্ন)</h2>
+        ${list
+          .map((q, idx) => {
+            const subj = subjectById.get(q.subjectId);
+            return `<div class="card">
+              <div>
+                <span class="badge">${bn(idx + 1)}</span>
+                ${subj ? `<span class="badge soft">${esc(subj.nameBn)}</span>` : ''}
+              </div>
+              <h3 style="margin-top:4px">${esc(q.promptBn)}</h3>
+              <div class="opts">
+                ${q.options
+                  .map(
+                    (opt, oi) =>
+                      `<div class="opt ${oi === q.correctOptionIndex ? 'correct' : ''}">${OPTION_BN[oi]}) ${esc(opt.bn)}${oi === q.correctOptionIndex ? ' ✓' : ''}</div>`,
+                  )
+                  .join('')}
+              </div>
+              <div class="explain"><strong>ব্যাখ্যা:</strong> ${esc(q.explanationBn)}</div>
+              <div class="src">সূত্র: ${esc(q.sourceLabel)}</div>
+            </div>`;
+          })
+          .join('')}`;
+    })
+    .join('');
+
+  renderPdf(
+    '25-bcs-previous-years-25th-29th.pdf',
+    wrapDoc(
+      'বিসিএস বিগত বছরের প্রশ্ন ও উত্তর ব্যাংক (২৫তম–২৯তম)',
+      `মোট ${bn(PYQ_25_TO_29_QUESTIONS.length)}টি যাচাইকৃত প্রিলিমিনারি প্রশ্ন, সঠিক উত্তর ও বিস্তারিত ব্যাখ্যা`,
+      'বিগত প্রশ্ন আর্কাইভ PDF',
+      sections,
+      'ব্যাচ: ২৫, ২৬ বিশেষ, ২৭, ২৮ ও ২৯তম',
     ),
   );
 }

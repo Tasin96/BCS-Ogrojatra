@@ -96,8 +96,8 @@ export function PreviousYearsSection() {
             </div>
             <p className="max-w-2xl text-xs leading-relaxed text-[#F7EEE5]/90">
               {lang === 'bn'
-                ? '৩০তম থেকে ৪৬তম বিসিএস (১৬টি ব্যাচ) প্রিলিমিনারির যাচাইকৃত প্রশ্ন ও ব্যাখ্যা। বিপিএসসি চূড়ান্ত MCQ উত্তরপত্র প্রকাশ করে না — বিতর্কিত প্রশ্ন বাদ দেওয়া হয়েছে এবং প্রতিটি উত্তর একাধিক উৎস থেকে যাচাইকৃত।'
-                : 'Multi-source verified Q&As across 16 BCS Preliminary batches (30th–46th BCS, including 32nd & 39th Special). Contested items are excluded.'}
+                ? '২৫তম থেকে ৪৬তম বিসিএস (২১টি ব্যাচ) প্রিলিমিনারির যাচাইকৃত প্রশ্ন ও ব্যাখ্যা। বিপিএসসি চূড়ান্ত MCQ উত্তরপত্র প্রকাশ করে না — বিতর্কিত প্রশ্ন বাদ দেওয়া হয়েছে এবং প্রতিটি উত্তর একাধিক উৎস থেকে যাচাইকৃত।'
+                : 'Multi-source verified Q&As across 21 BCS Preliminary batches (25th–46th BCS, including 26th, 32nd & 39th Special). Contested items are excluded.'}
             </p>
           </div>
           <Link to="/admin">

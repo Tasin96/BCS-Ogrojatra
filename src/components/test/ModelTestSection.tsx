@@ -747,7 +747,7 @@ export function ModelTestSection() {
             {lang === 'bn' ? 'বিগত বছরের প্রশ্ন' : 'Previous Years'}
           </p>
           <p className="mt-1 text-xs opacity-85">
-            {lang === 'bn' ? '৩০তম–৪৬তম যাচাইকৃত (১৬ ব্যাচ)' : 'Verified 30th–46th (16 batches)'}
+            {lang === 'bn' ? '২৫তম–৪৬তম যাচাইকৃত (২১ ব্যাচ)' : 'Verified 25th–46th (21 batches)'}
           </p>
         </button>
 
@@ -856,9 +856,17 @@ export function ModelTestSection() {
         </GlassButton>
         <p className="text-xs text-ink-muted">
           {availablePool.length === 0
-            ? lang === 'bn'
-              ? 'এই বিষয়ে এখনো কোনো প্রশ্ন নেই — অন্য বিষয় বা পূর্ণাঙ্গ টেস্ট নির্বাচন করুন।'
-              : 'No questions available for this subject yet — choose another subject or full test.'
+            ? mode === 'errors'
+              ? lang === 'bn'
+                ? 'আপনার ভুলের খাতা এখনো খালি — মডেল টেস্টে ভুল উত্তর দিলে এখানে রিভিশনের জন্য স্বয়ংক্রিয়ভাবে যুক্ত হবে।'
+                : 'Your Error Log is empty — wrong answers from model tests are automatically added here for revision.'
+              : mode === 'saved'
+                ? lang === 'bn'
+                  ? 'এখনো কোনো প্রশ্ন সংরক্ষিত নেই — প্রশ্নব্যাংক বা বিগত প্রশ্ন থেকে বুকমার্ক করুন।'
+                  : 'No saved questions yet — bookmark questions from the Question Bank or Previous Years.'
+                : lang === 'bn'
+                  ? 'এই বিষয়ে এখনো কোনো প্রশ্ন নেই — অন্য বিষয় বা পূর্ণাঙ্গ টেস্ট নির্বাচন করুন।'
+                  : 'No questions available for this subject yet — choose another subject or full test.'
             : lang === 'bn'
               ? 'পরীক্ষার স্ক্রিন পড়ার সুবিধার্থে ৯৫% সলিড সারফেসে (ব্লারবিহীন) চালু হবে।'
               : 'Exam view uses a 95% opaque no-blur surface for crisp readability.'}

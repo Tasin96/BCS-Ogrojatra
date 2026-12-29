@@ -116,6 +116,24 @@ export const BCS_PDF_LIBRARY: BcsPdfItem[] = [
     isPriority: true,
   },
   {
+    id: 'pdf-pyq-25-29',
+    category: 'archives',
+    titleBn: '২৫তম–২৯তম বিসিএস প্রশ্ন ও উত্তর ব্যাংক (২৫টি)',
+    titleEn: '25th–29th BCS Verified Q&A Bank (25 MCQs)',
+    descriptionBn:
+      '২৫, ২৬ বিশেষ, ২৭, ২৮ ও ২৯তম বিসিএস প্রিলিমিনারির যাচাইকৃত ২৫টি প্রশ্ন, সঠিক উত্তর ও বিস্তারিত ব্যাখ্যা।',
+    descriptionEn:
+      '25 multi-source verified Preliminary questions across 25th–29th BCS batches with answer highlights & explanations.',
+    filePath: '/pdfs/25-bcs-previous-years-25th-29th.pdf',
+    fileName: '25-bcs-previous-years-25th-29th.pdf',
+    sizeKb: 601,
+    tagBn: 'বিগত প্রশ্ন PDF',
+    tagEn: 'Past Q&A PDF',
+    sourceLabel: 'বিগত বিসিএস আর্কাইভ (যাচাইকৃত)',
+    isOfficialDoc: false,
+    isPriority: true,
+  },
+  {
     id: 'pdf-super-one-liners',
     category: 'official_exam',
     titleBn: 'লাস্ট-মিনিট রিভিশন: ৫০টি সোনালি তথ্য',

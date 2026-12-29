@@ -28,6 +28,11 @@ export const BCS_BATCHES: BcsBatchMeta[] = [
   { id: '32', labelBn: '৩২তম বিশেষ', labelEn: '32nd Special', examDateBn: '৯ মার্চ ২০১২', examDateEn: '9 Mar 2012', expectedTotal: 100 },
   { id: '31', labelBn: '৩১তম বিসিএস', labelEn: '31st BCS', examDateBn: '২৭ মে ২০১১', examDateEn: '27 May 2011', expectedTotal: 100 },
   { id: '30', labelBn: '৩০তম বিসিএস', labelEn: '30th BCS', examDateBn: '৩০ জুলাই ২০১০', examDateEn: '30 Jul 2010', expectedTotal: 100 },
+  { id: '29', labelBn: '২৯তম বিসিএস', labelEn: '29th BCS', examDateBn: '১৪ আগস্ট ২০০৯', examDateEn: '14 Aug 2009', expectedTotal: 100 },
+  { id: '28', labelBn: '২৮তম বিসিএস', labelEn: '28th BCS', examDateBn: '২৮ নভেম্বর ২০০৮', examDateEn: '28 Nov 2008', expectedTotal: 100 },
+  { id: '27', labelBn: '২৭তম বিসিএস', labelEn: '27th BCS', examDateBn: '১৮ নভেম্বর ২০০৫', examDateEn: '18 Nov 2005', expectedTotal: 100 },
+  { id: '26', labelBn: '২৬তম বিশেষ', labelEn: '26th Special', examDateBn: '৩১ ডিসেম্বর ২০০৪', examDateEn: '31 Dec 2004', expectedTotal: 100 },
+  { id: '25', labelBn: '২৫তম বিসিএস', labelEn: '25th BCS', examDateBn: '৩ সেপ্টেম্বর ২০০৪', examDateEn: '3 Sep 2004', expectedTotal: 100 },
 ];
 
 /**
