@@ -15,6 +15,14 @@ import { BCS_BATCHES, PREVIOUS_YEAR_QUESTIONS } from '../data/previousYearsSeed'
 import { EXTRA_FLASHCARDS, EXTRA_STUDY_NOTES, EXTRA_SYLLABUS_NODES, EXTRA_VOCAB } from '../data/masterLibrary';
 import { DEEP_FLASHCARDS, DEEP_STUDY_NOTES, DEEP_SYLLABUS_NODES, DEEP_VOCAB } from '../data/deepNotesLibrary';
 import { DEEP_PRACTICE_QUESTIONS } from '../data/deepPracticeQuestions';
+import {
+  MEGA_FLASHCARDS,
+  MEGA_QUESTIONS,
+  MEGA_STUDY_NOTES,
+  MEGA_VIVA_QUESTIONS,
+  MEGA_VOCAB,
+  MEGA_WRITTEN_PROMPTS,
+} from '../data/megaExpansionPack';
 import { BCS_PDF_LIBRARY, BCS_RESOURCES } from '../data/resourcesCatalog';
 import { EXAM_SUBJECTS_REFERENCE } from '../data/examCatalog';
 
@@ -83,11 +91,13 @@ describe('Content integrity & syllabus coverage', () => {
 
     expect(PREVIOUS_YEAR_QUESTIONS.length).toBeGreaterThanOrEqual(50);
     expect(coveredBatches.size).toBe(6);
-    for (const q of [...SEED_QUESTIONS, ...DEEP_PRACTICE_QUESTIONS, ...PREVIOUS_YEAR_QUESTIONS]) {
+    for (const q of [...SEED_QUESTIONS, ...DEEP_PRACTICE_QUESTIONS, ...MEGA_QUESTIONS, ...PREVIOUS_YEAR_QUESTIONS]) {
       expect(allIds.has(q.id), `Duplicate id: ${q.id}`).toBe(false);
       allIds.add(q.id);
     }
-    expect(SEED_QUESTIONS.length + DEEP_PRACTICE_QUESTIONS.length + PREVIOUS_YEAR_QUESTIONS.length).toBeGreaterThanOrEqual(100);
+    expect(
+      SEED_QUESTIONS.length + DEEP_PRACTICE_QUESTIONS.length + MEGA_QUESTIONS.length + PREVIOUS_YEAR_QUESTIONS.length,
+    ).toBeGreaterThanOrEqual(143);
 
     for (const q of PREVIOUS_YEAR_QUESTIONS) {
       expect(q.questionType).toBe('previous_year');
@@ -104,22 +114,24 @@ describe('Content integrity & syllabus coverage', () => {
     }
   });
 
-  it('validates master and deep libraries cover all 10 subjects with expanded notes, syllabus, flashcards, and vocab', () => {
-    const allNotes = [...SEED_STUDY_NOTES, ...EXTRA_STUDY_NOTES, ...DEEP_STUDY_NOTES];
+  it('validates master, deep, and mega libraries cover all 10 subjects cleanly', () => {
+    const allNotes = [...SEED_STUDY_NOTES, ...EXTRA_STUDY_NOTES, ...DEEP_STUDY_NOTES, ...MEGA_STUDY_NOTES];
     const noteSubjects = new Set(allNotes.map((n) => n.subjectId));
     expect(noteSubjects.size).toBe(10);
-    expect(allNotes.length).toBeGreaterThanOrEqual(22);
+    expect(allNotes.length).toBeGreaterThanOrEqual(24);
 
     const syllabusSubtopics = [...SEED_SYLLABUS_NODES, ...EXTRA_SYLLABUS_NODES, ...DEEP_SYLLABUS_NODES].filter(
       (n) => n.level === 'subtopic',
     );
     expect(syllabusSubtopics.length).toBeGreaterThanOrEqual(49);
-    expect([...SEED_FLASHCARDS, ...EXTRA_FLASHCARDS, ...DEEP_FLASHCARDS].length).toBeGreaterThanOrEqual(35);
-    expect([...SEED_VOCAB, ...EXTRA_VOCAB, ...DEEP_VOCAB].length).toBeGreaterThanOrEqual(40);
+    expect([...SEED_FLASHCARDS, ...EXTRA_FLASHCARDS, ...DEEP_FLASHCARDS, ...MEGA_FLASHCARDS].length).toBeGreaterThanOrEqual(55);
+    expect([...SEED_VOCAB, ...EXTRA_VOCAB, ...DEEP_VOCAB, ...MEGA_VOCAB].length).toBeGreaterThanOrEqual(60);
+    expect([...SEED_WRITTEN_PROMPTS, ...MEGA_WRITTEN_PROMPTS].length).toBe(12);
+    expect([...SEED_VIVA_QUESTIONS, ...MEGA_VIVA_QUESTIONS].length).toBe(16);
   });
 
   it('validates all curated BCS PDF library entries and resource links', () => {
-    expect(BCS_PDF_LIBRARY.length).toBeGreaterThanOrEqual(13);
+    expect(BCS_PDF_LIBRARY.length).toBeGreaterThanOrEqual(16);
     const pdfIds = new Set<string>();
     const pdfPaths = new Set<string>();
     for (const pdf of BCS_PDF_LIBRARY) {
@@ -142,9 +154,11 @@ describe('Content integrity & syllabus coverage', () => {
     for (const item of [
       ...PREVIOUS_YEAR_QUESTIONS,
       ...DEEP_PRACTICE_QUESTIONS,
+      ...MEGA_QUESTIONS,
       ...SEED_STUDY_NOTES,
       ...EXTRA_STUDY_NOTES,
       ...DEEP_STUDY_NOTES,
+      ...MEGA_STUDY_NOTES,
       ...SEED_SYLLABUS_NODES,
       ...EXTRA_SYLLABUS_NODES,
       ...DEEP_SYLLABUS_NODES,

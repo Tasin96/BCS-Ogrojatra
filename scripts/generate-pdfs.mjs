@@ -37,6 +37,14 @@ import {
   DEEP_VOCAB,
 } from '../src/data/deepNotesLibrary.ts';
 import { DEEP_PRACTICE_QUESTIONS } from '../src/data/deepPracticeQuestions.ts';
+import {
+  MEGA_FLASHCARDS,
+  MEGA_QUESTIONS,
+  MEGA_STUDY_NOTES,
+  MEGA_VIVA_QUESTIONS,
+  MEGA_VOCAB,
+  MEGA_WRITTEN_PROMPTS,
+} from '../src/data/megaExpansionPack.ts';
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, 'public', 'pdfs');
@@ -190,10 +198,12 @@ const subjectById = new Map(EXAM_SUBJECTS_REFERENCE.map((s) => [s.id, s]));
 const prelimSubjects = EXAM_SUBJECTS_REFERENCE.filter((s) => s.stageId === 'preliminary');
 const writtenSubjects = EXAM_SUBJECTS_REFERENCE.filter((s) => s.stageId === 'written_general');
 const allSyllabus = [...SEED_SYLLABUS_NODES, ...EXTRA_SYLLABUS_NODES, ...DEEP_SYLLABUS_NODES];
-const allNotes = [...SEED_STUDY_NOTES, ...EXTRA_STUDY_NOTES, ...DEEP_STUDY_NOTES];
-const allPracticeQuestions = [...SEED_QUESTIONS, ...DEEP_PRACTICE_QUESTIONS];
-const allFlashcards = [...SEED_FLASHCARDS, ...EXTRA_FLASHCARDS, ...DEEP_FLASHCARDS];
-const allVocab = [...SEED_VOCAB, ...EXTRA_VOCAB, ...DEEP_VOCAB];
+const allNotes = [...SEED_STUDY_NOTES, ...EXTRA_STUDY_NOTES, ...DEEP_STUDY_NOTES, ...MEGA_STUDY_NOTES];
+const allPracticeQuestions = [...SEED_QUESTIONS, ...DEEP_PRACTICE_QUESTIONS, ...MEGA_QUESTIONS];
+const allWritten = [...SEED_WRITTEN_PROMPTS, ...MEGA_WRITTEN_PROMPTS];
+const allViva = [...SEED_VIVA_QUESTIONS, ...MEGA_VIVA_QUESTIONS];
+const allFlashcards = [...SEED_FLASHCARDS, ...EXTRA_FLASHCARDS, ...DEEP_FLASHCARDS, ...MEGA_FLASHCARDS];
+const allVocab = [...SEED_VOCAB, ...EXTRA_VOCAB, ...DEEP_VOCAB, ...MEGA_VOCAB];
 
 function wrapDoc(titleBn, subtitleBn, badgeBn, bodyHtml, sourceNote) {
   return `<!doctype html>
@@ -469,7 +479,7 @@ function renderPdf(filename, html) {
     '05-bcs-vocabulary-flashcards.pdf',
     wrapDoc(
       'বিসিএস ফ্ল্যাশকার্ড ও দ্বিভাষিক ভোকাবুলারি প্যাক',
-      'দ্রুত রিভিশনের জন্য ৩৫টি উচ্চ-ফলনশীল ফ্ল্যাশকার্ড এবং ৪০টি ইংরেজি ও বাংলা শব্দভান্ডার, শুদ্ধ বানান ও বাগধারা',
+      'দ্রুত রিভিশনের জন্য ৫৫টি উচ্চ-ফলনশীল ফ্ল্যাশকার্ড এবং ৬০টি ইংরেজি ও বাংলা শব্দভান্ডার, শুদ্ধ বানান ও বাগধারা',
       'রিভিশন প্যাক PDF',
       `<h2>১. গুরুত্বপূর্ণ ফ্ল্যাশকার্ড (${bn(allFlashcards.length)}টি)</h2>
        <table><tr><th>#</th><th>বিষয়</th><th>প্রশ্ন / সংকেত</th><th>উত্তর</th></tr>${fcRows}</table>
@@ -489,7 +499,7 @@ function renderPdf(filename, html) {
       <tr><td><strong>মোট</strong></td><td><strong>৯০০</strong></td></tr>
     </table>`;
 
-  const promptsHtml = SEED_WRITTEN_PROMPTS.map(
+  const promptsHtml = allWritten.map(
     (p, idx) => `<div class="card">
       <div><span class="badge">${bn(idx + 1)}</span><span class="badge soft">${esc(p.categoryBn)}</span><span class="badge ok">${bn(p.marks)} নম্বর</span></div>
       <h3>${esc(p.promptBn)}</h3>
@@ -516,7 +526,7 @@ function renderPdf(filename, html) {
 
 // 7. Viva Voce & Cadre Preparation Guide
 {
-  const vivaHtml = SEED_VIVA_QUESTIONS.map(
+  const vivaHtml = allViva.map(
     (v, i) => `<div class="card">
       <span class="badge">${bn(i + 1)}</span><span class="badge soft">${esc(v.cadreBn)}</span>
       <h3>${esc(v.questionBn)}</h3>
@@ -630,4 +640,22 @@ renderNotesPack(
   'সন্ধি, কারক, সমাস, বানান, বাংলা সাহিত্যের যুগবিভাগ, English Literature Eras, Grammar Rules & Idioms',
   'ভাষা ও সাহিত্য PDF',
   ['note-bn-sandhi', 'note-bn-lit-eras', 'note-bn-grammar-core', 'note-en-literature-eras', 'note-en-grammar-rules'],
+);
+
+// 13. Bangla One-Word Substitutions, Idioms & Antonyms
+renderNotesPack(
+  '13-bcs-bangla-ek-kothay-bagdhara.pdf',
+  'বাংলা এক কথায় প্রকাশ, বাগধারা ও বিপরীতার্থক শব্দ',
+  'বিসিএস প্রিলিমিনারি ও লিখিত বাংলার সর্বাধিক পরীক্ষিত এক কথায় প্রকাশ, বাগধারা ও বানান শিট',
+  'বাংলা ব্যাকরণ PDF',
+  ['note-bn-ek-kothay-bagdhara', 'note-bn-grammar-core'],
+);
+
+// 14. English Synonyms, Antonyms, Literary Devices & Famous Quotes
+renderNotesPack(
+  '14-bcs-english-synonyms-literature-quotes.pdf',
+  'English Synonyms, Literary Terms & Famous Quotes',
+  'Shakespeare, Romantic Poets, Literary Devices, High-Yield Synonyms, Antonyms & Prepositions',
+  'English Prep PDF',
+  ['note-en-synonyms-quotes', 'note-en-literature-eras', 'note-en-grammar-rules'],
 );

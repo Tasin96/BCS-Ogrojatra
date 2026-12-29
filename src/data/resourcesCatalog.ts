@@ -96,15 +96,15 @@ export const BCS_PDF_LIBRARY: BcsPdfItem[] = [
   {
     id: 'pdf-notes',
     category: 'textbooks',
-    titleBn: 'প্রিলিমিনারি ১০ বিষয়ের ২২ অধ্যায় মাস্টার নোটস',
-    titleEn: 'All 10 Subjects Master Notes (22 Chapters)',
+    titleBn: 'প্রিলিমিনারি ১০ বিষয়ের ২৪ অধ্যায় মাস্টার নোটস',
+    titleEn: 'All 10 Subjects Master Notes (24 Chapters)',
     descriptionBn:
-      'বাংলা সাহিত্য-ব্যাকরণ, ইংরেজি গ্রামার-সাহিত্য, সংবিধান, ১৯৫২–৭১ ইতিহাস, জাতিসংঘ, গণিত, বিজ্ঞান, আইসিটি, মানসিক দক্ষতা, সুশাসন ও ভূগোল।',
+      'বাংলা সাহিত্য-ব্যাকরণ-বাগধারা, ইংরেজি গ্রামার-সাহিত্য-উদ্ধৃতি, সংবিধান, ১৯৫২–৭১ ইতিহাস, জাতিসংঘ, গণিত, বিজ্ঞান, আইসিটি, মানসিক দক্ষতা, সুশাসন ও ভূগোল।',
     descriptionEn:
-      '22 comprehensive original revision chapters covering all 10 Preliminary subjects.',
+      '24 comprehensive original revision chapters covering all 10 Preliminary subjects.',
     filePath: '/pdfs/03-bcs-master-notes-10-subjects.pdf',
     fileName: '03-bcs-master-notes-10-subjects.pdf',
-    sizeKb: 300,
+    sizeKb: 323,
     tagBn: 'মাস্টার নোটস PDF',
     tagEn: 'Master Notes PDF',
     sourceLabel: 'বিসিএস অগ্রযাত্রা (NCTB ও bdlaws ভিত্তিক)',
@@ -147,15 +147,15 @@ export const BCS_PDF_LIBRARY: BcsPdfItem[] = [
   {
     id: 'pdf-vocab',
     category: 'textbooks',
-    titleBn: 'ফ্ল্যাশকার্ড (৩৫) ও ভোকাবুলারি প্যাক (৪০)',
-    titleEn: 'Flashcards (35) & Bilingual Vocabulary (40)',
+    titleBn: 'ফ্ল্যাশকার্ড (৫৫) ও ভোকাবুলারি প্যাক (৬০)',
+    titleEn: 'Flashcards (55) & Bilingual Vocabulary (60)',
     descriptionBn:
-      'দ্রুত রিভিশনের জন্য ৩৫টি উচ্চ-ফলনশীল ফ্ল্যাশকার্ড এবং ৪০টি ইংরেজি ও বাংলা শব্দভান্ডার, শুদ্ধ বানান ও বাগধারা।',
+      'দ্রুত রিভিশনের জন্য ৫৫টি উচ্চ-ফলনশীল ফ্ল্যাশকার্ড এবং ৬০টি ইংরেজি ও বাংলা শব্দভান্ডার, শুদ্ধ বানান ও বাগধারা।',
     descriptionEn:
-      '35 high-yield flashcards paired with 40 English/Bangla vocabulary, spelling & idiom entries.',
+      '55 high-yield flashcards paired with 60 English/Bangla vocabulary, spelling & idiom entries.',
     filePath: '/pdfs/05-bcs-vocabulary-flashcards.pdf',
     fileName: '05-bcs-vocabulary-flashcards.pdf',
-    sizeKb: 277,
+    sizeKb: 388,
     tagBn: 'রিভিশন প্যাক PDF',
     tagEn: 'Revision Pack PDF',
     sourceLabel: 'বিসিএস অগ্রযাত্রা মৌলিক সংকলন',
@@ -164,15 +164,15 @@ export const BCS_PDF_LIBRARY: BcsPdfItem[] = [
   {
     id: 'pdf-written',
     category: 'official_exam',
-    titleBn: 'লিখিত পরীক্ষা (৯০০ নম্বর) ও রুব্রিক গাইড',
-    titleEn: 'Written Exam (900 Marks) & Rubric Guide',
+    titleBn: 'লিখিত পরীক্ষা (৯০০ নম্বর) ১২ প্রশ্ন ও রুব্রিক',
+    titleEn: 'Written Exam (900 Marks) 12 Prompts & Rubrics',
     descriptionBn:
-      '৬টি সাধারণ ক্যাডার লিখিত পেপারের নম্বর বণ্টন, মৌলিক অনুশীলন প্রশ্ন, মডেল উত্তর কাঠামো ও স্ব-মূল্যায়ন রুব্রিক।',
+      '৬টি সাধারণ ক্যাডার লিখিত পেপারের নম্বর বণ্টন, প্রতি পেপারে ২টি করে ১২টি প্রশ্ন, মডেল উত্তর ও স্ব-মূল্যায়ন রুব্রিক।',
     descriptionEn:
-      '6 Written paper marks breakdown, practice prompts, model answer outlines, and self-grading rubrics.',
+      '6 Written paper marks breakdown, 12 practice prompts (2 per paper), model outlines & grading rubrics.',
     filePath: '/pdfs/06-bcs-written-900-rubric.pdf',
     fileName: '06-bcs-written-900-rubric.pdf',
-    sizeKb: 140,
+    sizeKb: 213,
     tagBn: 'লিখিত গাইড PDF',
     tagEn: 'Written Guide PDF',
     sourceLabel: 'বিসিএস অগ্রযাত্রা মৌলিক লিখিত অনুশীলন',
@@ -181,15 +181,15 @@ export const BCS_PDF_LIBRARY: BcsPdfItem[] = [
   {
     id: 'pdf-viva',
     category: 'official_exam',
-    titleBn: 'ভাইভা (১০০ নম্বর) ও ক্যাডার প্রস্তুতি গাইড',
-    titleEn: 'Viva Voce (100 Marks) & Cadre Guide',
+    titleBn: 'ভাইভা (১০০ নম্বর) ১৬ প্রশ্ন ও ক্যাডার গাইড',
+    titleEn: 'Viva Voce (100 Marks) 16 Qs & Cadre Guide',
     descriptionBn:
-      '৮টি ক্যাডার বিভাগ (সাধারণ, প্রশাসন, পররাষ্ট্র, পুলিশ, কর, শুল্ক, নিরীক্ষা, শিক্ষা) ও ইন্টারভিউ চেকলিস্ট।',
+      '৮টি ক্যাডার বিভাগে ২টি করে মোট ১৬টি ভাইভা প্রশ্নোত্তর নির্দেশনা (সাধারণ, প্রশাসন, পররাষ্ট্র, পুলিশ, কর, শুল্ক, নিরীক্ষা, শিক্ষা) ও চেকলিস্ট।',
     descriptionEn:
-      'Guidance across 8 cadre categories plus final interview preparation checklist.',
+      '16 Viva guidance prompts across 8 cadre categories plus final interview checklist.',
     filePath: '/pdfs/07-bcs-viva-cadre-guide.pdf',
     fileName: '07-bcs-viva-cadre-guide.pdf',
-    sizeKb: 98,
+    sizeKb: 138,
     tagBn: 'ভাইভা গাইড PDF',
     tagEn: 'Viva Guide PDF',
     sourceLabel: 'বিসিএস অগ্রযাত্রা ভাইভা নির্দেশনা',
@@ -198,15 +198,15 @@ export const BCS_PDF_LIBRARY: BcsPdfItem[] = [
   {
     id: 'pdf-mcq',
     category: 'archives',
-    titleBn: 'বিষয়ভিত্তিক অনুশীলন MCQ ওয়ার্কবুক (৪৯টি)',
-    titleEn: 'Subject-Wise Practice MCQ Workbook (49)',
+    titleBn: 'বিষয়ভিত্তিক অনুশীলন MCQ ওয়ার্কবুক (৮৯টি)',
+    titleEn: 'Subject-Wise Practice MCQ Workbook (89)',
     descriptionBn:
-      '১০টি বিষয়ের ৪৯টি মৌলিক ও যাচাইকৃত অনুশীলন MCQ প্রশ্নপত্র এবং শেষে পূর্ণাঙ্গ উত্তরমালা ও ব্যাখ্যা।',
+      '১০টি বিষয়ের ৮৯টি মৌলিক ও যাচাইকৃত অনুশীলন MCQ প্রশ্নপত্র এবং শেষে পূর্ণাঙ্গ উত্তরমালা ও ব্যাখ্যা।',
     descriptionEn:
-      '49 original conceptual & verified-fact MCQs across all 10 Preliminary subjects with full answer key.',
+      '89 original conceptual & verified-fact MCQs across all 10 Preliminary subjects with full answer key.',
     filePath: '/pdfs/08-bcs-practice-mcq-workbook.pdf',
     fileName: '08-bcs-practice-mcq-workbook.pdf',
-    sizeKb: 477,
+    sizeKb: 802,
     tagBn: 'ওয়ার্কবুক PDF',
     tagEn: 'Workbook PDF',
     sourceLabel: 'বিসিএস অগ্রযাত্রা মৌলিক অনুশীলন',
@@ -278,6 +278,40 @@ export const BCS_PDF_LIBRARY: BcsPdfItem[] = [
     tagBn: 'ভাষা ও সাহিত্য PDF',
     tagEn: 'Literature PDF',
     sourceLabel: 'বিসিএস অগ্রযাত্রা (NCTB ভিত্তিক)',
+    isOfficialDoc: false,
+  },
+  {
+    id: 'pdf-bn-ek-kothay',
+    category: 'textbooks',
+    titleBn: 'বাংলা এক কথায় প্রকাশ, বাগধারা ও বিপরীত শব্দ',
+    titleEn: 'Bangla One-Word Substitutions & Idioms',
+    descriptionBn:
+      'বিসিএস প্রিলিমিনারি ও লিখিত বাংলায় বারবার আসা এক কথায় প্রকাশ, বাগধারা, বিপরীতার্থক শব্দ ও বানান শুদ্ধির সংকলন।',
+    descriptionEn:
+      'High-yield Bangla one-word substitutions, idioms, antonyms & spelling rules.',
+    filePath: '/pdfs/13-bcs-bangla-ek-kothay-bagdhara.pdf',
+    fileName: '13-bcs-bangla-ek-kothay-bagdhara.pdf',
+    sizeKb: 80,
+    tagBn: 'বাংলা ব্যাকরণ PDF',
+    tagEn: 'Bangla PDF',
+    sourceLabel: 'বিসিএস অগ্রযাত্রা (NCTB ব্যাকরণ ভিত্তিক)',
+    isOfficialDoc: false,
+  },
+  {
+    id: 'pdf-en-quotes',
+    category: 'textbooks',
+    titleBn: 'English Synonyms, Literary Terms & Classic Quotes',
+    titleEn: 'English Synonyms, Literary Terms & Quotes',
+    descriptionBn:
+      'Shakespeare, Romantic কবিদের উদ্ধৃতি, সাহিত্য অলংকার (Simile/Metaphor/Irony), Synonyms ও Prepositions।',
+    descriptionEn:
+      'Classic English literature quotes, literary devices, high-yield synonyms/antonyms & grammar.',
+    filePath: '/pdfs/14-bcs-english-synonyms-literature-quotes.pdf',
+    fileName: '14-bcs-english-synonyms-literature-quotes.pdf',
+    sizeKb: 89,
+    tagBn: 'English PDF',
+    tagEn: 'English PDF',
+    sourceLabel: 'বিসিএস অগ্রযাত্রা মৌলিক ইংরেজি নোট',
     isOfficialDoc: false,
   },
   {
@@ -527,6 +561,21 @@ export const BCS_RESOURCES: BcsResourceItem[] = [
     url: 'https://sattacademy.com',
     typeBn: 'প্রশ্ন আর্কাইভ',
     typeEn: 'Question Archive',
+    isOfficial: false,
+  },
+  {
+    id: 'res-uttoron',
+    category: 'archives',
+    titleBn: 'উত্তরণ (Uttoron) — অফিশিয়াল ওয়েবসাইট ও কোর্স',
+    titleEn: 'Uttoron Academy — Official Website & Courses',
+    descriptionBn:
+      'কপিরাইট সুরক্ষার কারণে উত্তরণের বই/PDF এখানে হোস্ট করা হয় না। বৈধ বই বা কোর্সের জন্য তাদের অফিশিয়াল পোর্টালে যান (নিজের কেনা PDF অ্যাপের "নিজস্ব PDF খুলুন" দিয়ে ব্যক্তিগতভাবে পড়তে পারবেন)।',
+    descriptionEn:
+      'Copyrighted Uttoron books/PDFs are not mirrored here. Visit their official portal for licensed materials, or open your personally owned PDFs privately in Notes & PDF.',
+    domain: 'uttoron.academy',
+    url: 'https://uttoron.academy/',
+    typeBn: 'অফিশিয়াল একাডেমি',
+    typeEn: 'Official Academy',
     isOfficial: false,
   },
   {
