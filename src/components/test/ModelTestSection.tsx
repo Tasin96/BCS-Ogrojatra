@@ -48,7 +48,8 @@ export function ModelTestSection() {
   const negativeMark = prelimStage.negativeMarkPerWrong;
 
   const [mode, setMode] = useState<'full' | 'subject' | 'previous_year' | 'saved' | 'errors'>('full');
-  const [questionLimit, setQuestionLimit] = useState<5 | 10 | 20 | 0>(10);
+  const [questionLimit, setQuestionLimit] = useState<10 | 20 | 50 | 100 | 0>(10);
+  const [resultFilter, setResultFilter] = useState<'all' | 'wrong' | 'skipped'>('all');
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>(prelimSubjects[0]?.id ?? '');
   const [phase, setPhase] = useState<Phase>('setup');
   const [activeQuestions, setActiveQuestions] = useState<QuestionItem[]>([]);
@@ -266,6 +267,7 @@ export function ModelTestSection() {
     setTotalSeconds(duration);
     setSecondsLeft(duration);
     setLastResult(null);
+    setResultFilter('all');
     setPhase('running');
   }
 
@@ -478,6 +480,34 @@ export function ModelTestSection() {
       return b.skipped === b.total || acc < 60;
     });
     const labels = lang === 'bn' ? OPTION_BN : OPTION_EN;
+    const readiness =
+      pct >= 65
+        ? {
+            label: lang === 'bn' ? 'প্রস্তুতি: নিরাপদ অঞ্চল (৬৫%+)' : 'Readiness: Safe Zone (65%+)',
+            cls: 'border-success/40 bg-success-bg/90 text-success',
+          }
+        : pct >= 50
+          ? {
+              label:
+                lang === 'bn'
+                  ? 'প্রস্তুতি: প্রতিযোগিতামূলক — ভুল কমিয়ে ৬৫%+ এ তুলুন'
+                  : 'Readiness: Competitive — aim for 65%+',
+              cls: 'border-warning/40 bg-warning-bg/90 text-warning',
+            }
+          : {
+              label:
+                lang === 'bn'
+                  ? 'প্রস্তুতি: আরও অনুশীলন ও রিভিশন প্রয়োজন'
+                  : 'Readiness: Focus on revision & error log',
+              cls: 'border-danger/40 bg-danger-bg/90 text-danger',
+            };
+    const filteredReview = activeQuestions
+      .map((q, idx) => ({ q, idx, picked: answers[q.id] }))
+      .filter(({ q, picked }) => {
+        if (resultFilter === 'wrong') return picked !== undefined && picked !== q.correctOptionIndex;
+        if (resultFilter === 'skipped') return picked === undefined;
+        return true;
+      });
 
     return (
       <div className="space-y-5">
@@ -506,6 +536,9 @@ export function ModelTestSection() {
             <span>✕ {lang === 'bn' ? 'ভুল' : 'Wrong'}: {formatNumber(lastResult.wrongCount, lang)} (−{formatNumber(Number((lastResult.wrongCount * negativeMark).toFixed(2)), lang)})</span>
             <span>○ {lang === 'bn' ? 'বাদ' : 'Skipped'}: {formatNumber(lastResult.skippedCount, lang)}</span>
             <span>{lang === 'bn' ? 'নির্ভুলতা' : 'Accuracy'}: {formatPercent(accuracy, lang)}</span>
+          </div>
+          <div className={cn('inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold', readiness.cls)}>
+            {readiness.label}
           </div>
         </GlassCard>
 
@@ -551,44 +584,77 @@ export function ModelTestSection() {
         ) : null}
 
         <div className="space-y-3">
-          <h3 className="text-lg font-bold text-heading">
-            {lang === 'bn' ? 'বিস্তারিত উত্তর ও ব্যাখ্যা পর্যালোচনা' : 'Answer Review & Explanations'}
-          </h3>
-          {activeQuestions.map((q, idx) => {
-            const picked = answers[q.id];
-            const isCorrect = picked === q.correctOptionIndex;
-            return (
-              <GlassCard key={q.id} variant="reading" padding="sm" className="space-y-2">
-                <div className="flex items-start gap-2">
-                  {picked === undefined ? (
-                    <Badge variant="neutral">{lang === 'bn' ? 'বাদ' : 'Skipped'}</Badge>
-                  ) : isCorrect ? (
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" />
-                  ) : (
-                    <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-danger" />
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-lg font-bold text-heading">
+              {lang === 'bn' ? 'বিস্তারিত উত্তর ও ব্যাখ্যা পর্যালোচনা' : 'Answer Review & Explanations'}
+            </h3>
+            <div className="flex flex-wrap gap-1.5">
+              {(
+                [
+                  { id: 'all', label: lang === 'bn' ? 'সব' : 'All', count: activeQuestions.length },
+                  { id: 'wrong', label: lang === 'bn' ? 'কেবল ভুল' : 'Wrong Only', count: lastResult.wrongCount },
+                  { id: 'skipped', label: lang === 'bn' ? 'বাদ দেওয়া' : 'Skipped', count: lastResult.skippedCount },
+                ] as const
+              ).map((pill) => (
+                <button
+                  key={pill.id}
+                  type="button"
+                  aria-pressed={resultFilter === pill.id}
+                  onClick={() => setResultFilter(pill.id)}
+                  className={cn(
+                    'cursor-pointer rounded-full px-3 py-1 text-xs font-semibold transition-all',
+                    resultFilter === pill.id ? 'glass-btn-primary border-white/25' : 'glass-btn-secondary',
                   )}
-                  <p className="text-sm font-bold text-ink">
-                    {formatNumber(idx + 1, lang)}. {lang === 'bn' ? q.promptBn : q.promptEn}
+                >
+                  <span className="relative z-10">
+                    {pill.label} ({formatNumber(pill.count, lang)})
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+          {filteredReview.length === 0 ? (
+            <GlassCard variant="reading" padding="sm">
+              <p className="text-sm text-ink-muted">
+                {lang === 'bn' ? 'এই ফিল্টারে কোনো প্রশ্ন নেই — দারুণ!' : 'No questions match this filter — nice work!'}
+              </p>
+            </GlassCard>
+          ) : (
+            filteredReview.map(({ q, idx, picked }) => {
+              const isCorrect = picked === q.correctOptionIndex;
+              return (
+                <GlassCard key={q.id} variant="reading" padding="sm" className="space-y-2">
+                  <div className="flex items-start gap-2">
+                    {picked === undefined ? (
+                      <Badge variant="neutral">{lang === 'bn' ? 'বাদ' : 'Skipped'}</Badge>
+                    ) : isCorrect ? (
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" />
+                    ) : (
+                      <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-danger" />
+                    )}
+                    <p className="text-sm font-bold text-ink">
+                      {formatNumber(idx + 1, lang)}. {lang === 'bn' ? q.promptBn : q.promptEn}
+                    </p>
+                  </div>
+                  <p className="text-xs text-ink-muted">
+                    {lang === 'bn' ? 'সঠিক উত্তর' : 'Correct'}:{' '}
+                    <strong className="text-success">
+                      {labels[q.correctOptionIndex]}) {lang === 'bn' ? q.options[q.correctOptionIndex].bn : q.options[q.correctOptionIndex].en}
+                    </strong>
+                    {picked !== undefined && !isCorrect ? (
+                      <>
+                        {' '}• {lang === 'bn' ? 'আপনার উত্তর' : 'Yours'}:{' '}
+                        <strong className="text-danger">{labels[picked]}</strong>
+                      </>
+                    ) : null}
                   </p>
-                </div>
-                <p className="text-xs text-ink-muted">
-                  {lang === 'bn' ? 'সঠিক উত্তর' : 'Correct'}:{' '}
-                  <strong className="text-success">
-                    {labels[q.correctOptionIndex]}) {lang === 'bn' ? q.options[q.correctOptionIndex].bn : q.options[q.correctOptionIndex].en}
-                  </strong>
-                  {picked !== undefined && !isCorrect ? (
-                    <>
-                      {' '}• {lang === 'bn' ? 'আপনার উত্তর' : 'Yours'}:{' '}
-                      <strong className="text-danger">{labels[picked]}</strong>
-                    </>
-                  ) : null}
-                </p>
-                <p className="text-xs text-ink">
-                  {lang === 'bn' ? q.explanationBn : q.explanationEn}
-                </p>
-              </GlassCard>
-            );
-          })}
+                  <p className="text-xs text-ink">
+                    {lang === 'bn' ? q.explanationBn : q.explanationEn}
+                  </p>
+                </GlassCard>
+              );
+            })
+          )}
         </div>
       </div>
     );
@@ -639,7 +705,7 @@ export function ModelTestSection() {
             {lang === 'bn' ? 'বিগত বছরের প্রশ্ন' : 'Previous Years'}
           </p>
           <p className="mt-1 text-xs opacity-85">
-            {lang === 'bn' ? '৪০তম–৪৬তম যাচাইকৃত' : 'Verified 40th–46th'}
+            {lang === 'bn' ? '৩৫তম–৪৬তম যাচাইকৃত (১১ ব্যাচ)' : 'Verified 35th–46th (11 batches)'}
           </p>
         </button>
 
@@ -698,7 +764,7 @@ export function ModelTestSection() {
         <span className="text-xs font-semibold text-ink-muted">
           {lang === 'bn' ? 'প্রশ্ন সংখ্যা:' : 'Questions:'}
         </span>
-        {([5, 10, 20, 0] as const).map((cnt) => (
+        {([10, 20, 50, 100, 0] as const).map((cnt) => (
           <button
             key={cnt}
             type="button"

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpenCheck, ClipboardCheck, History, Layers } from 'lucide-react';
+import { ArrowRight, BookOpenCheck, BookX, ClipboardCheck, History, Layers } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { usePlatformData } from '../../data/platformStore';
 import { formatNumber, formatPercent } from '../../lib/format';
@@ -9,7 +9,8 @@ import { Badge } from '../ui/Badge';
 
 export function NextStudyCard() {
   const { lang } = useLanguage();
-  const { subjects, syllabusNodes, completedSyllabusIds, questions, flashcards } = usePlatformData();
+  const { subjects, syllabusNodes, completedSyllabusIds, questions, flashcards, wrongQuestionIds } =
+    usePlatformData();
 
   const { nextSubtopic, nextSubjectName, overallPct } = useMemo(() => {
     const done = new Set(completedSyllabusIds);
@@ -32,6 +33,10 @@ export function NextStudyCard() {
     () => questions.filter((q) => q.questionType === 'previous_year').length,
     [questions],
   );
+  const dueCardsCount = useMemo(() => {
+    const now = Date.now();
+    return flashcards.filter((fc) => Date.parse(fc.nextReviewAt) <= now).length;
+  }, [flashcards]);
 
   return (
     <GlassCard className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -105,8 +110,19 @@ export function NextStudyCard() {
           className="glass-btn-secondary inline-flex min-h-9 items-center gap-1.5 px-3.5 text-xs font-semibold transition-all hover:-translate-y-0.5 active:scale-[0.97]"
         >
           <Layers className="h-3.5 w-3.5 text-[#A65F70]" aria-hidden="true" />
-          {formatNumber(flashcards.length, lang)} {lang === 'bn' ? 'ফ্ল্যাশকার্ড' : 'Cards'}
+          {dueCardsCount > 0
+            ? `${formatNumber(dueCardsCount, lang)} ${lang === 'bn' ? 'রিভিশন বাকি' : 'Due Cards'}`
+            : `${formatNumber(flashcards.length, lang)} ${lang === 'bn' ? 'ফ্ল্যাশকার্ড' : 'Cards'}`}
         </Link>
+        {wrongQuestionIds.length > 0 ? (
+          <Link
+            to="/progress#error-log"
+            className="glass-btn-secondary inline-flex min-h-9 items-center gap-1.5 border-danger/35 px-3.5 text-xs font-semibold text-danger transition-all hover:-translate-y-0.5 active:scale-[0.97]"
+          >
+            <BookX className="h-3.5 w-3.5" aria-hidden="true" />
+            {formatNumber(wrongQuestionIds.length, lang)} {lang === 'bn' ? 'ভুলের খাতা' : 'Error Log'}
+          </Link>
+        ) : null}
       </div>
     </GlassCard>
   );
