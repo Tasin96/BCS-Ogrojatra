@@ -1,0 +1,163 @@
+import { useEffect, useState } from 'react';
+import { Pause, Play, RotateCcw, Timer } from 'lucide-react';
+import { useLanguage } from '../../i18n/LanguageContext';
+import { formatNumber, toBanglaDigits } from '../../lib/format';
+import { cn } from '../../lib/cn';
+import { GlassCard } from '../ui/GlassCard';
+import { GlassButton } from '../ui/GlassButton';
+import { Badge } from '../ui/Badge';
+import { useToast } from '../ui/Toast';
+
+const SESSION_COUNT_KEY = 'bcs_ogrojatra_pomodoro_count';
+
+function readSessions(): number {
+  try {
+    return Number(localStorage.getItem(SESSION_COUNT_KEY) ?? 0) || 0;
+  } catch {
+    return 0;
+  }
+}
+
+export function StudyTimerWidget() {
+  const { lang } = useLanguage();
+  const { showToast } = useToast();
+
+  const [presetMinutes, setPresetMinutes] = useState<25 | 50 | 5>(25);
+  const [secondsLeft, setSecondsLeft] = useState(25 * 60);
+  const [running, setRunning] = useState(false);
+  const [sessions, setSessions] = useState<number>(readSessions);
+
+  const totalSeconds = presetMinutes * 60;
+  const progress = totalSeconds > 0 ? (totalSeconds - secondsLeft) / totalSeconds : 0;
+  const radius = 58;
+  const circumference = 2 * Math.PI * radius;
+  const strokeDashoffset = circumference * (1 - progress);
+
+  useEffect(() => {
+    if (!running) return;
+    if (secondsLeft <= 0) {
+      setRunning(false);
+      if (presetMinutes >= 25) {
+        setSessions((prev) => {
+          const next = prev + 1;
+          try {
+            localStorage.setItem(SESSION_COUNT_KEY, String(next));
+          } catch {
+            // ignore
+          }
+          return next;
+        });
+      }
+      showToast(
+        lang === 'bn'
+          ? 'ফোকাস সেশন সম্পন্ন হয়েছে! একটু বিরতি নিন।'
+          : 'Focus session complete! Take a short break.',
+        'success',
+      );
+      return;
+    }
+    const id = window.setTimeout(() => setSecondsLeft((s) => s - 1), 1000);
+    return () => window.clearTimeout(id);
+  }, [running, secondsLeft, presetMinutes, lang, showToast]);
+
+  function applyPreset(mins: 25 | 50 | 5) {
+    setRunning(false);
+    setPresetMinutes(mins);
+    setSecondsLeft(mins * 60);
+  }
+
+  const mins = Math.floor(secondsLeft / 60);
+  const secs = secondsLeft % 60;
+  const asciiClock = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  const clockLabel = lang === 'bn' ? toBanglaDigits(asciiClock) : asciiClock;
+
+  return (
+    <GlassCard variant="reading" padding="lg" className="flex flex-col items-center gap-5 text-center">
+      <div className="flex w-full flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2 text-heading">
+          <Timer className="h-5 w-5 text-[#A65F70]" aria-hidden="true" />
+          <h2 className="text-lg font-bold">
+            {lang === 'bn' ? 'ডিপ স্টাডি ফোকাস টাইমার' : 'Deep Study Focus Timer'}
+          </h2>
+        </div>
+        <Badge variant="accent">
+          {lang === 'bn' ? 'সম্পন্ন সেশন:' : 'Completed:'} {formatNumber(sessions, lang)}
+        </Badge>
+      </div>
+
+      {/* Preset buttons */}
+      <div className="flex flex-wrap justify-center gap-2">
+        {([
+          { mins: 25, bn: '২৫ মি. পোমোডোরো', en: '25m Pomodoro' },
+          { mins: 50, bn: '৫০ মি. ডিপ স্টাডি', en: '50m Deep Study' },
+          { mins: 5, bn: '৫ মি. বিরতি', en: '5m Break' },
+        ] as const).map((p) => (
+          <button
+            key={p.mins}
+            type="button"
+            onClick={() => applyPreset(p.mins)}
+            className={cn(
+              'cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all',
+              presetMinutes === p.mins ? 'glass-chip-accent' : 'glass-compact text-ink-muted hover:text-ink',
+            )}
+          >
+            {lang === 'bn' ? p.bn : p.en}
+          </button>
+        ))}
+      </div>
+
+      {/* Calm circular SVG progress ring */}
+      <div className="relative flex h-40 w-40 items-center justify-center">
+        <svg className="h-full w-full -rotate-90" viewBox="0 0 140 140" aria-hidden="true">
+          <circle
+            cx="70"
+            cy="70"
+            r={radius}
+            fill="none"
+            stroke="var(--glass-progress-track)"
+            strokeWidth="10"
+          />
+          <circle
+            cx="70"
+            cy="70"
+            r={radius}
+            fill="none"
+            stroke="#A65F70"
+            strokeWidth="10"
+            strokeLinecap="round"
+            strokeDasharray={circumference}
+            strokeDashoffset={strokeDashoffset}
+            className="transition-all duration-700 ease-linear"
+          />
+        </svg>
+        <span className="absolute text-3xl font-bold text-heading tabular-nums">
+          {clockLabel}
+        </span>
+      </div>
+
+      <div className="flex items-center gap-3">
+        <GlassButton
+          variant="primary"
+          size="md"
+          onClick={() => setRunning((r) => !r)}
+          leftIcon={running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+        >
+          {running
+            ? lang === 'bn' ? 'বিরতি' : 'Pause'
+            : lang === 'bn' ? 'শুরু করুন' : 'Start'}
+        </GlassButton>
+        <GlassButton
+          variant="secondary"
+          size="md"
+          onClick={() => {
+            setRunning(false);
+            setSecondsLeft(presetMinutes * 60);
+          }}
+          leftIcon={<RotateCcw className="h-4 w-4" />}
+        >
+          {lang === 'bn' ? 'রিসেট' : 'Reset'}
+        </GlassButton>
+      </div>
+    </GlassCard>
+  );
+}

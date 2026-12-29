@@ -33,6 +33,7 @@ import { SubjectProgressList } from '../components/dashboard/SubjectProgressList
 import { ScoreTrendChart } from '../components/dashboard/ScoreTrendChart';
 import { DailyTasksCard } from '../components/dashboard/DailyTasksCard';
 import { NoticesPreviewCard } from '../components/dashboard/NoticesPreviewCard';
+import { NextStudyCard } from '../components/dashboard/NextStudyCard';
 
 function getGreetingKey(): 'dash.greetingMorning' | 'dash.greetingAfternoon' | 'dash.greetingEvening' {
   const hour = new Date().getHours();
@@ -250,6 +251,9 @@ export function DashboardPage() {
         targetExamDate={user?.targetExamDate ?? null}
         onSaveTarget={handleSaveTarget}
       />
+
+      {/* Smart "Continue Studying" Hero with Readiness Ring */}
+      <NextStudyCard />
 
       {/* 4 Glass KPI Stat Cards */}
       <section className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">

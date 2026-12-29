@@ -47,6 +47,12 @@ import {
 } from './contentSeed';
 import { PREVIOUS_YEAR_QUESTIONS } from './previousYearsSeed';
 import {
+  EXTRA_FLASHCARDS,
+  EXTRA_STUDY_NOTES,
+  EXTRA_SYLLABUS_NODES,
+  EXTRA_VOCAB,
+} from './masterLibrary';
+import {
   clearAllOfflineData,
   clearSyncQueueItem,
   enqueueSyncMutation,
@@ -81,15 +87,21 @@ interface PersistedPlatformState {
   lastSyncedAt: string | null;
 }
 
+function mergeById<T extends { id: string }>(existing: T[], additions: T[]): T[] {
+  const seen = new Set(existing.map((item) => item.id));
+  const missing = additions.filter((item) => !seen.has(item.id));
+  return missing.length > 0 ? [...existing, ...missing] : existing;
+}
+
 function createInitialState(): PersistedPlatformState {
   return {
     stages: SAMPLE_EXAM_STAGES,
     subjects: SAMPLE_EXAM_SUBJECTS,
     notices: SAMPLE_NOTICES,
     attempts: SAMPLE_TEST_ATTEMPTS,
-    syllabusNodes: SEED_SYLLABUS_NODES,
+    syllabusNodes: [...SEED_SYLLABUS_NODES, ...EXTRA_SYLLABUS_NODES],
     completedSyllabusIds: INITIAL_COMPLETED_SYLLABUS_IDS,
-    notes: SEED_STUDY_NOTES,
+    notes: [...SEED_STUDY_NOTES, ...EXTRA_STUDY_NOTES],
     noteAnnotations: {},
     questions: [...PREVIOUS_YEAR_QUESTIONS, ...SEED_QUESTIONS],
     bookmarkedQuestionIds: ['q-bn-1', 'q-ict-1', 'pyq-46-bd-1'],
@@ -99,8 +111,8 @@ function createInitialState(): PersistedPlatformState {
     vivaChecklist: ['docs'],
     currentAffairs: SEED_CURRENT_AFFAIRS,
     routineBlocks: SEED_ROUTINE_BLOCKS,
-    flashcards: SEED_FLASHCARDS,
-    vocabItems: SEED_VOCAB,
+    flashcards: [...SEED_FLASHCARDS, ...EXTRA_FLASHCARDS],
+    vocabItems: [...SEED_VOCAB, ...EXTRA_VOCAB],
     reminder: { enabled: false, time: '20:00', lastNotifiedDate: null },
     lastSyncedAt: null,
   };
@@ -112,12 +124,12 @@ function loadState(): PersistedPlatformState {
     if (!raw) return createInitialState();
     const parsed = JSON.parse(raw) as Partial<PersistedPlatformState>;
     const merged = { ...createInitialState(), ...parsed };
-    // Ensure newly added verified previous-year questions appear without wiping user progress
-    const existingIds = new Set(merged.questions.map((q) => q.id));
-    const missingPyqs = PREVIOUS_YEAR_QUESTIONS.filter((q) => !existingIds.has(q.id));
-    if (missingPyqs.length > 0) {
-      merged.questions = [...missingPyqs, ...merged.questions];
-    }
+    // Non-destructively merge newly added curated library items without wiping user progress
+    merged.questions = mergeById(merged.questions, PREVIOUS_YEAR_QUESTIONS);
+    merged.syllabusNodes = mergeById(merged.syllabusNodes, EXTRA_SYLLABUS_NODES);
+    merged.notes = mergeById(merged.notes, EXTRA_STUDY_NOTES);
+    merged.flashcards = mergeById(merged.flashcards, EXTRA_FLASHCARDS);
+    merged.vocabItems = mergeById(merged.vocabItems, EXTRA_VOCAB);
     return merged;
   } catch {
     return createInitialState();

@@ -28,12 +28,13 @@ type Phase = 'setup' | 'running' | 'result';
 export function ModelTestSection() {
   const { lang } = useLanguage();
   const { user } = useAuth();
-  const { stages, subjects, questions, recordTestAttempt } = usePlatformData();
+  const { stages, subjects, questions, bookmarkedQuestionIds, recordTestAttempt } = usePlatformData();
 
   const prelimStage = stages.find((s) => s.id === 'preliminary') ?? stages[0]!;
   const negativeMark = prelimStage.negativeMarkPerWrong;
 
-  const [mode, setMode] = useState<'full' | 'subject'>('full');
+  const [mode, setMode] = useState<'full' | 'subject' | 'previous_year' | 'saved'>('full');
+  const [questionLimit, setQuestionLimit] = useState<5 | 10 | 20 | 0>(10);
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>(subjects[0]?.id ?? '');
   const [phase, setPhase] = useState<Phase>('setup');
   const [activeQuestions, setActiveQuestions] = useState<QuestionItem[]>([]);
@@ -141,25 +142,43 @@ export function ModelTestSection() {
     return () => window.clearTimeout(id);
   }, [phase, secondsLeft, totalSeconds, finishTest]);
 
-  const availablePool = useMemo(
-    () =>
-      mode === 'subject'
-        ? questions.filter((q) => q.subjectId === selectedSubjectId)
-        : questions,
-    [mode, questions, selectedSubjectId],
-  );
+  const availablePool = useMemo(() => {
+    if (mode === 'subject') {
+      return questions.filter((q) => q.subjectId === selectedSubjectId);
+    }
+    if (mode === 'previous_year') {
+      return questions.filter((q) => q.questionType === 'previous_year');
+    }
+    if (mode === 'saved') {
+      const savedSet = new Set(bookmarkedQuestionIds);
+      return questions.filter((q) => savedSet.has(q.id));
+    }
+    return questions;
+  }, [mode, questions, selectedSubjectId, bookmarkedQuestionIds]);
 
   function startTest() {
     if (availablePool.length === 0) return;
+
+    const shuffled = [...availablePool];
+    for (let i = shuffled.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = shuffled[i]!;
+      shuffled[i] = shuffled[j]!;
+      shuffled[j] = tmp;
+    }
+    const chosen =
+      questionLimit > 0 && questionLimit < shuffled.length
+        ? shuffled.slice(0, questionLimit)
+        : shuffled;
 
     // Proportional duration based on DB stage ratio (e.g. 120 min / 200 MCQ = 36s per MCQ)
     const perQuestionSec =
       prelimStage.durationMinutes && prelimStage.totalQuestions
         ? Math.max(30, Math.round((prelimStage.durationMinutes * 60) / prelimStage.totalQuestions))
         : 36;
-    const duration = availablePool.length * perQuestionSec;
+    const duration = chosen.length * perQuestionSec;
 
-    setActiveQuestions(availablePool);
+    setActiveQuestions(chosen);
     setCurrentIdx(0);
     setAnswers({});
     setFlagged(new Set());
@@ -493,7 +512,7 @@ export function ModelTestSection() {
         <SampleDataBadge label={lang === 'bn' ? 'নমুনা প্রশ্ন সেট' : 'Sample Question Set'} />
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <button
           type="button"
           onClick={() => setMode('full')}
@@ -502,12 +521,28 @@ export function ModelTestSection() {
             mode === 'full' ? 'glass-chip-accent shadow-sm' : 'glass-compact hover:border-line',
           )}
         >
-          <p className="text-base font-bold">
-            {lang === 'bn' ? 'পূর্ণাঙ্গ মডেল টেস্ট' : 'Full Mixed Model Test'}
+          <p className="text-sm font-bold">
+            {lang === 'bn' ? 'পূর্ণাঙ্গ মিক্সড' : 'Full Mixed'}
           </p>
           <p className="mt-1 text-xs opacity-85">
             {formatNumber(questions.length, lang)}{' '}
-            {lang === 'bn' ? 'টি সকল বিষয়ের নমুনা MCQ' : 'sample MCQs across all subjects'}
+            {lang === 'bn' ? 'টি সকল প্রশ্ন' : 'total MCQs'}
+          </p>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setMode('previous_year')}
+          className={cn(
+            'cursor-pointer rounded-2xl border p-4 text-left transition-all',
+            mode === 'previous_year' ? 'glass-chip-accent shadow-sm' : 'glass-compact hover:border-line',
+          )}
+        >
+          <p className="text-sm font-bold">
+            {lang === 'bn' ? 'বিগত বছরের প্রশ্ন' : 'Previous Years'}
+          </p>
+          <p className="mt-1 text-xs opacity-85">
+            {lang === 'bn' ? '৪০তম–৪৬তম যাচাইকৃত' : 'Verified 40th–46th'}
           </p>
         </button>
 
@@ -519,13 +554,51 @@ export function ModelTestSection() {
             mode === 'subject' ? 'glass-chip-accent shadow-sm' : 'glass-compact hover:border-line',
           )}
         >
-          <p className="text-base font-bold">
-            {lang === 'bn' ? 'বিষয়ভিত্তিক টেস্ট' : 'Subject-Wise Test'}
+          <p className="text-sm font-bold">
+            {lang === 'bn' ? 'বিষয়ভিত্তিক টেস্ট' : 'Subject-Wise'}
           </p>
           <p className="mt-1 text-xs opacity-85">
-            {lang === 'bn' ? 'নির্দিষ্ট একটি বিষয়ে মনোযোগ দিয়ে অনুশীলন করুন।' : 'Drill down into a single subject.'}
+            {lang === 'bn' ? 'নির্দিষ্ট বিষয়ে অনুশীলন' : 'Single subject drill'}
           </p>
         </button>
+
+        <button
+          type="button"
+          onClick={() => setMode('saved')}
+          className={cn(
+            'cursor-pointer rounded-2xl border p-4 text-left transition-all',
+            mode === 'saved' ? 'glass-chip-accent shadow-sm' : 'glass-compact hover:border-line',
+          )}
+        >
+          <p className="text-sm font-bold">
+            {lang === 'bn' ? 'সংরক্ষিত প্রশ্ন' : 'Saved Questions'}
+          </p>
+          <p className="mt-1 text-xs opacity-85">
+            {formatNumber(bookmarkedQuestionIds.length, lang)}{' '}
+            {lang === 'bn' ? 'টি বুকমার্ক' : 'bookmarked'}
+          </p>
+        </button>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2.5">
+        <span className="text-xs font-semibold text-ink-muted">
+          {lang === 'bn' ? 'প্রশ্ন সংখ্যা:' : 'Questions:'}
+        </span>
+        {([5, 10, 20, 0] as const).map((cnt) => (
+          <button
+            key={cnt}
+            type="button"
+            onClick={() => setQuestionLimit(cnt)}
+            className={cn(
+              'cursor-pointer rounded-full px-3.5 py-1 text-xs font-semibold transition-all',
+              questionLimit === cnt ? 'glass-btn-primary border-white/25' : 'glass-btn-secondary',
+            )}
+          >
+            <span className="relative z-10">
+              {cnt === 0 ? (lang === 'bn' ? 'সব' : 'All') : formatNumber(cnt, lang)}
+            </span>
+          </button>
+        ))}
       </div>
 
       {mode === 'subject' ? (

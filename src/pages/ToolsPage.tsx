@@ -17,9 +17,10 @@ import { GlassCard } from '../components/ui/GlassCard';
 import { GlassButton } from '../components/ui/GlassButton';
 import { Badge, SampleDataBadge } from '../components/ui/Badge';
 import { Tabs } from '../components/ui/Tabs';
+import { StudyTimerWidget } from '../components/tools/StudyTimerWidget';
 import { useToast } from '../components/ui/Toast';
 
-type ToolsTab = 'routine' | 'flashcards' | 'vocab' | 'reminders';
+type ToolsTab = 'timer' | 'routine' | 'flashcards' | 'vocab' | 'reminders';
 
 export function ToolsPage() {
   const { lang } = useLanguage();
@@ -41,7 +42,7 @@ export function ToolsPage() {
     updateReminder,
   } = usePlatformData();
 
-  const [tab, setTab] = useState<ToolsTab>('routine');
+  const [tab, setTab] = useState<ToolsTab>('timer');
 
   // Routine form
   const [startTime, setStartTime] = useState('07:00');
@@ -161,6 +162,7 @@ export function ToolsPage() {
           value={tab}
           onChange={setTab}
           items={[
+            { id: 'timer', label: lang === 'bn' ? 'ফোকাস টাইমার' : 'Focus Timer' },
             { id: 'routine', label: lang === 'bn' ? 'দৈনিক রুটিন' : 'Routine' },
             { id: 'flashcards', label: lang === 'bn' ? 'ফ্ল্যাশকার্ড' : 'Flashcards' },
             { id: 'vocab', label: lang === 'bn' ? 'শব্দভান্ডার' : 'Vocabulary' },
@@ -168,6 +170,8 @@ export function ToolsPage() {
           ]}
         />
       </div>
+
+      {tab === 'timer' ? <StudyTimerWidget /> : null}
 
       {tab === 'routine' ? (
         <div className="space-y-4">

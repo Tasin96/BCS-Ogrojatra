@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { escapeCsvCell, parseCsvRows, parseQuestionsCsv, QUESTION_CSV_TEMPLATE } from '../lib/csv';
-import { SEED_QUESTIONS, SEED_SYLLABUS_NODES } from '../data/contentSeed';
+import { SEED_FLASHCARDS, SEED_QUESTIONS, SEED_STUDY_NOTES, SEED_SYLLABUS_NODES, SEED_VOCAB } from '../data/contentSeed';
 import { BCS_BATCHES, PREVIOUS_YEAR_QUESTIONS } from '../data/previousYearsSeed';
+import { EXTRA_FLASHCARDS, EXTRA_STUDY_NOTES, EXTRA_SYLLABUS_NODES, EXTRA_VOCAB } from '../data/masterLibrary';
 import { BCS_RESOURCES } from '../data/resourcesCatalog';
 import { SAMPLE_EXAM_SUBJECTS } from '../data/sampleSeed';
 
@@ -60,12 +61,14 @@ describe('Content integrity & syllabus coverage', () => {
     expect(covered.size).toBe(10);
   });
 
-  it('validates all verified previous-year BCS Q&As and prevents ID collisions', () => {
+  it('validates all verified previous-year BCS Q&As across all 6 batches and prevents ID collisions', () => {
     const validSubjects = new Set(SAMPLE_EXAM_SUBJECTS.map((s) => s.id));
     const validBatches = new Set(BCS_BATCHES.map((b) => b.id));
     const allIds = new Set<string>();
+    const coveredBatches = new Set(PREVIOUS_YEAR_QUESTIONS.map((q) => q.examYearLabel));
 
-    expect(PREVIOUS_YEAR_QUESTIONS.length).toBeGreaterThanOrEqual(30);
+    expect(PREVIOUS_YEAR_QUESTIONS.length).toBeGreaterThanOrEqual(50);
+    expect(coveredBatches.size).toBe(6);
     for (const q of [...SEED_QUESTIONS, ...PREVIOUS_YEAR_QUESTIONS]) {
       expect(allIds.has(q.id), `Duplicate id: ${q.id}`).toBe(false);
       allIds.add(q.id);
@@ -84,6 +87,18 @@ describe('Content integrity & syllabus coverage', () => {
         expect(/^https?:\/\//.test(q.sourceUrl)).toBe(true);
       }
     }
+  });
+
+  it('validates master library covers all 10 subjects with notes, syllabus, flashcards, and vocab', () => {
+    const noteSubjects = new Set([...SEED_STUDY_NOTES, ...EXTRA_STUDY_NOTES].map((n) => n.subjectId));
+    expect(noteSubjects.size).toBe(10);
+
+    const syllabusSubtopics = [...SEED_SYLLABUS_NODES, ...EXTRA_SYLLABUS_NODES].filter(
+      (n) => n.level === 'subtopic',
+    );
+    expect(syllabusSubtopics.length).toBeGreaterThanOrEqual(30);
+    expect([...SEED_FLASHCARDS, ...EXTRA_FLASHCARDS].length).toBeGreaterThanOrEqual(15);
+    expect([...SEED_VOCAB, ...EXTRA_VOCAB].length).toBeGreaterThanOrEqual(15);
   });
 
   it('validates all curated BCS resource links use http(s)', () => {

@@ -92,8 +92,8 @@ export function PreviousYearsSection() {
             </div>
             <p className="max-w-2xl text-xs leading-relaxed text-[#F7EEE5]/90">
               {lang === 'bn'
-                ? '৪০তম থেকে ৪৬তম বিসিএস প্রিলিমিনারির যাচাইকৃত প্রশ্ন ও ব্যাখ্যা। বিপিএসসি চূড়ান্ত MCQ উত্তরপত্র প্রকাশ করে না — বিতর্কিত প্রশ্ন বাদ দেওয়া হয়েছে। পূর্ণাঙ্গ ২০০ প্রশ্নের সেট CSV দিয়ে অ্যাডমিন প্যানেল থেকে যুক্ত করতে পারবেন।'
-                : 'Verified questions & explanations from 40th–46th BCS Preliminary exams. Contested items are omitted; import full 200-question sets via Admin CSV.'}
+                ? '৪০তম, ৪১তম, ৪৩তম, ৪৪তম, ৪৫তম ও ৪৬তম বিসিএস প্রিলিমিনারির যাচাইকৃত প্রশ্ন ও ব্যাখ্যা। বিপিএসসি চূড়ান্ত MCQ উত্তরপত্র প্রকাশ করে না — বিতর্কিত প্রশ্ন বাদ দেওয়া হয়েছে। পূর্ণাঙ্গ ২০০ প্রশ্নের সেট Admin CSV দিয়ে যুক্ত করতে পারবেন।'
+                : 'Verified Q&As across 40th, 41st, 43rd, 44th, 45th & 46th BCS Preliminary exams. Contested items are omitted; import full 200-question sets via Admin CSV.'}
             </p>
           </div>
           <Link to="/admin">
