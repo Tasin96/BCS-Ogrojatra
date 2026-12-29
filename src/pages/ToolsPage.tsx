@@ -142,7 +142,7 @@ export function ToolsPage() {
         </p>
       </div>
 
-      <div className="overflow-x-auto pb-1">
+      <div className="no-scrollbar overflow-x-auto pb-1">
         <Tabs
           ariaLabel={lang === 'bn' ? 'টুলস ট্যাব' : 'Study tools'}
           value={tab}
@@ -164,7 +164,7 @@ export function ToolsPage() {
                 type="time"
                 value={startTime}
                 onChange={(e) => setStartTime(e.target.value)}
-                aria-label="Start time"
+                aria-label={lang === 'bn' ? 'শুরুর সময়' : 'Start time'}
                 style={{ backgroundColor: 'var(--glass-input-bg)' }}
                 className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink sm:col-span-2"
               />
@@ -172,7 +172,7 @@ export function ToolsPage() {
                 type="time"
                 value={endTime}
                 onChange={(e) => setEndTime(e.target.value)}
-                aria-label="End time"
+                aria-label={lang === 'bn' ? 'শেষ সময়' : 'End time'}
                 style={{ backgroundColor: 'var(--glass-input-bg)' }}
                 className="min-h-10 rounded-xl border border-line px-3 text-sm text-ink sm:col-span-2"
               />
@@ -187,7 +187,7 @@ export function ToolsPage() {
               <select
                 value={routineSubjectId}
                 onChange={(e) => setRoutineSubjectId(e.target.value)}
-                aria-label="Subject"
+                aria-label={lang === 'bn' ? 'বিষয়' : 'Subject'}
                 style={{ backgroundColor: 'var(--glass-input-bg)' }}
                 className="min-h-10 rounded-xl border border-line px-2 text-xs text-ink sm:col-span-2"
               >
@@ -240,7 +240,7 @@ export function ToolsPage() {
                   </Badge>
                   <button
                     type="button"
-                    aria-label="Delete flashcard"
+                    aria-label={lang === 'bn' ? 'ফ্ল্যাশকার্ড মুছুন' : 'Delete flashcard'}
                     onClick={() => {
                       deleteFlashcard(activeCard.id);
                       setFlipped(false);
@@ -331,7 +331,7 @@ export function ToolsPage() {
               <select
                 value={vocabLang}
                 onChange={(e) => setVocabLang(e.target.value as 'en' | 'bn')}
-                aria-label="Language"
+                aria-label={lang === 'bn' ? 'ভাষা' : 'Language'}
                 style={{ backgroundColor: 'var(--glass-input-bg)' }}
                 className="min-h-10 rounded-xl border border-line px-2 text-xs text-ink sm:col-span-2"
               >
@@ -387,7 +387,7 @@ export function ToolsPage() {
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
-                      aria-label="Bookmark word"
+                      aria-label={lang === 'bn' ? 'শব্দ সংরক্ষণ করুন' : 'Bookmark word'}
                       onClick={() => toggleVocabBookmark(item.id)}
                       className="cursor-pointer rounded-full p-1 text-ink-muted hover:text-[#A65F70]"
                     >
@@ -395,7 +395,7 @@ export function ToolsPage() {
                     </button>
                     <button
                       type="button"
-                      aria-label="Delete word"
+                      aria-label={lang === 'bn' ? 'শব্দ মুছুন' : 'Delete word'}
                       onClick={() => deleteVocab(item.id)}
                       className="cursor-pointer rounded-full p-1 text-ink-muted hover:text-danger"
                     >

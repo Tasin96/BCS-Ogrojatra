@@ -39,7 +39,7 @@ export function StudyPage() {
         </p>
       </div>
 
-      <div className="overflow-x-auto pb-1">
+      <div className="no-scrollbar overflow-x-auto pb-1">
         <Tabs
           ariaLabel={lang === 'bn' ? 'পড়াশোনা বিভাগ' : 'Study sections'}
           value={activeTab}

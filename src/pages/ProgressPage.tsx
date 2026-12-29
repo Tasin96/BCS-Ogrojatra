@@ -109,7 +109,11 @@ export function ProgressPage() {
                       </Link>
                       <Badge variant="warning">{formatPercent(pct, lang)}</Badge>
                     </div>
-                    <ProgressBar value={pct} label={subj?.nameEn ?? p.subjectId} size="sm" />
+                    <ProgressBar
+                      value={pct}
+                      label={subj ? (lang === 'bn' ? subj.nameBn : subj.nameEn) : p.subjectId}
+                      size="sm"
+                    />
                   </li>
                 );
               })}

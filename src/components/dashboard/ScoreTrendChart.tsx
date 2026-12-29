@@ -28,13 +28,15 @@ export function ScoreTrendChart({ attempts }: ScoreTrendChartProps) {
   const chartData = useMemo(
     () =>
       attempts.map((attempt, index) => {
-        const pct =
+        const rawPct =
           attempt.maxScore > 0 ? Math.round((attempt.score / attempt.maxScore) * 100) : 0;
+        const pct = Math.max(0, Math.min(100, rawPct));
+        const formattedScore = formatNumber(attempt.score, lang).replace(/-/g, '−');
         return {
           name: lang === 'bn' ? `#${formatNumber(index + 1, lang)}` : `#${index + 1}`,
           title: lang === 'bn' ? attempt.titleBn : attempt.titleEn,
           pct,
-          scoreLabel: `${formatNumber(attempt.score, lang)}/${formatNumber(attempt.maxScore, lang)}`,
+          scoreLabel: `${formattedScore}/${formatNumber(attempt.maxScore, lang)}`,
         };
       }),
     [attempts, lang],
@@ -82,6 +84,8 @@ export function ScoreTrendChart({ attempts }: ScoreTrendChartProps) {
               />
               <YAxis
                 domain={[0, 100]}
+                ticks={[0, 25, 50, 75, 100]}
+                allowDataOverflow={true}
                 stroke={tickColor}
                 fontSize={12}
                 tickLine={false}

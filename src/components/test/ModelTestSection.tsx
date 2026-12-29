@@ -369,7 +369,7 @@ export function ModelTestSection() {
                 {lang === 'bn' ? 'মডেল টেস্ট ফলাফল' : 'Model Test Result'}
               </Badge>
               <h2 className="mt-2 text-3xl font-bold text-white tabular-nums">
-                {formatNumber(lastResult.score, lang, { maximumFractionDigits: 2 })} /{' '}
+                {formatNumber(lastResult.score, lang, { maximumFractionDigits: 2 }).replace(/-/g, '−')} /{' '}
                 {formatNumber(lastResult.maxScore, lang)} ({formatPercent(pct, lang)})
               </h2>
             </div>
@@ -408,7 +408,7 @@ export function ModelTestSection() {
                     className="inline-flex items-center gap-1.5 rounded-full border border-warning/35 bg-warning-bg px-3 py-1 text-xs font-semibold text-warning hover:underline"
                   >
                     {subj ? (lang === 'bn' ? subj.nameBn : subj.nameEn) : b.subjectId} (
-                    {formatNumber(b.score, lang)}/{formatNumber(b.total, lang)})
+                    {formatNumber(b.score, lang).replace(/-/g, '−')}/{formatNumber(b.total, lang)})
                   </Link>
                 );
               })}

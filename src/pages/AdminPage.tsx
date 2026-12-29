@@ -183,7 +183,7 @@ export function AdminPage() {
         </Badge>
       </div>
 
-      <div className="overflow-x-auto pb-1">
+      <div className="no-scrollbar overflow-x-auto pb-1">
         <Tabs
           ariaLabel="Admin sections"
           value={tab}
@@ -299,7 +299,7 @@ export function AdminPage() {
                     <input
                       type="number"
                       value={draft.marks}
-                      aria-label={`${subj.nameEn} marks`}
+                      aria-label={lang === 'bn' ? `${subj.nameBn} নম্বর` : `${subj.nameEn} marks`}
                       onChange={(e) =>
                         setSubjectDrafts((prev) => ({
                           ...prev,
@@ -415,7 +415,7 @@ export function AdminPage() {
                     {q.isSample ? <SampleDataBadge label={lang === 'bn' ? 'নমুনা' : 'Sample'} /> : null}
                     <button
                       type="button"
-                      aria-label="Delete question"
+                      aria-label={lang === 'bn' ? 'প্রশ্ন মুছুন' : 'Delete question'}
                       onClick={() => deleteQuestion(q.id)}
                       className="cursor-pointer rounded-full p-1.5 text-ink-muted hover:bg-danger-bg hover:text-danger"
                     >
@@ -478,7 +478,9 @@ export function AdminPage() {
 
           {csvErrors.length > 0 ? (
             <div className="rounded-xl border border-danger/35 bg-danger-bg p-3 text-xs text-danger">
-              <p className="font-bold">Validation Errors:</p>
+              <p className="font-bold">
+                {lang === 'bn' ? 'যাচাইকরণ ত্রুটি:' : 'Validation Errors:'}
+              </p>
               <ul className="mt-1 list-disc pl-4">
                 {csvErrors.map((err, i) => (
                   <li key={i}>
@@ -521,7 +523,7 @@ export function AdminPage() {
                 </div>
                 <button
                   type="button"
-                  aria-label="Delete notice"
+                  aria-label={lang === 'bn' ? 'নোটিশ মুছুন' : 'Delete notice'}
                   onClick={() => deleteNotice(n.id)}
                   className="cursor-pointer rounded-full p-1.5 text-ink-muted hover:bg-danger-bg hover:text-danger"
                 >

@@ -42,7 +42,7 @@ export function Tabs<T extends string>({
             aria-selected={isActive}
             onClick={() => onChange(item.id)}
             className={cn(
-              'min-h-9 cursor-pointer rounded-full px-4 py-1.5 text-sm font-semibold transition-all duration-150',
+              'min-h-9 shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-semibold transition-all duration-150',
               fullWidth && 'flex-1',
               isActive
                 ? 'glass-btn-primary border-white/25'

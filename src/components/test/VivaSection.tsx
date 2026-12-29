@@ -48,7 +48,11 @@ export function VivaSection() {
           </Badge>
         </div>
 
-        <ProgressBar value={checklistPct} label="Viva readiness" size="sm" />
+        <ProgressBar
+          value={checklistPct}
+          label={lang === 'bn' ? 'ভাইভা প্রস্তুতির অগ্রগতি' : 'Viva readiness'}
+          size="sm"
+        />
 
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {VIVA_CHECKLIST_ITEMS.map((item) => {
