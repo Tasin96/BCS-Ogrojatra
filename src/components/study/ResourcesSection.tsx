@@ -8,6 +8,7 @@ import {
   Library,
   Search,
   ShieldCheck,
+  Star,
   X,
 } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -29,6 +30,7 @@ export function ResourcesSection() {
   const { lang } = useLanguage();
   const [category, setCategory] = useState<'all' | ResourceCategoryId>('all');
   const [officialOnly, setOfficialOnly] = useState(false);
+  const [priorityOnly, setPriorityOnly] = useState(false);
   const [search, setSearch] = useState('');
   const [activePdf, setActivePdf] = useState<BcsPdfItem | null>(null);
 
@@ -42,6 +44,7 @@ export function ResourcesSection() {
     return BCS_PDF_LIBRARY.filter((item) => {
       if (category !== 'all' && item.category !== category) return false;
       if (officialOnly && !item.isOfficialDoc) return false;
+      if (priorityOnly && !item.isPriority) return false;
       if (
         q &&
         !item.titleBn.toLowerCase().includes(q) &&
@@ -52,8 +55,8 @@ export function ResourcesSection() {
         return false;
       }
       return true;
-    });
-  }, [category, officialOnly, search]);
+    }).sort((a, b) => Number(Boolean(b.isPriority)) - Number(Boolean(a.isPriority)));
+  }, [category, officialOnly, priorityOnly, search]);
 
   const filteredLinks = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -129,6 +132,19 @@ export function ResourcesSection() {
               className="min-h-9 w-full rounded-full border border-line pl-9 pr-3.5 text-sm text-ink"
             />
           </div>
+          <button
+            type="button"
+            onClick={() => setPriorityOnly((prev) => !prev)}
+            className={cn(
+              'cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all',
+              priorityOnly ? 'glass-btn-primary border-white/25' : 'glass-btn-secondary',
+            )}
+          >
+            <span className="relative z-10 inline-flex items-center gap-1">
+              <Star className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+              {lang === 'bn' ? 'সর্বোচ্চ গুরুত্বপূর্ণ' : 'Top Priority'}
+            </span>
+          </button>
           <button
             type="button"
             onClick={() => setOfficialOnly((prev) => !prev)}
@@ -256,9 +272,17 @@ export function ResourcesSection() {
                 >
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-1.5">
-                      <Badge variant={pdf.isOfficialDoc ? 'success' : 'accent'}>
-                        {lang === 'bn' ? pdf.tagBn : pdf.tagEn}
-                      </Badge>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {pdf.isPriority ? (
+                          <Badge variant="soft">
+                            <Star className="h-3 w-3 fill-current" aria-hidden="true" />
+                            {lang === 'bn' ? 'গুরুত্বপূর্ণ' : 'Priority'}
+                          </Badge>
+                        ) : null}
+                        <Badge variant={pdf.isOfficialDoc ? 'success' : 'accent'}>
+                          {lang === 'bn' ? pdf.tagBn : pdf.tagEn}
+                        </Badge>
+                      </div>
                       <Badge variant="neutral">
                         {formatNumber(pdf.sizeKb, lang)} KB
                       </Badge>
@@ -321,6 +345,7 @@ export function ResourcesSection() {
             onAction={() => {
               setCategory('all');
               setOfficialOnly(false);
+              setPriorityOnly(false);
               setSearch('');
             }}
           />

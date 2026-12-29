@@ -51,14 +51,194 @@ export interface BcsPdfItem {
   tagEn: string;
   sourceLabel: string;
   isOfficialDoc: boolean;
+  isPriority?: boolean;
 }
 
 /**
  * Built-in, downloadable, offline-ready PDF library stored inside `public/pdfs/`.
- * Zero pirated books: 8 original curated Bangla study booklets generated directly from
- * verified in-repo sources + the public-domain text of the Constitution of Bangladesh.
+ * Ordered by BCS exam priority so highest-yield resources appear FIRST.
+ * Zero pirated books: 16 original curated Bangla study booklets generated directly from
+ * verified in-repo sources + 2 public-domain / official UN legal documents.
  */
 export const BCS_PDF_LIBRARY: BcsPdfItem[] = [
+  {
+    id: 'pdf-pyq',
+    category: 'archives',
+    titleBn: '৪০তম–৪৬তম বিসিএস প্রশ্ন ও উত্তর ব্যাংক (৫৪টি)',
+    titleEn: '40th–46th BCS Verified Q&A Bank (54 MCQs)',
+    descriptionBn:
+      '৪০, ৪১, ৪৩, ৪৪, ৪৫ ও ৪৬তম বিসিএস প্রিলিমিনারির যাচাইকৃত ৫৪টি প্রশ্ন, সঠিক উত্তর ও বিস্তারিত ব্যাখ্যা।',
+    descriptionEn:
+      '54 verified Preliminary questions across 40th–46th BCS batches with answer highlights & explanations.',
+    filePath: '/pdfs/02-bcs-previous-years-40th-46th.pdf',
+    fileName: '02-bcs-previous-years-40th-46th.pdf',
+    sizeKb: 550,
+    tagBn: 'বিগত প্রশ্ন PDF',
+    tagEn: 'Past Q&A PDF',
+    sourceLabel: 'বিগত বিসিএস আর্কাইভ (যাচাইকৃত)',
+    isOfficialDoc: false,
+    isPriority: true,
+  },
+  {
+    id: 'pdf-super-one-liners',
+    category: 'official_exam',
+    titleBn: 'লাস্ট-মিনিট রিভিশন: ৫০টি সোনালি তথ্য',
+    titleEn: 'Last-Minute Revision: 50 Golden One-Liners',
+    descriptionBn:
+      'পরীক্ষার আগের রাতে এক নজরে চোখ বুলানোর জন্য ১০টি বিষয়ের সবচেয়ে গুরুত্বপূর্ণ ৫০টি যাচাইকৃত তথ্য।',
+    descriptionEn:
+      '50 rapid-fire verified facts spanning all 10 BCS Preliminary subjects for final revision.',
+    filePath: '/pdfs/15-bcs-super-golden-one-liners.pdf',
+    fileName: '15-bcs-super-golden-one-liners.pdf',
+    sizeKb: 97,
+    tagBn: 'সর্বোচ্চ গুরুত্বপূর্ণ PDF',
+    tagEn: 'Golden Facts PDF',
+    sourceLabel: 'বিসিএস অগ্রযাত্রা সুপার রিভিশন সংকলন',
+    isOfficialDoc: false,
+    isPriority: true,
+  },
+  {
+    id: 'pdf-syllabus',
+    category: 'official_exam',
+    titleBn: 'প্রিলিমিনারি ও লিখিত সিলেবাস চেকলিস্ট (৪৯ টপিক)',
+    titleEn: 'Printable Syllabus Checklist (49 Subtopics + 900)',
+    descriptionBn:
+      'প্রিন্ট করে টিক দেওয়ার উপযোগী ১০ বিষয়ের ৪৯টি সাবটপিক এবং লিখিত ৯০০ নম্বরের ৬টি পেপার বণ্টন।',
+    descriptionEn:
+      'Printable tick-box sheet covering 49 Preliminary subtopics and 6 Written papers totaling 900 marks.',
+    filePath: '/pdfs/04-bcs-syllabus-checklist.pdf',
+    fileName: '04-bcs-syllabus-checklist.pdf',
+    sizeKb: 123,
+    tagBn: 'চেকলিস্ট PDF',
+    tagEn: 'Checklist PDF',
+    sourceLabel: 'বিসিএস অগ্রযাত্রা সিলেবাস কাঠামো',
+    isOfficialDoc: false,
+    isPriority: true,
+  },
+  {
+    id: 'pdf-notes',
+    category: 'textbooks',
+    titleBn: 'প্রিলিমিনারি ১০ বিষয়ের ২৬ অধ্যায় মাস্টার নোটস',
+    titleEn: 'All 10 Subjects Master Notes (26 Chapters)',
+    descriptionBn:
+      '৫০টি সোনালি তথ্য, বাংলা সাহিত্য-ব্যাকরণ-বাগধারা, ইংরেজি গ্রামার-সাহিত্য-উদ্ধৃতি, সংবিধান, ১৯৫২–৭১ ইতিহাস, জাতিসংঘ, গণিত, বিজ্ঞান, আইসিটি, মানসিক দক্ষতা, সুশাসন ও ভূগোল।',
+    descriptionEn:
+      '26 comprehensive original revision chapters covering all 10 Preliminary subjects.',
+    filePath: '/pdfs/03-bcs-master-notes-10-subjects.pdf',
+    fileName: '03-bcs-master-notes-10-subjects.pdf',
+    sizeKb: 365,
+    tagBn: 'মাস্টার নোটস PDF',
+    tagEn: 'Master Notes PDF',
+    sourceLabel: 'বিসিএস অগ্রযাত্রা (NCTB ও bdlaws ভিত্তিক)',
+    isOfficialDoc: false,
+    isPriority: true,
+  },
+  {
+    id: 'pdf-mcq',
+    category: 'archives',
+    titleBn: 'বিষয়ভিত্তিক অনুশীলন MCQ ওয়ার্কবুক (১২৯টি)',
+    titleEn: 'Subject-Wise Practice MCQ Workbook (129)',
+    descriptionBn:
+      '১০টি বিষয়ের ১২৯টি মৌলিক ও যাচাইকৃত অনুশীলন MCQ প্রশ্নপত্র এবং শেষে পূর্ণাঙ্গ উত্তরমালা ও ব্যাখ্যা।',
+    descriptionEn:
+      '129 original conceptual & verified-fact MCQs across all 10 Preliminary subjects with full answer key.',
+    filePath: '/pdfs/08-bcs-practice-mcq-workbook.pdf',
+    fileName: '08-bcs-practice-mcq-workbook.pdf',
+    sizeKb: 1126,
+    tagBn: 'ওয়ার্কবুক PDF',
+    tagEn: 'Workbook PDF',
+    sourceLabel: 'বিসিএস অগ্রযাত্রা মৌলিক অনুশীলন',
+    isOfficialDoc: false,
+    isPriority: true,
+  },
+  {
+    id: 'pdf-bd-timeline',
+    category: 'law_stats',
+    titleBn: 'বাংলাদেশের সংবিধান ও ১৯৫২–১৯৭১ কালপঞ্জি',
+    titleEn: 'BD Constitution Articles & 1952–1971 Timeline',
+    descriptionBn:
+      'সংবিধানের অনুচ্ছেদ ১–১৩৭, সাংবিধানিক প্রতিষ্ঠান, ভাষা আন্দোলন থেকে মুক্তিযুদ্ধ এবং বাংলাদেশের নদ-নদী ও সীমানা।',
+    descriptionEn:
+      'Essential Constitution articles, constitutional bodies, 1952–1971 timeline, and Bangladesh geography.',
+    filePath: '/pdfs/09-bcs-bangladesh-constitution-timeline.pdf',
+    fileName: '09-bcs-bangladesh-constitution-timeline.pdf',
+    sizeKb: 101,
+    tagBn: 'বাংলাদেশ হ্যান্ডবুক PDF',
+    tagEn: 'Bangladesh PDF',
+    sourceLabel: 'bdlaws.minlaw.gov.bd ও NCTB ভিত্তিক',
+    isOfficialDoc: false,
+    isPriority: true,
+  },
+  {
+    id: 'pdf-bn-en-grammar',
+    category: 'textbooks',
+    titleBn: 'বাংলা ও ইংরেজি সাহিত্য ও ব্যাকরণ হ্যান্ডবুক',
+    titleEn: 'Bangla & English Literature + Grammar Handbook',
+    descriptionBn:
+      'চর্যাপদ থেকে আধুনিক যুগ, সন্ধি-কারক-সমাস-বানান, English Eras, Conditionals, S-V Agreement, Prepositions ও Idioms।',
+    descriptionEn:
+      'Complete quick-revision handbook covering Bangla & English literature periods and core grammar rules.',
+    filePath: '/pdfs/12-bcs-english-bangla-grammar-handbook.pdf',
+    fileName: '12-bcs-english-bangla-grammar-handbook.pdf',
+    sizeKb: 120,
+    tagBn: 'ভাষা ও সাহিত্য PDF',
+    tagEn: 'Literature PDF',
+    sourceLabel: 'বিসিএস অগ্রযাত্রা (NCTB ভিত্তিক)',
+    isOfficialDoc: false,
+    isPriority: true,
+  },
+  {
+    id: 'pdf-sci-math-ict',
+    category: 'textbooks',
+    titleBn: 'গণিত, বিজ্ঞান, আইসিটি ও মানসিক দক্ষতা চিট-শিট',
+    titleEn: 'Math, Science, ICT & Mental Ability Cheat Sheet',
+    descriptionBn:
+      'বীজগণিত, কাজ-সময়, নৌকা-স্রোত, রক্ত-রোগ-এসিড, SI একক, সংখ্যা পদ্ধতি, OSI লেয়ার, IPv4/IPv6 ও সাইবার নিরাপত্তা।',
+    descriptionEn:
+      'Formula & concept cheat sheet for Math, Biology/Chemistry, ICT networking/security & Mental Ability.',
+    filePath: '/pdfs/11-bcs-math-science-ict-cheatsheet.pdf',
+    fileName: '11-bcs-math-science-ict-cheatsheet.pdf',
+    sizeKb: 158,
+    tagBn: 'চিট-শিট PDF',
+    tagEn: 'Cheat Sheet PDF',
+    sourceLabel: 'NCTB গণিত, বিজ্ঞান ও HSC ICT ভিত্তিক',
+    isOfficialDoc: false,
+    isPriority: true,
+  },
+  {
+    id: 'pdf-intl-treaties',
+    category: 'international',
+    titleBn: 'আন্তর্জাতিক সংস্থা, সদর দপ্তর ও পরিবেশ চুক্তি',
+    titleEn: 'International Orgs, HQs & Climate Treaties',
+    descriptionBn:
+      'জাতিসংঘের ৬টি অঙ্গ, বিশেষায়িত সংস্থা, SAARC/BIMSTEC/ASEAN (১১ সদস্য)/EU, রামসার/মন্ট্রিল/প্যারিস চুক্তি ও বিশ্বদিবস।',
+    descriptionEn:
+      'UN organs, agencies, regional blocs (including ASEAN 11), Ramsar/Montreal/Kyoto/Paris accords, and UN days.',
+    filePath: '/pdfs/10-bcs-international-orgs-treaties.pdf',
+    fileName: '10-bcs-international-orgs-treaties.pdf',
+    sizeKb: 99,
+    tagBn: 'আন্তর্জাতিক PDF',
+    tagEn: 'Global Affairs PDF',
+    sourceLabel: 'United Nations Official Info ভিত্তিক',
+    isOfficialDoc: false,
+  },
+  {
+    id: 'pdf-world-geo',
+    category: 'international',
+    titleBn: 'বিশ্ব ভূগোল, প্রণালী, খাল, আবিষ্কার ও নদ-নদী',
+    titleEn: 'World Geography, Straits, Canals & Discoveries',
+    descriptionBn:
+      'বিখ্যাত প্রণালী, সুয়েজ ও পানামা খাল, মহাসাগরীয় খাত, বৈজ্ঞানিক আবিষ্কারক এবং বাংলাদেশের নদ-নদী ও সুশাসন।',
+    descriptionEn:
+      'Key maritime straits, canals, world extremes, scientific discoveries, and Bangladesh river facts.',
+    filePath: '/pdfs/16-bcs-world-geo-discoveries-table.pdf',
+    fileName: '16-bcs-world-geo-discoveries-table.pdf',
+    sizeKb: 85,
+    tagBn: 'সাধারণ জ্ঞান PDF',
+    tagEn: 'World Geo PDF',
+    sourceLabel: 'বিসিএস অগ্রযাত্রা মৌলিক সাধারণ জ্ঞান নোট',
+    isOfficialDoc: false,
+  },
   {
     id: 'pdf-guideline',
     category: 'official_exam',
@@ -77,88 +257,54 @@ export const BCS_PDF_LIBRARY: BcsPdfItem[] = [
     isOfficialDoc: false,
   },
   {
-    id: 'pdf-pyq',
-    category: 'archives',
-    titleBn: '৪০তম–৪৬তম বিসিএস প্রশ্ন ও উত্তর ব্যাংক (৫৪টি)',
-    titleEn: '40th–46th BCS Verified Q&A Bank (54 MCQs)',
-    descriptionBn:
-      '৪০, ৪১, ৪৩, ৪৪, ৪৫ ও ৪৬তম বিসিএস প্রিলিমিনারির যাচাইকৃত ৫৪টি প্রশ্ন, সঠিক উত্তর ও বিস্তারিত ব্যাখ্যা।',
-    descriptionEn:
-      '54 verified Preliminary questions across 40th–46th BCS batches with answer highlights & explanations.',
-    filePath: '/pdfs/02-bcs-previous-years-40th-46th.pdf',
-    fileName: '02-bcs-previous-years-40th-46th.pdf',
-    sizeKb: 550,
-    tagBn: 'বিগত প্রশ্ন PDF',
-    tagEn: 'Past Q&A PDF',
-    sourceLabel: 'বিগত বিসিএস আর্কাইভ (যাচাইকৃত)',
-    isOfficialDoc: false,
-  },
-  {
-    id: 'pdf-notes',
-    category: 'textbooks',
-    titleBn: 'প্রিলিমিনারি ১০ বিষয়ের ২৪ অধ্যায় মাস্টার নোটস',
-    titleEn: 'All 10 Subjects Master Notes (24 Chapters)',
-    descriptionBn:
-      'বাংলা সাহিত্য-ব্যাকরণ-বাগধারা, ইংরেজি গ্রামার-সাহিত্য-উদ্ধৃতি, সংবিধান, ১৯৫২–৭১ ইতিহাস, জাতিসংঘ, গণিত, বিজ্ঞান, আইসিটি, মানসিক দক্ষতা, সুশাসন ও ভূগোল।',
-    descriptionEn:
-      '24 comprehensive original revision chapters covering all 10 Preliminary subjects.',
-    filePath: '/pdfs/03-bcs-master-notes-10-subjects.pdf',
-    fileName: '03-bcs-master-notes-10-subjects.pdf',
-    sizeKb: 323,
-    tagBn: 'মাস্টার নোটস PDF',
-    tagEn: 'Master Notes PDF',
-    sourceLabel: 'বিসিএস অগ্রযাত্রা (NCTB ও bdlaws ভিত্তিক)',
-    isOfficialDoc: false,
-  },
-  {
-    id: 'pdf-constitution',
-    category: 'law_stats',
-    titleBn: 'গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধান (সম্পূর্ণ PDF)',
-    titleEn: 'Constitution of Bangladesh (Full Public PDF)',
-    descriptionBn:
-      'বাংলাদেশের সংবিধানের ২০১৮ সংশোধনী পর্যন্ত পূর্ণাঙ্গ ইংরেজি পাঠ — সরাসরি অ্যাপে পড়ুন বা অফলাইনে ডাউনলোড করুন।',
-    descriptionEn:
-      'Complete text of the Constitution of Bangladesh (through 2018 amendments) via Constitute Project.',
-    filePath: '/pdfs/bangladesh-constitution-2018.pdf',
-    fileName: 'bangladesh-constitution-2018.pdf',
-    sizeKb: 418,
-    tagBn: 'পূর্ণাঙ্গ দলিল PDF',
-    tagEn: 'Legal Document PDF',
-    sourceLabel: 'Constitute Project (Public Legal Text)',
-    isOfficialDoc: true,
-  },
-  {
-    id: 'pdf-syllabus',
-    category: 'official_exam',
-    titleBn: 'প্রিলিমিনারি ও লিখিত সিলেবাস চেকলিস্ট (৪৯ টপিক)',
-    titleEn: 'Printable Syllabus Checklist (49 Subtopics + 900)',
-    descriptionBn:
-      'প্রিন্ট করে টিক দেওয়ার উপযোগী ১০ বিষয়ের ৪৯টি সাবটপিক এবং লিখিত ৯০০ নম্বরের ৬টি পেপার বণ্টন।',
-    descriptionEn:
-      'Printable tick-box sheet covering 49 Preliminary subtopics and 6 Written papers totaling 900 marks.',
-    filePath: '/pdfs/04-bcs-syllabus-checklist.pdf',
-    fileName: '04-bcs-syllabus-checklist.pdf',
-    sizeKb: 123,
-    tagBn: 'চেকলিস্ট PDF',
-    tagEn: 'Checklist PDF',
-    sourceLabel: 'বিসিএস অগ্রযাত্রা সিলেবাস কাঠামো',
-    isOfficialDoc: false,
-  },
-  {
     id: 'pdf-vocab',
     category: 'textbooks',
-    titleBn: 'ফ্ল্যাশকার্ড (৫৫) ও ভোকাবুলারি প্যাক (৬০)',
-    titleEn: 'Flashcards (55) & Bilingual Vocabulary (60)',
+    titleBn: 'ফ্ল্যাশকার্ড (৭৫) ও ভোকাবুলারি প্যাক (৬০)',
+    titleEn: 'Flashcards (75) & Bilingual Vocabulary (60)',
     descriptionBn:
-      'দ্রুত রিভিশনের জন্য ৫৫টি উচ্চ-ফলনশীল ফ্ল্যাশকার্ড এবং ৬০টি ইংরেজি ও বাংলা শব্দভান্ডার, শুদ্ধ বানান ও বাগধারা।',
+      'দ্রুত রিভিশনের জন্য ৭৫টি উচ্চ-ফলনশীল ফ্ল্যাশকার্ড এবং ৬০টি ইংরেজি ও বাংলা শব্দভান্ডার, শুদ্ধ বানান ও বাগধারা।',
     descriptionEn:
-      '55 high-yield flashcards paired with 60 English/Bangla vocabulary, spelling & idiom entries.',
+      '75 high-yield flashcards paired with 60 English/Bangla vocabulary, spelling & idiom entries.',
     filePath: '/pdfs/05-bcs-vocabulary-flashcards.pdf',
     fileName: '05-bcs-vocabulary-flashcards.pdf',
-    sizeKb: 388,
+    sizeKb: 437,
     tagBn: 'রিভিশন প্যাক PDF',
     tagEn: 'Revision Pack PDF',
     sourceLabel: 'বিসিএস অগ্রযাত্রা মৌলিক সংকলন',
+    isOfficialDoc: false,
+  },
+  {
+    id: 'pdf-bn-ek-kothay',
+    category: 'textbooks',
+    titleBn: 'বাংলা এক কথায় প্রকাশ, বাগধারা ও বিপরীত শব্দ',
+    titleEn: 'Bangla One-Word Substitutions & Idioms',
+    descriptionBn:
+      'বিসিএস প্রিলিমিনারি ও লিখিত বাংলায় বারবার আসা এক কথায় প্রকাশ, বাগধারা, বিপরীতার্থক শব্দ ও বানান শুদ্ধির সংকলন।',
+    descriptionEn:
+      'High-yield Bangla one-word substitutions, idioms, antonyms & spelling rules.',
+    filePath: '/pdfs/13-bcs-bangla-ek-kothay-bagdhara.pdf',
+    fileName: '13-bcs-bangla-ek-kothay-bagdhara.pdf',
+    sizeKb: 82,
+    tagBn: 'বাংলা ব্যাকরণ PDF',
+    tagEn: 'Bangla PDF',
+    sourceLabel: 'বিসিএস অগ্রযাত্রা (NCTB ব্যাকরণ ভিত্তিক)',
+    isOfficialDoc: false,
+  },
+  {
+    id: 'pdf-en-quotes',
+    category: 'textbooks',
+    titleBn: 'English Synonyms, Literary Terms & Classic Quotes',
+    titleEn: 'English Synonyms, Literary Terms & Quotes',
+    descriptionBn:
+      'Shakespeare, Romantic কবিদের উদ্ধৃতি, সাহিত্য অলংকার (Simile/Metaphor/Irony), Synonyms ও Prepositions।',
+    descriptionEn:
+      'Classic English literature quotes, literary devices, high-yield synonyms/antonyms & grammar.',
+    filePath: '/pdfs/14-bcs-english-synonyms-literature-quotes.pdf',
+    fileName: '14-bcs-english-synonyms-literature-quotes.pdf',
+    sizeKb: 89,
+    tagBn: 'English PDF',
+    tagEn: 'English PDF',
+    sourceLabel: 'বিসিএস অগ্রযাত্রা মৌলিক ইংরেজি নোট',
     isOfficialDoc: false,
   },
   {
@@ -196,123 +342,21 @@ export const BCS_PDF_LIBRARY: BcsPdfItem[] = [
     isOfficialDoc: false,
   },
   {
-    id: 'pdf-mcq',
-    category: 'archives',
-    titleBn: 'বিষয়ভিত্তিক অনুশীলন MCQ ওয়ার্কবুক (৮৯টি)',
-    titleEn: 'Subject-Wise Practice MCQ Workbook (89)',
-    descriptionBn:
-      '১০টি বিষয়ের ৮৯টি মৌলিক ও যাচাইকৃত অনুশীলন MCQ প্রশ্নপত্র এবং শেষে পূর্ণাঙ্গ উত্তরমালা ও ব্যাখ্যা।',
-    descriptionEn:
-      '89 original conceptual & verified-fact MCQs across all 10 Preliminary subjects with full answer key.',
-    filePath: '/pdfs/08-bcs-practice-mcq-workbook.pdf',
-    fileName: '08-bcs-practice-mcq-workbook.pdf',
-    sizeKb: 802,
-    tagBn: 'ওয়ার্কবুক PDF',
-    tagEn: 'Workbook PDF',
-    sourceLabel: 'বিসিএস অগ্রযাত্রা মৌলিক অনুশীলন',
-    isOfficialDoc: false,
-  },
-  {
-    id: 'pdf-bd-timeline',
+    id: 'pdf-constitution',
     category: 'law_stats',
-    titleBn: 'বাংলাদেশের সংবিধান ও ১৯৫২–১৯৭১ কালপঞ্জি',
-    titleEn: 'BD Constitution Articles & 1952–1971 Timeline',
+    titleBn: 'গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধান (সম্পূর্ণ PDF)',
+    titleEn: 'Constitution of Bangladesh (Full Public PDF)',
     descriptionBn:
-      'সংবিধানের অনুচ্ছেদ ১–১৩৭, সাংবিধানিক প্রতিষ্ঠান, ভাষা আন্দোলন থেকে মুক্তিযুদ্ধ এবং বাংলাদেশের নদ-নদী ও সীমানা।',
+      'বাংলাদেশের সংবিধানের ২০১৮ সংশোধনী পর্যন্ত পূর্ণাঙ্গ ইংরেজি পাঠ — সরাসরি অ্যাপে পড়ুন বা অফলাইনে ডাউনলোড করুন।',
     descriptionEn:
-      'Essential Constitution articles, constitutional bodies, 1952–1971 timeline, and Bangladesh geography.',
-    filePath: '/pdfs/09-bcs-bangladesh-constitution-timeline.pdf',
-    fileName: '09-bcs-bangladesh-constitution-timeline.pdf',
-    sizeKb: 101,
-    tagBn: 'বাংলাদেশ হ্যান্ডবুক PDF',
-    tagEn: 'Bangladesh PDF',
-    sourceLabel: 'bdlaws.minlaw.gov.bd ও NCTB ভিত্তিক',
-    isOfficialDoc: false,
-  },
-  {
-    id: 'pdf-intl-treaties',
-    category: 'international',
-    titleBn: 'আন্তর্জাতিক সংস্থা, সদর দপ্তর ও পরিবেশ চুক্তি',
-    titleEn: 'International Orgs, HQs & Climate Treaties',
-    descriptionBn:
-      'জাতিসংঘের ৬টি অঙ্গ, বিশেষায়িত সংস্থা, SAARC/BIMSTEC/ASEAN/EU, রামসার/মন্ট্রিল/প্যারিস চুক্তি ও বিশ্বদিবস।',
-    descriptionEn:
-      'UN organs, agencies, regional blocs, Ramsar/Montreal/Kyoto/Paris accords, and UN days.',
-    filePath: '/pdfs/10-bcs-international-orgs-treaties.pdf',
-    fileName: '10-bcs-international-orgs-treaties.pdf',
-    sizeKb: 98,
-    tagBn: 'আন্তর্জাতিক PDF',
-    tagEn: 'Global Affairs PDF',
-    sourceLabel: 'United Nations Official Info ভিত্তিক',
-    isOfficialDoc: false,
-  },
-  {
-    id: 'pdf-sci-math-ict',
-    category: 'textbooks',
-    titleBn: 'গণিত, বিজ্ঞান, আইসিটি ও মানসিক দক্ষতা চিট-শিট',
-    titleEn: 'Math, Science, ICT & Mental Ability Cheat Sheet',
-    descriptionBn:
-      'বীজগণিত, কাজ-সময়, নৌকা-স্রোত, রক্ত-রোগ-এসিড, SI একক, সংখ্যা পদ্ধতি, OSI লেয়ার, IPv4/IPv6 ও সাইবার নিরাপত্তা।',
-    descriptionEn:
-      'Formula & concept cheat sheet for Math, Biology/Chemistry, ICT networking/security & Mental Ability.',
-    filePath: '/pdfs/11-bcs-math-science-ict-cheatsheet.pdf',
-    fileName: '11-bcs-math-science-ict-cheatsheet.pdf',
-    sizeKb: 158,
-    tagBn: 'চিট-শিট PDF',
-    tagEn: 'Cheat Sheet PDF',
-    sourceLabel: 'NCTB গণিত, বিজ্ঞান ও HSC ICT ভিত্তিক',
-    isOfficialDoc: false,
-  },
-  {
-    id: 'pdf-bn-en-grammar',
-    category: 'textbooks',
-    titleBn: 'বাংলা ও ইংরেজি সাহিত্য ও ব্যাকরণ হ্যান্ডবুক',
-    titleEn: 'Bangla & English Literature + Grammar Handbook',
-    descriptionBn:
-      'চর্যাপদ থেকে আধুনিক যুগ, সন্ধি-কারক-সমাস-বানান, English Eras, Conditionals, S-V Agreement, Prepositions ও Idioms।',
-    descriptionEn:
-      'Complete quick-revision handbook covering Bangla & English literature periods and core grammar rules.',
-    filePath: '/pdfs/12-bcs-english-bangla-grammar-handbook.pdf',
-    fileName: '12-bcs-english-bangla-grammar-handbook.pdf',
-    sizeKb: 117,
-    tagBn: 'ভাষা ও সাহিত্য PDF',
-    tagEn: 'Literature PDF',
-    sourceLabel: 'বিসিএস অগ্রযাত্রা (NCTB ভিত্তিক)',
-    isOfficialDoc: false,
-  },
-  {
-    id: 'pdf-bn-ek-kothay',
-    category: 'textbooks',
-    titleBn: 'বাংলা এক কথায় প্রকাশ, বাগধারা ও বিপরীত শব্দ',
-    titleEn: 'Bangla One-Word Substitutions & Idioms',
-    descriptionBn:
-      'বিসিএস প্রিলিমিনারি ও লিখিত বাংলায় বারবার আসা এক কথায় প্রকাশ, বাগধারা, বিপরীতার্থক শব্দ ও বানান শুদ্ধির সংকলন।',
-    descriptionEn:
-      'High-yield Bangla one-word substitutions, idioms, antonyms & spelling rules.',
-    filePath: '/pdfs/13-bcs-bangla-ek-kothay-bagdhara.pdf',
-    fileName: '13-bcs-bangla-ek-kothay-bagdhara.pdf',
-    sizeKb: 80,
-    tagBn: 'বাংলা ব্যাকরণ PDF',
-    tagEn: 'Bangla PDF',
-    sourceLabel: 'বিসিএস অগ্রযাত্রা (NCTB ব্যাকরণ ভিত্তিক)',
-    isOfficialDoc: false,
-  },
-  {
-    id: 'pdf-en-quotes',
-    category: 'textbooks',
-    titleBn: 'English Synonyms, Literary Terms & Classic Quotes',
-    titleEn: 'English Synonyms, Literary Terms & Quotes',
-    descriptionBn:
-      'Shakespeare, Romantic কবিদের উদ্ধৃতি, সাহিত্য অলংকার (Simile/Metaphor/Irony), Synonyms ও Prepositions।',
-    descriptionEn:
-      'Classic English literature quotes, literary devices, high-yield synonyms/antonyms & grammar.',
-    filePath: '/pdfs/14-bcs-english-synonyms-literature-quotes.pdf',
-    fileName: '14-bcs-english-synonyms-literature-quotes.pdf',
-    sizeKb: 89,
-    tagBn: 'English PDF',
-    tagEn: 'English PDF',
-    sourceLabel: 'বিসিএস অগ্রযাত্রা মৌলিক ইংরেজি নোট',
-    isOfficialDoc: false,
+      'Complete text of the Constitution of Bangladesh (through 2018 amendments) via Constitute Project.',
+    filePath: '/pdfs/bangladesh-constitution-2018.pdf',
+    fileName: 'bangladesh-constitution-2018.pdf',
+    sizeKb: 418,
+    tagBn: 'পূর্ণাঙ্গ দলিল PDF',
+    tagEn: 'Legal Document PDF',
+    sourceLabel: 'Constitute Project (Public Legal Text)',
+    isOfficialDoc: true,
   },
   {
     id: 'pdf-udhr',

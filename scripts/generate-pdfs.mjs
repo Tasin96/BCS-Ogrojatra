@@ -45,6 +45,11 @@ import {
   MEGA_VOCAB,
   MEGA_WRITTEN_PROMPTS,
 } from '../src/data/megaExpansionPack.ts';
+import {
+  SUPER_FLASHCARDS,
+  SUPER_QUESTIONS,
+  SUPER_STUDY_NOTES,
+} from '../src/data/superRevisionPack.ts';
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, 'public', 'pdfs');
@@ -146,6 +151,7 @@ h3 { font-size: 11pt; color: #2B1D21; margin: 10px 0 4px 0; }
   margin-bottom: 10px;
   break-inside: avoid;
 }
+.card.flow { break-inside: auto; }
 .card.highlight { background: #F7EEE5; border-color: #DDAEAD; }
 .badge {
   display: inline-block; font-size: 8pt; font-weight: 700;
@@ -198,11 +204,28 @@ const subjectById = new Map(EXAM_SUBJECTS_REFERENCE.map((s) => [s.id, s]));
 const prelimSubjects = EXAM_SUBJECTS_REFERENCE.filter((s) => s.stageId === 'preliminary');
 const writtenSubjects = EXAM_SUBJECTS_REFERENCE.filter((s) => s.stageId === 'written_general');
 const allSyllabus = [...SEED_SYLLABUS_NODES, ...EXTRA_SYLLABUS_NODES, ...DEEP_SYLLABUS_NODES];
-const allNotes = [...SEED_STUDY_NOTES, ...EXTRA_STUDY_NOTES, ...DEEP_STUDY_NOTES, ...MEGA_STUDY_NOTES];
-const allPracticeQuestions = [...SEED_QUESTIONS, ...DEEP_PRACTICE_QUESTIONS, ...MEGA_QUESTIONS];
+const allNotes = [
+  ...SUPER_STUDY_NOTES,
+  ...SEED_STUDY_NOTES,
+  ...EXTRA_STUDY_NOTES,
+  ...DEEP_STUDY_NOTES,
+  ...MEGA_STUDY_NOTES,
+];
+const allPracticeQuestions = [
+  ...SUPER_QUESTIONS,
+  ...DEEP_PRACTICE_QUESTIONS,
+  ...MEGA_QUESTIONS,
+  ...SEED_QUESTIONS,
+];
 const allWritten = [...SEED_WRITTEN_PROMPTS, ...MEGA_WRITTEN_PROMPTS];
 const allViva = [...SEED_VIVA_QUESTIONS, ...MEGA_VIVA_QUESTIONS];
-const allFlashcards = [...SEED_FLASHCARDS, ...EXTRA_FLASHCARDS, ...DEEP_FLASHCARDS, ...MEGA_FLASHCARDS];
+const allFlashcards = [
+  ...SUPER_FLASHCARDS,
+  ...SEED_FLASHCARDS,
+  ...EXTRA_FLASHCARDS,
+  ...DEEP_FLASHCARDS,
+  ...MEGA_FLASHCARDS,
+];
 const allVocab = [...SEED_VOCAB, ...EXTRA_VOCAB, ...DEEP_VOCAB, ...MEGA_VOCAB];
 
 function wrapDoc(titleBn, subtitleBn, badgeBn, bodyHtml, sourceNote) {
@@ -385,7 +408,7 @@ function renderPdf(filename, html) {
         .split('\n\n')
         .map((p) => `<p class="para">${esc(p)}</p>`)
         .join('');
-      return `<div class="card">
+      return `<div class="card${n.bodyBn.length > 900 ? ' flow' : ''}">
         <span class="badge">${bn(i + 1)}</span>
         ${subj ? `<span class="badge soft">${esc(subj.nameBn)}</span>` : ''}
         <h3>${esc(n.titleBn)}</h3>
@@ -441,11 +464,12 @@ function renderPdf(filename, html) {
       <tr><td colspan="2"><strong>মোট (লিখিত — সাধারণ ক্যাডার)</strong></td><td style="text-align:center"><strong>৯০০</strong></td></tr>
     </table>`;
 
+  const subtopicCount = allSyllabus.filter((n) => n.level === 'subtopic').length;
   renderPdf(
     '04-bcs-syllabus-checklist.pdf',
     wrapDoc(
       'বিসিএস প্রিলিমিনারি ও লিখিত সম্পূর্ণ সিলেবাস চেকলিস্ট',
-      'প্রিন্ট করে টিক দেওয়ার উপযোগী ১০ বিষয়ের ৩৪টি সাবটপিক এবং লিখিত ৯০০ নম্বরের পেপার বণ্টন',
+      `প্রিন্ট করে টিক দেওয়ার উপযোগী ১০ বিষয়ের ${bn(subtopicCount)}টি সাবটপিক এবং লিখিত ৯০০ নম্বরের পেপার বণ্টন`,
       'প্রিন্টেবল চেকলিস্ট PDF',
       `<h2>১. প্রিলিমিনারি পরীক্ষা (২০০ নম্বর)</h2>${prelimTable}
        <h2>২. লিখিত পরীক্ষা — সাধারণ ক্যাডার (৯০০ নম্বর)</h2>${writtenTable}`,
@@ -479,7 +503,7 @@ function renderPdf(filename, html) {
     '05-bcs-vocabulary-flashcards.pdf',
     wrapDoc(
       'বিসিএস ফ্ল্যাশকার্ড ও দ্বিভাষিক ভোকাবুলারি প্যাক',
-      'দ্রুত রিভিশনের জন্য ৫৫টি উচ্চ-ফলনশীল ফ্ল্যাশকার্ড এবং ৬০টি ইংরেজি ও বাংলা শব্দভান্ডার, শুদ্ধ বানান ও বাগধারা',
+      `দ্রুত রিভিশনের জন্য ${bn(allFlashcards.length)}টি উচ্চ-ফলনশীল ফ্ল্যাশকার্ড এবং ${bn(allVocab.length)}টি ইংরেজি ও বাংলা শব্দভান্ডার, শুদ্ধ বানান ও বাগধারা`,
       'রিভিশন প্যাক PDF',
       `<h2>১. গুরুত্বপূর্ণ ফ্ল্যাশকার্ড (${bn(allFlashcards.length)}টি)</h2>
        <table><tr><th>#</th><th>বিষয়</th><th>প্রশ্ন / সংকেত</th><th>উত্তর</th></tr>${fcRows}</table>
@@ -592,7 +616,7 @@ function renderNotesPack(filename, titleBn, subtitleBn, badgeBn, noteIds) {
         .split('\n\n')
         .map((p) => `<p class="para">${esc(p)}</p>`)
         .join('');
-      return `<div class="card">
+      return `<div class="card${n.bodyBn.length > 900 ? ' flow' : ''}">
         <span class="badge">${bn(i + 1)}</span>
         ${subj ? `<span class="badge soft">${esc(subj.nameBn)}</span>` : ''}
         <h3>${esc(n.titleBn)}</h3>
@@ -658,4 +682,22 @@ renderNotesPack(
   'Shakespeare, Romantic Poets, Literary Devices, High-Yield Synonyms, Antonyms & Prepositions',
   'English Prep PDF',
   ['note-en-synonyms-quotes', 'note-en-literature-eras', 'note-en-grammar-rules'],
+);
+
+// 15. Super Golden One-Liners (Last-Minute Top Priority Revision Sheet)
+renderNotesPack(
+  '15-bcs-super-golden-one-liners.pdf',
+  'লাস্ট-মিনিট রিভিশন: ৫০টি সোনালি তথ্য (Top Priority)',
+  'পরীক্ষার আগের রাতে ১০টি বিষয়ের সবচেয়ে গুরুত্বপূর্ণ ৫০টি তথ্য এক নজরে',
+  'সর্বোচ্চ গুরুত্বপূর্ণ PDF',
+  ['note-super-one-liners'],
+);
+
+// 16. World Geography, Straits, Canals, Discoveries & Bangladesh Rivers
+renderNotesPack(
+  '16-bcs-world-geo-discoveries-table.pdf',
+  'বিশ্ব ভূগোল, প্রণালী, খাল, আবিষ্কার ও বাংলাদেশের নদী',
+  'আন্তর্জাতিক প্রণালী, খাল, মহাসাগরীয় খাত, বৈজ্ঞানিক আবিষ্কার এবং বাংলাদেশের নদ-নদী ও সুশাসন',
+  'সাধারণ জ্ঞান PDF',
+  ['note-world-geo-capitals-straits', 'note-geo-bd-rivers-ethics'],
 );

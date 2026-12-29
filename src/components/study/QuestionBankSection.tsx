@@ -34,19 +34,22 @@ export function QuestionBankSection() {
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return questions.filter((item) => {
-      if (subjectFilter !== 'all' && item.subjectId !== subjectFilter) return false;
-      if (typeFilter !== 'all' && item.questionType !== typeFilter) return false;
-      if (onlyBookmarked && !bookmarkedSet.has(item.id)) return false;
-      if (
-        q &&
-        !item.promptBn.toLowerCase().includes(q) &&
-        !item.promptEn.toLowerCase().includes(q)
-      ) {
-        return false;
-      }
-      return true;
-    });
+    const typeRank = { previous_year: 0, current_affairs: 1, practice: 2 } as const;
+    return questions
+      .filter((item) => {
+        if (subjectFilter !== 'all' && item.subjectId !== subjectFilter) return false;
+        if (typeFilter !== 'all' && item.questionType !== typeFilter) return false;
+        if (onlyBookmarked && !bookmarkedSet.has(item.id)) return false;
+        if (
+          q &&
+          !item.promptBn.toLowerCase().includes(q) &&
+          !item.promptEn.toLowerCase().includes(q)
+        ) {
+          return false;
+        }
+        return true;
+      })
+      .sort((a, b) => typeRank[a.questionType] - typeRank[b.questionType]);
   }, [questions, subjectFilter, typeFilter, onlyBookmarked, bookmarkedSet, search]);
 
   return (

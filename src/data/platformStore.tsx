@@ -62,6 +62,11 @@ import {
   MEGA_VOCAB,
   MEGA_WRITTEN_PROMPTS,
 } from './megaExpansionPack';
+import {
+  SUPER_FLASHCARDS,
+  SUPER_QUESTIONS,
+  SUPER_STUDY_NOTES,
+} from './superRevisionPack';
 import { useAuth } from '../auth/AuthContext';
 import { getSupabaseClient } from '../lib/supabase';
 import { generateId } from '../lib/url';
@@ -121,9 +126,21 @@ function createInitialUserState(): PersistedUserState {
   return {
     syllabusNodes: [...SEED_SYLLABUS_NODES, ...EXTRA_SYLLABUS_NODES, ...DEEP_SYLLABUS_NODES],
     completedSyllabusIds: [],
-    notes: [...SEED_STUDY_NOTES, ...EXTRA_STUDY_NOTES, ...DEEP_STUDY_NOTES, ...MEGA_STUDY_NOTES],
+    notes: [
+      ...SUPER_STUDY_NOTES,
+      ...SEED_STUDY_NOTES,
+      ...EXTRA_STUDY_NOTES,
+      ...DEEP_STUDY_NOTES,
+      ...MEGA_STUDY_NOTES,
+    ],
     noteAnnotations: {},
-    questions: [...PREVIOUS_YEAR_QUESTIONS, ...DEEP_PRACTICE_QUESTIONS, ...MEGA_QUESTIONS, ...SEED_QUESTIONS],
+    questions: [
+      ...PREVIOUS_YEAR_QUESTIONS,
+      ...SUPER_QUESTIONS,
+      ...DEEP_PRACTICE_QUESTIONS,
+      ...MEGA_QUESTIONS,
+      ...SEED_QUESTIONS,
+    ],
     bookmarkedQuestionIds: [],
     wrongQuestionIds: [],
     writtenPrompts: [...SEED_WRITTEN_PROMPTS, ...MEGA_WRITTEN_PROMPTS],
@@ -132,7 +149,13 @@ function createInitialUserState(): PersistedUserState {
     vivaChecklist: [],
     currentAffairs: SEED_CURRENT_AFFAIRS,
     routineBlocks: SEED_ROUTINE_BLOCKS,
-    flashcards: [...SEED_FLASHCARDS, ...EXTRA_FLASHCARDS, ...DEEP_FLASHCARDS, ...MEGA_FLASHCARDS],
+    flashcards: [
+      ...SUPER_FLASHCARDS,
+      ...SEED_FLASHCARDS,
+      ...EXTRA_FLASHCARDS,
+      ...DEEP_FLASHCARDS,
+      ...MEGA_FLASHCARDS,
+    ],
     vocabItems: [...SEED_VOCAB, ...EXTRA_VOCAB, ...DEEP_VOCAB, ...MEGA_VOCAB],
     reminder: { enabled: false, time: '20:00', lastNotifiedDate: null },
     lastSyncedAt: null,
@@ -146,12 +169,27 @@ function loadUserState(userId: string | null): PersistedUserState {
     if (!raw) return createInitialUserState();
     const parsed = JSON.parse(raw) as Partial<PersistedUserState>;
     const merged = { ...createInitialUserState(), ...parsed };
-    merged.questions = mergeById(merged.questions, [...PREVIOUS_YEAR_QUESTIONS, ...DEEP_PRACTICE_QUESTIONS, ...MEGA_QUESTIONS]);
+    merged.questions = mergeById(merged.questions, [
+      ...PREVIOUS_YEAR_QUESTIONS,
+      ...SUPER_QUESTIONS,
+      ...DEEP_PRACTICE_QUESTIONS,
+      ...MEGA_QUESTIONS,
+    ]);
     merged.syllabusNodes = mergeById(merged.syllabusNodes, [...EXTRA_SYLLABUS_NODES, ...DEEP_SYLLABUS_NODES]);
-    merged.notes = mergeById(merged.notes, [...EXTRA_STUDY_NOTES, ...DEEP_STUDY_NOTES, ...MEGA_STUDY_NOTES]);
+    merged.notes = mergeById(merged.notes, [
+      ...SUPER_STUDY_NOTES,
+      ...EXTRA_STUDY_NOTES,
+      ...DEEP_STUDY_NOTES,
+      ...MEGA_STUDY_NOTES,
+    ]);
     merged.writtenPrompts = mergeById(merged.writtenPrompts, [...SEED_WRITTEN_PROMPTS, ...MEGA_WRITTEN_PROMPTS]);
     merged.vivaQuestions = mergeById(merged.vivaQuestions, [...SEED_VIVA_QUESTIONS, ...MEGA_VIVA_QUESTIONS]);
-    merged.flashcards = mergeById(merged.flashcards, [...EXTRA_FLASHCARDS, ...DEEP_FLASHCARDS, ...MEGA_FLASHCARDS]);
+    merged.flashcards = mergeById(merged.flashcards, [
+      ...SUPER_FLASHCARDS,
+      ...EXTRA_FLASHCARDS,
+      ...DEEP_FLASHCARDS,
+      ...MEGA_FLASHCARDS,
+    ]);
     merged.vocabItems = mergeById(merged.vocabItems, [...EXTRA_VOCAB, ...DEEP_VOCAB, ...MEGA_VOCAB]);
     return merged;
   } catch {

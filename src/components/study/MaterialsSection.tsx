@@ -5,6 +5,7 @@ import {
   FileUp,
   Highlighter,
   Printer,
+  Star,
   Video,
   X,
 } from 'lucide-react';
@@ -16,6 +17,23 @@ import { GlassCard } from '../ui/GlassCard';
 import { GlassButton } from '../ui/GlassButton';
 import { Badge, SampleDataBadge } from '../ui/Badge';
 import { useToast } from '../ui/Toast';
+
+const PRIORITY_NOTE_IDS: readonly string[] = [
+  'note-super-one-liners',
+  'note-bd-constitution-articles',
+  'note-bd-history-timeline',
+  'note-bn-lit-eras',
+  'note-en-grammar-rules',
+  'note-math-formulas',
+  'note-ict-network-security',
+  'note-intl-orgs-hq',
+  'note-sci-biology-chem',
+  'note-world-geo-capitals-straits',
+];
+
+const PRIORITY_NOTE_RANK = new Map<string, number>(
+  PRIORITY_NOTE_IDS.map((id, index) => [id, index]),
+);
 
 export function MaterialsSection() {
   const { lang } = useLanguage();
@@ -30,7 +48,7 @@ export function MaterialsSection() {
 
   const [subjectFilter, setSubjectFilter] = useState<string>('all');
   const [onlyBookmarked, setOnlyBookmarked] = useState(false);
-  const [activeNoteId, setActiveNoteId] = useState<string | null>(notes[0]?.id ?? null);
+  const [activeNoteId, setActiveNoteId] = useState<string | null>(null);
   const [localPdfUrl, setLocalPdfUrl] = useState<string | null>(null);
   const [localPdfName, setLocalPdfName] = useState<string>('');
 
@@ -48,11 +66,17 @@ export function MaterialsSection() {
 
   const filteredNotes = useMemo(
     () =>
-      notes.filter((note) => {
-        if (subjectFilter !== 'all' && note.subjectId !== subjectFilter) return false;
-        if (onlyBookmarked && !noteAnnotations[note.id]?.isBookmarked) return false;
-        return true;
-      }),
+      notes
+        .filter((note) => {
+          if (subjectFilter !== 'all' && note.subjectId !== subjectFilter) return false;
+          if (onlyBookmarked && !noteAnnotations[note.id]?.isBookmarked) return false;
+          return true;
+        })
+        .sort((a, b) => {
+          const rankA = PRIORITY_NOTE_RANK.get(a.id) ?? Number.MAX_SAFE_INTEGER;
+          const rankB = PRIORITY_NOTE_RANK.get(b.id) ?? Number.MAX_SAFE_INTEGER;
+          return rankA - rankB;
+        }),
     [notes, subjectFilter, onlyBookmarked, noteAnnotations],
   );
 
@@ -168,9 +192,17 @@ export function MaterialsSection() {
                 )}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="text-xs font-semibold opacity-80">
-                    {subj ? (lang === 'bn' ? subj.nameBn : subj.nameEn) : ''}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {PRIORITY_NOTE_RANK.has(note.id) ? (
+                      <span className="inline-flex items-center gap-0.5 rounded-full bg-[#713B4B] px-2 py-0.5 text-[10px] font-bold text-white">
+                        <Star className="h-2.5 w-2.5 fill-current" aria-hidden="true" />
+                        {lang === 'bn' ? 'গুরুত্বপূর্ণ' : 'Priority'}
+                      </span>
+                    ) : null}
+                    <span className="text-xs font-semibold opacity-80">
+                      {subj ? (lang === 'bn' ? subj.nameBn : subj.nameEn) : ''}
+                    </span>
+                  </div>
                   {ann?.isBookmarked ? (
                     <Bookmark className="h-4 w-4 shrink-0 fill-current" aria-hidden="true" />
                   ) : null}
@@ -200,6 +232,12 @@ export function MaterialsSection() {
                           : subjectMap.get(activeNote.subjectId)!.nameEn
                         : ''}
                     </Badge>
+                    {PRIORITY_NOTE_RANK.has(activeNote.id) ? (
+                      <Badge variant="soft">
+                        <Star className="h-3 w-3 fill-current" aria-hidden="true" />
+                        {lang === 'bn' ? 'সর্বোচ্চ গুরুত্বপূর্ণ' : 'Top Priority'}
+                      </Badge>
+                    ) : null}
                     {activeNote.isSample ? (
                       <SampleDataBadge label={lang === 'bn' ? 'নমুনা তথ্য' : 'Sample Data'} />
                     ) : null}
