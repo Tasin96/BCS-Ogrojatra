@@ -1,13 +1,20 @@
-# BCS Ogrojatra — Android APK Build Guide (Capacitor)
+# BCS Ogrojatra — Android APK Build Guide (Capacitor 9)
 
-এই প্রজেক্টে Capacitor 9 (`android/`) আগে থেকেই কনফিগার করা আছে। একটি কোডবেস থেকেই ওয়েব অ্যাপ ও Android APK বিল্ড করা যায়।
+একটি কোডবেস থেকেই ওয়েব অ্যাপ এবং Android APK বিল্ড করার সম্পূর্ণ নির্দেশিকা।
 
-## ১. প্রয়োজনীয় টুলস (Windows / macOS / Linux)
-- **Node.js** 20+ এবং **npm**
-- **JDK 21** (Android Studio-এর ভেতরে যুক্ত থাকে)
-- **Android Studio** (Android SDK Platform 35+ ও Command-line Tools সহ)
+## ১. স্বয়ংক্রিয় পদ্ধতি (GitHub Actions — Android Studio ছাড়াই)
+1. GitHub রিপোজিটরি → **Settings → Secrets and variables → Actions**-এ যুক্ত করুন:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_PUBLISHABLE_KEY`
+2. **Actions → Build Android APK → Run workflow** ক্লিক করুন (অথবা `v1.0.0` ট্যাগ পুশ করুন)।
+3. বিল্ড শেষে **`bcs-ogrojatra-android-apk`** Artifact ডাউনলোড করে `.apk` ফোনে ইনস্টল করুন।
 
-## ২. ওয়েব বিল্ড ও Capacitor সিঙ্ক
+## ২. লোকাল বিল্ডের প্রয়োজনীয় টুলস (Windows / macOS / Linux)
+- **Node.js** 20+ ও **npm**
+- **JDK 21** (Temurin বা Android Studio-র bundled JDK)
+- **Android Studio** (Android SDK Platform 35+ ও Command-line Tools)
+
+## ৩. ওয়েব বিল্ড ও Capacitor সিঙ্ক
 ```bash
 npm install
 npm run build
@@ -15,29 +22,26 @@ npx cap sync android
 ```
 > প্রতিটি ওয়েব কোড, নোট বা PDF আপডেটের পর `npm run build` এবং `npx cap sync android` চালালেই নতুন কনটেন্ট `android/app/src/main/assets/public`-এ চলে যাবে।
 
-## ৩. Debug APK তৈরি (দ্রুত টেস্টের জন্য)
+## ৪. Debug APK তৈরি (লোকাল)
 Android Studio-তে প্রজেক্ট খুলুন:
 ```bash
 npx cap open android
 ```
-তারপর মেনু থেকে:
-**Build → Build Bundle(s) / APK(s) → Build APK(s)**
+মেনু থেকে: **Build → Build Bundle(s) / APK(s) → Build APK(s)**
 
 অথবা টার্মিনালে (`android/` ফোল্ডারে):
 ```powershell
 cd android
 .\gradlew.bat assembleDebug
 ```
-আউটপুট APK পাওয়া যাবে:
-`android/app/build/outputs/apk/debug/app-debug.apk`
+আউটপুট APK: `android/app/build/outputs/apk/debug/app-debug.apk`
 
-## ৪. Signed Release APK / Play Store AAB
+## ৫. Signed Release APK / Play Store AAB
 1. Android Studio → **Build → Generate Signed App Bundle or APK…**
-2. একটি নতুন **Keystore (`.jks`)** তৈরি করুন এবং পাসওয়ার্ড/ফাইল নিরাপদ ব্যাকআপে রাখুন (**কখনো Git-এ কমিট করবেন না!**)।
-3. **release** ভ্যারিয়েন্ট নির্বাচন করুন।
-4. Play Store-এ আপলোডের জন্য **AAB** (`app-release.aab`), আর সরাসরি ফোনে ইনস্টলের জন্য **APK** (`app-release.apk`) বেছে নিন।
+2. একটি নতুন `.jks` keystore তৈরি করুন (কখনো Git-এ কমিট করবেন না — `.gitignore`-এ ব্লক করা আছে)।
+3. `release` ভ্যারিয়েন্ট সিলেক্ট করুন (`minifyEnabled true` আগেই সেট করা আছে)।
 
-## ৫. পরিবেশ ও নিরাপত্তা চেক
-- ক্লায়েন্ট `.env`-এ কেবল `VITE_SUPABASE_URL` ও `VITE_SUPABASE_PUBLISHABLE_KEY` রাখুন (কখনো `service_role` কী নয়)।
-- অ্যাপটি প্রথমবার ইন্টারনেটসহ খুলে **Profile → Offline Pack Download** চাপলে নোট, প্রশ্ন ও সিলেবাস অফলাইনে ক্যাশ হয়ে যাবে।
-- বিল্ট-ইন ২৫টি PDF সরাসরি `public/pdfs/` থেকে অফলাইন APK অ্যাসেটের ভেতরেই যুক্ত থাকে।
+## ৬. Supabase ও সিকিউরিটি চেকলিস্ট
+- সব ৪টি SQL মাইগ্রেশন (`000001`–`000004`) Supabase SQL Editor-এ ক্রমানুসারে রান করুন।
+- কখনো `.env` বা `service_role` কী অ্যাপ বা Git-এ রাখবেন না।
+- `AndroidManifest.xml`-এ `allowBackup="false"` এবং `usesCleartextTraffic="false"` আগেই সক্রিয় আছে।

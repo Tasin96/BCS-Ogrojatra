@@ -49,6 +49,7 @@ describe('Cross-device study state backup & sync helpers', () => {
       bookmarkedQuestionIds: ['pyq-46-bn-1'],
       wrongQuestionIds: ['pyq-46-en-1'],
       vivaChecklist: ['docs'],
+      guidelineChecklist: ['chk-target-date', 'chk-pyq-analysis'],
       flashcards: [
         {
           id: 'fc-1',
@@ -103,6 +104,7 @@ describe('Cross-device study state backup & sync helpers', () => {
     expect(restored.completedSyllabusIds).toEqual(['syl-bn-1a']);
     expect(restored.bookmarkedQuestionIds).toEqual(['pyq-46-bn-1']);
     expect(restored.wrongQuestionIds).toEqual(['pyq-46-en-1']);
+    expect(restored.guidelineChecklist).toEqual(['chk-target-date', 'chk-pyq-analysis']);
     expect(restored.flashcards).toHaveLength(2);
     expect(restored.flashcards.find((c) => c.id === 'fc-1')?.reviewCount).toBe(2);
     expect(restored.vocabItems).toHaveLength(2);

@@ -134,6 +134,7 @@ interface PersistedUserState {
   writtenSubmissions: Record<string, WrittenSubmission>;
   vivaQuestions: VivaQuestion[];
   vivaChecklist: string[];
+  guidelineChecklist: string[];
   currentAffairs: CurrentAffairsItem[];
   routineBlocks: RoutineBlock[];
   flashcards: FlashcardItem[];
@@ -188,6 +189,7 @@ function createInitialUserState(): PersistedUserState {
     writtenSubmissions: {},
     vivaQuestions: [...SEED_VIVA_QUESTIONS, ...MEGA_VIVA_QUESTIONS],
     vivaChecklist: [],
+    guidelineChecklist: [],
     currentAffairs: VERIFIED_CURRENT_AFFAIRS,
     routineBlocks: [],
     flashcards: [
@@ -283,6 +285,8 @@ interface PlatformContextValue extends PersistedUserState {
   recordTestAttempt: (attempt: Omit<TestAttempt, 'id' | 'takenAt'>) => Promise<TestAttempt>;
   saveWrittenSubmission: (submission: Omit<WrittenSubmission, 'updatedAt'>) => void;
   toggleVivaChecklist: (itemKey: string) => void;
+  toggleGuidelineChecklist: (itemId: string) => void;
+  resetGuidelineChecklist: () => void;
   upsertNotice: (notice: Omit<NoticeItem, 'id' | 'updatedAt'> & { id?: string }) => Promise<void>;
   deleteNotice: (noticeId: string) => Promise<void>;
   updateExamStage: (stage: ExamStage) => Promise<void>;
@@ -781,6 +785,22 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const toggleGuidelineChecklist = useCallback((itemId: string) => {
+    setState((prev) => {
+      const exists = prev.guidelineChecklist.includes(itemId);
+      return {
+        ...prev,
+        guidelineChecklist: exists
+          ? prev.guidelineChecklist.filter((id) => id !== itemId)
+          : [...prev.guidelineChecklist, itemId],
+      };
+    });
+  }, []);
+
+  const resetGuidelineChecklist = useCallback(() => {
+    setState((prev) => ({ ...prev, guidelineChecklist: [] }));
+  }, []);
+
   const upsertNotice = useCallback(
     async (notice: Omit<NoticeItem, 'id' | 'updatedAt'> & { id?: string }) => {
       const client = getSupabaseClient();
@@ -905,6 +925,42 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
     setState((prev) => ({ ...prev, reminder: { ...prev.reminder, ...next } }));
   }, []);
 
+  // Actually fire daily study reminder notification once per day while app is open
+  useEffect(() => {
+    if (!state.reminder.enabled) return;
+    if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+
+    const checkAndNotify = () => {
+      const now = new Date();
+      const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      if (state.reminder.lastNotifiedDate === todayIso) return;
+      const parts = state.reminder.time.split(':');
+      const hh = Number(parts[0]);
+      const mm = Number(parts[1]);
+      if (!Number.isFinite(hh) || !Number.isFinite(mm)) return;
+      const currentMins = now.getHours() * 60 + now.getMinutes();
+      const targetMins = hh * 60 + mm;
+      if (currentMins >= targetMins) {
+        try {
+          new Notification('বিসিএস অগ্রযাত্রা — পড়ার সময় হয়েছে', {
+            body: 'আজকের সিলেবাস লক্ষ্য ও মডেল টেস্ট রিভিশন শুরু করুন।',
+            icon: '/icons/app-mark.svg',
+          });
+          setState((prev) => ({
+            ...prev,
+            reminder: { ...prev.reminder, lastNotifiedDate: todayIso },
+          }));
+        } catch {
+          // Ignore Notification errors in restricted WebViews
+        }
+      }
+    };
+
+    checkAndNotify();
+    const timerId = window.setInterval(checkAndNotify, 30_000);
+    return () => window.clearInterval(timerId);
+  }, [state.reminder.enabled, state.reminder.time, state.reminder.lastNotifiedDate]);
+
   const downloadOfflineStudyPack = useCallback(async () => {
     const pack = {
       stages,
@@ -1028,6 +1084,8 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
       recordTestAttempt,
       saveWrittenSubmission,
       toggleVivaChecklist,
+      toggleGuidelineChecklist,
+      resetGuidelineChecklist,
       upsertNotice,
       deleteNotice,
       updateExamStage,
@@ -1076,6 +1134,8 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
       recordTestAttempt,
       saveWrittenSubmission,
       toggleVivaChecklist,
+      toggleGuidelineChecklist,
+      resetGuidelineChecklist,
       upsertNotice,
       deleteNotice,
       updateExamStage,

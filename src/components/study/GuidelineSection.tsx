@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   BookOpen,
@@ -123,62 +123,35 @@ const PREPARATION_CHECKLIST: ChecklistItemDef[] = [
     labelEn: 'Practice weekly written prompts & review Viva checklist',
     hintBn: 'প্রিলির পাশাপাশি ৯০০ নম্বরের লিখিত ও ১০০ নম্বরের ভাইভার ভিত্তি গড়ুন।',
     hintEn: 'Build parallel readiness for 900-mark Written & 100-mark Viva.',
-    to: '/study?tab=written',
+    to: '/test?tab=written',
   },
 ];
-
-function getChecklistKey(userId: string | undefined): string {
-  return `bcs_ogrojatra_guideline_checklist_${userId ?? 'guest'}_v1`;
-}
-
-function loadCheckedIds(storageKey: string): string[] {
-  try {
-    const raw = localStorage.getItem(storageKey);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw) as unknown;
-    return Array.isArray(parsed) ? parsed.filter((v): v is string => typeof v === 'string') : [];
-  } catch {
-    return [];
-  }
-}
 
 export function GuidelineSection() {
   const { lang } = useLanguage();
   const { user } = useAuth();
-  const { syllabusNodes, completedSyllabusIds, questions, flashcards } = usePlatformData();
+  const {
+    syllabusNodes,
+    completedSyllabusIds,
+    questions,
+    flashcards,
+    guidelineChecklist,
+    toggleGuidelineChecklist,
+    resetGuidelineChecklist,
+  } = usePlatformData();
   const [planMonths, setPlanMonths] = useState<'3' | '6' | '12'>('6');
   const activePlan = STUDY_PLANS.find((p) => String(p.months) === planMonths) ?? STUDY_PLANS[1]!;
 
-  const storageKey = getChecklistKey(user?.id);
-  const [checkedIds, setCheckedIds] = useState<string[]>(() => loadCheckedIds(storageKey));
-
-  useEffect(() => {
-    setCheckedIds(loadCheckedIds(storageKey));
-  }, [storageKey]);
-
-  const checkedSet = useMemo(() => new Set(checkedIds), [checkedIds]);
+  const checkedSet = useMemo(() => new Set(guidelineChecklist), [guidelineChecklist]);
   const completedCount = PREPARATION_CHECKLIST.filter((i) => checkedSet.has(i.id)).length;
   const pct = (completedCount / PREPARATION_CHECKLIST.length) * 100;
 
   function toggleItem(id: string) {
-    setCheckedIds((prev) => {
-      const next = prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id];
-      try {
-        localStorage.setItem(storageKey, JSON.stringify(next));
-      } catch {
-        // Ignore storage quota issues safely
-      }
-      return next;
-    });
+    toggleGuidelineChecklist(id);
   }
 
   function resetChecklist() {
-    setCheckedIds([]);
-    try {
-      localStorage.removeItem(storageKey);
-    } catch {
-      // Ignore storage errors safely
-    }
+    resetGuidelineChecklist();
   }
 
   const subtopicsTotal = useMemo(

@@ -14,6 +14,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { useAuth } from '../../auth/AuthContext';
 import { usePlatformData } from '../../data/platformStore';
 import { buildProportionalBlueprint } from '../../lib/examBlueprint';
+import { BCS_BATCHES } from '../../data/previousYearsSeed';
 import { formatNumber, formatPercent, toBanglaDigits } from '../../lib/format';
 import { cn } from '../../lib/cn';
 import { GlassCard } from '../ui/GlassCard';
@@ -63,6 +64,9 @@ export function ModelTestSection() {
   const [questionLimit, setQuestionLimit] = useState<10 | 20 | 50 | 100 | 200 | 0>(20);
   const [resultFilter, setResultFilter] = useState<'all' | 'wrong' | 'skipped'>('all');
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>(prelimSubjects[0]?.id ?? '');
+  const [selectedBatchId, setSelectedBatchId] = useState<string>(
+    () => searchParams.get('batch') || 'all',
+  );
   const [phase, setPhase] = useState<Phase>('setup');
   const [activeQuestions, setActiveQuestions] = useState<QuestionItem[]>([]);
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -241,7 +245,11 @@ export function ModelTestSection() {
       return questions.filter((q) => q.subjectId === selectedSubjectId);
     }
     if (mode === 'previous_year') {
-      return questions.filter((q) => q.questionType === 'previous_year');
+      return questions.filter(
+        (q) =>
+          q.questionType === 'previous_year' &&
+          (selectedBatchId === 'all' || q.examYearLabel === selectedBatchId),
+      );
     }
     if (mode === 'saved') {
       const savedSet = new Set(bookmarkedQuestionIds);
@@ -252,7 +260,7 @@ export function ModelTestSection() {
       return questions.filter((q) => wrongSet.has(q.id));
     }
     return questions;
-  }, [mode, questions, selectedSubjectId, bookmarkedQuestionIds, wrongQuestionIds]);
+  }, [mode, questions, selectedSubjectId, selectedBatchId, bookmarkedQuestionIds, wrongQuestionIds]);
 
   function startTest() {
     if (availablePool.length === 0) return;
@@ -830,6 +838,7 @@ export function ModelTestSection() {
           </label>
           <select
             id="model-test-subject"
+            name="modelTestSubject"
             value={selectedSubjectId}
             onChange={(e) => setSelectedSubjectId(e.target.value)}
             style={{ backgroundColor: 'var(--glass-input-bg)' }}
@@ -838,6 +847,31 @@ export function ModelTestSection() {
             {prelimSubjects.map((s) => (
               <option key={s.id} value={s.id}>
                 {lang === 'bn' ? s.nameBn : s.nameEn}
+              </option>
+            ))}
+          </select>
+        </div>
+      ) : null}
+
+      {mode === 'previous_year' ? (
+        <div className="max-w-sm space-y-1.5">
+          <label htmlFor="model-test-batch" className="text-sm font-medium text-ink">
+            {lang === 'bn' ? 'বিসিএস ব্যাচ নির্বাচন করুন' : 'Select BCS Batch'}
+          </label>
+          <select
+            id="model-test-batch"
+            name="modelTestBatch"
+            value={selectedBatchId}
+            onChange={(e) => setSelectedBatchId(e.target.value)}
+            style={{ backgroundColor: 'var(--glass-input-bg)' }}
+            className="min-h-11 w-full rounded-xl border border-line px-3.5 text-sm text-ink"
+          >
+            <option value="all">
+              {lang === 'bn' ? 'সব যাচাইকৃত ব্যাচ (২৫তম–৪৬তম)' : 'All verified batches (25th–46th)'}
+            </option>
+            {BCS_BATCHES.map((batch) => (
+              <option key={batch.id} value={batch.id}>
+                {lang === 'bn' ? batch.labelBn : batch.labelEn}
               </option>
             ))}
           </select>

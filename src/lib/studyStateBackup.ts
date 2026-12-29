@@ -73,6 +73,7 @@ export const userStudyStateDeltaSchema = z.object({
   wrongQuestionIds: z.array(z.string().max(120)).max(5000).default([]),
   writtenSubmissions: z.record(z.string(), writtenSubmissionSchema).default({}),
   vivaChecklist: z.array(z.string().max(120)).max(200).default([]),
+  guidelineChecklist: z.array(z.string().max(120)).max(100).default([]),
   routineBlocks: z.array(routineBlockSchema).max(200).default([]),
   customFlashcards: z.array(flashcardSchema).max(1000).default([]),
   flashcardProgress: z.record(z.string(), flashcardProgressSchema).default({}),
@@ -90,6 +91,7 @@ export interface SyncableUserSlice {
   wrongQuestionIds: string[];
   writtenSubmissions: Record<string, WrittenSubmission>;
   vivaChecklist: string[];
+  guidelineChecklist?: string[];
   routineBlocks: RoutineBlock[];
   flashcards: FlashcardItem[];
   vocabItems: VocabItem[];
@@ -131,6 +133,7 @@ export function extractStudyStateDelta(
     wrongQuestionIds: slice.wrongQuestionIds,
     writtenSubmissions: slice.writtenSubmissions,
     vivaChecklist: slice.vivaChecklist,
+    guidelineChecklist: slice.guidelineChecklist ?? [],
     routineBlocks: slice.routineBlocks,
     customFlashcards,
     flashcardProgress,
@@ -156,6 +159,9 @@ export function mergeStudyStateDelta(
   );
   const mergedWrong = Array.from(new Set([...current.wrongQuestionIds, ...delta.wrongQuestionIds]));
   const mergedViva = Array.from(new Set([...current.vivaChecklist, ...delta.vivaChecklist]));
+  const mergedGuideline = Array.from(
+    new Set([...(current.guidelineChecklist ?? []), ...delta.guidelineChecklist]),
+  );
 
   const mergedNotes: Record<string, NoteAnnotation> = { ...current.noteAnnotations };
   for (const [noteId, incoming] of Object.entries(delta.noteAnnotations)) {
@@ -202,6 +208,7 @@ export function mergeStudyStateDelta(
     wrongQuestionIds: mergedWrong,
     writtenSubmissions: mergedWritten,
     vivaChecklist: mergedViva,
+    guidelineChecklist: mergedGuideline,
     routineBlocks: mergedRoutine,
     flashcards: mergedFlashcards,
     vocabItems: mergedVocab,

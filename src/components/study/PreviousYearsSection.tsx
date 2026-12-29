@@ -210,18 +210,27 @@ export function PreviousYearsSection() {
       </GlassCard>
 
       {activeBatchMeta ? (
-        <div className="flex items-center gap-2 rounded-2xl border border-line-subtle bg-surface-elevated px-4 py-2.5 text-xs text-ink-muted">
-          <Info className="h-4 w-4 shrink-0 text-[#A65F70]" aria-hidden="true" />
-          <span>
-            <strong className="text-heading">
-              {lang === 'bn' ? activeBatchMeta.labelBn : activeBatchMeta.labelEn}
-            </strong>{' '}
-            — {lang === 'bn' ? 'পরীক্ষার তারিখ:' : 'Exam date:'}{' '}
-            {lang === 'bn' ? activeBatchMeta.examDateBn : activeBatchMeta.examDateEn} •{' '}
-            {lang === 'bn' ? 'সংগৃহীত যাচাইকৃত:' : 'Verified loaded:'}{' '}
-            {formatNumber(countByBatch.get(activeBatchMeta.id) ?? 0, lang)} /{' '}
-            {formatNumber(activeBatchMeta.expectedTotal, lang)}
-          </span>
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line-subtle bg-surface-elevated px-4 py-2.5 text-xs text-ink-muted">
+          <div className="flex items-center gap-2">
+            <Info className="h-4 w-4 shrink-0 text-[#A65F70]" aria-hidden="true" />
+            <span>
+              <strong className="text-heading">
+                {lang === 'bn' ? activeBatchMeta.labelBn : activeBatchMeta.labelEn}
+              </strong>{' '}
+              — {lang === 'bn' ? 'পরীক্ষার তারিখ:' : 'Exam date:'}{' '}
+              {lang === 'bn' ? activeBatchMeta.examDateBn : activeBatchMeta.examDateEn} •{' '}
+              {lang === 'bn' ? 'সংগৃহীত যাচাইকৃত:' : 'Verified loaded:'}{' '}
+              {formatNumber(countByBatch.get(activeBatchMeta.id) ?? 0, lang)} /{' '}
+              {formatNumber(activeBatchMeta.expectedTotal, lang)}
+            </span>
+          </div>
+          {(countByBatch.get(activeBatchMeta.id) ?? 0) > 0 ? (
+            <Link to={`/test?tab=model&mode=previous_year&batch=${encodeURIComponent(activeBatchMeta.id)}`}>
+              <GlassButton variant="primary" size="sm">
+                {lang === 'bn' ? 'এই ব্যাচের সময়বদ্ধ টেস্ট' : 'Timed Batch Test'}
+              </GlassButton>
+            </Link>
+          ) : null}
         </div>
       ) : null}
 
