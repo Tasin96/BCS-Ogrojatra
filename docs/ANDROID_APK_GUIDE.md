@@ -106,6 +106,7 @@ Transfer `app-debug.apk` to your Android phone and install it (allow "Install un
 ---
 
 ## 7. Android Performance & Offline Notes
+- **SDK version note**: `android/variables.gradle` is auto-configured by Capacitor 9 (`minSdkVersion = 26`, `compileSdkVersion = 37`, `targetSdkVersion = 37`). If your local Android Studio only has API 35/36 installed, install API 37 via SDK Manager (or lower `compileSdkVersion`/`targetSdkVersion` to match your installed SDK).
 - **Glassmorphism on low-end Android**: Long lists (subjects, syllabus, tasks) use `GlassCard variant="compact"` (no blur). Notes, PDF reader, MCQ and timed exam screens use `GlassCard variant="reading"` (`95%` opacity, no blur). Devices without `backdrop-filter` support automatically receive clean solid fallback colors.
 - **Bundled Bangla font**: `Hind Siliguri` (`400–700`) is bundled directly inside `dist/assets/` so Bangla renders offline with zero network dependency.
 - **Keep secrets out of git**: `android/local.properties`, `*.jks`, `*.keystore`, and `.env` are all listed in `.gitignore`.

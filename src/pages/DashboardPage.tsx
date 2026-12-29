@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  AlertTriangle,
   Award,
   Bell,
   BookOpen,
@@ -13,16 +14,16 @@ import {
   Target,
   Wrench,
 } from 'lucide-react';
-import type { DailyTask, TaskPriority } from '../types/domain';
+import type { DailyTask, DashboardSnapshot, TaskPriority } from '../types/domain';
 import { useAuth } from '../auth/AuthContext';
 import { useLanguage } from '../i18n/LanguageContext';
 import { usePlatformData } from '../data/platformStore';
 import { createDashboardRepository } from '../data/repositories';
-import { SAMPLE_STREAK } from '../data/sampleSeed';
 import { formatNumber, formatPercent } from '../lib/format';
 import { GlassCard } from '../components/ui/GlassCard';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { Skeleton } from '../components/ui/Skeleton';
+import { EmptyState } from '../components/ui/EmptyState';
 import { useToast } from '../components/ui/Toast';
 import { ExamCountdownCard } from '../components/dashboard/ExamCountdownCard';
 import { ExamStructureCard } from '../components/dashboard/ExamStructureCard';
@@ -42,37 +43,49 @@ export function DashboardPage() {
   const { user, updateProfile } = useAuth();
   const { lang, t } = useLanguage();
   const { showToast } = useToast();
-  const { stages, subjects, derivedSubjectProgress, attempts, notices } = usePlatformData();
+  const platform = usePlatformData();
 
+  const [remoteSnap, setRemoteSnap] = useState<DashboardSnapshot | null>(null);
   const [tasks, setTasks] = useState<DailyTask[]>([]);
   const [loadingTasks, setLoadingTasks] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
-  const repository = useMemo(
-    () => createDashboardRepository(Boolean(user?.isDemo)),
-    [user?.isDemo],
-  );
+  const isDemo = Boolean(user?.isDemo);
+  const repository = useMemo(() => createDashboardRepository(isDemo), [isDemo]);
+
+  const loadSnapshot = useCallback(async () => {
+    if (!user) return;
+    setLoadingTasks(true);
+    setLoadError(null);
+    try {
+      const snap = await repository.getDashboardSnapshot(user.id);
+      setRemoteSnap(snap);
+      setTasks(snap.tasks);
+    } catch (err) {
+      setLoadError(err instanceof Error ? err.message : t('dash.loadErrorDesc'));
+    } finally {
+      setLoadingTasks(false);
+    }
+  }, [repository, user, t]);
 
   useEffect(() => {
-    let active = true;
-    async function load() {
-      if (!user) return;
-      try {
-        const snap = await repository.getDashboardSnapshot(user.id);
-        if (active) setTasks(snap.tasks);
-      } finally {
-        if (active) setLoadingTasks(false);
-      }
-    }
-    void load();
-    return () => {
-      active = false;
-    };
-  }, [repository, user]);
+    void loadSnapshot();
+  }, [loadSnapshot]);
+
+  // In live Supabase mode use DB rows; in demo mode use live reactive PlatformDataStore
+  const stages = isDemo ? platform.stages : (remoteSnap?.stages ?? platform.stages);
+  const subjects = isDemo ? platform.subjects : (remoteSnap?.subjects ?? platform.subjects);
+  const subjectProgress = isDemo
+    ? platform.derivedSubjectProgress
+    : (remoteSnap?.progress ?? []);
+  const attempts = isDemo ? platform.attempts : (remoteSnap?.attempts ?? []);
+  const notices = isDemo ? platform.notices : (remoteSnap?.notices ?? []);
+  const streak = remoteSnap?.streak ?? { currentStreak: 0, longestStreak: 0, lastStudyDate: null };
 
   const metrics = useMemo(() => {
     let completedTopics = 0;
     let totalTopics = 0;
-    for (const p of derivedSubjectProgress) {
+    for (const p of subjectProgress) {
       completedTopics += p.completedTopics;
       totalTopics += p.totalTopics;
     }
@@ -101,7 +114,7 @@ export function DashboardPage() {
       tasksDone,
       tasksTotal: tasks.length,
     };
-  }, [derivedSubjectProgress, attempts, tasks]);
+  }, [subjectProgress, attempts, tasks]);
 
   const handleCreateTask = useCallback(
     async (input: { title: string; subjectId: string | null; priority: TaskPriority }) => {
@@ -158,7 +171,7 @@ export function DashboardPage() {
   );
 
   const usesSampleData =
-    Boolean(user?.isDemo) ||
+    isDemo ||
     notices.some((n) => n.isSample) ||
     attempts.some((a) => a.isSample);
 
@@ -170,7 +183,9 @@ export function DashboardPage() {
     { to: '/test?tab=model', label: lang === 'bn' ? 'মডেল টেস্ট' : 'Model Test', icon: ClipboardCheck },
     { to: '/tools', label: lang === 'bn' ? 'টুলস ও ফ্ল্যাশকার্ড' : 'Tools', icon: Wrench },
     { to: '/notices', label: lang === 'bn' ? 'নোটিশ' : 'Notices', icon: Bell },
-    { to: '/admin', label: lang === 'bn' ? 'অ্যাডমিন' : 'Admin', icon: ShieldCheck },
+    ...(isDemo || user?.role === 'admin'
+      ? [{ to: '/admin', label: lang === 'bn' ? 'অ্যাডমিন' : 'Admin', icon: ShieldCheck }]
+      : []),
   ];
 
   return (
@@ -183,8 +198,8 @@ export function DashboardPage() {
         <p className="text-sm text-ink-muted">{t('dash.subtitle')}</p>
       </div>
 
-      {/* Quick Navigation Shortcut Pills (great on mobile where sidebar is hidden) */}
-      <div className="flex gap-2 overflow-x-auto pb-1">
+      {/* Quick Navigation Shortcut Pills */}
+      <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
         {quickLinks.map(({ to, label, icon: Icon }) => (
           <Link
             key={to}
@@ -196,6 +211,16 @@ export function DashboardPage() {
           </Link>
         ))}
       </div>
+
+      {loadError ? (
+        <EmptyState
+          icon={<AlertTriangle className="h-6 w-6 text-danger" aria-hidden="true" />}
+          title={t('dash.loadErrorTitle')}
+          description={loadError}
+          actionLabel={t('app.retry')}
+          onAction={() => void loadSnapshot()}
+        />
+      ) : null}
 
       {/* Clear Sample Data notice */}
       {usesSampleData ? (
@@ -280,12 +305,12 @@ export function DashboardPage() {
             <Flame className="h-4 w-4 shrink-0 text-[#A65F70]" aria-hidden="true" />
           </div>
           <p className="text-2xl font-bold text-heading tabular-nums">
-            {formatNumber(SAMPLE_STREAK.currentStreak, lang)}{' '}
+            {formatNumber(streak.currentStreak, lang)}{' '}
             <span className="text-sm font-medium text-ink-muted">{t('dash.daysUnit')}</span>
           </p>
           <p className="inline-flex items-center gap-1 text-xs text-ink-muted">
             <Award className="h-3.5 w-3.5 text-[#A65F70]" aria-hidden="true" />
-            {t('dash.bestStreak')}: {formatNumber(SAMPLE_STREAK.longestStreak, lang)}{' '}
+            {t('dash.bestStreak')}: {formatNumber(streak.longestStreak, lang)}{' '}
             {t('dash.daysUnit')}
           </p>
         </GlassCard>
@@ -314,8 +339,8 @@ export function DashboardPage() {
         </div>
       </section>
 
-      {/* Subject-wise progress synced with Syllabus checkboxes */}
-      <SubjectProgressList subjects={subjects} progress={derivedSubjectProgress} />
+      {/* Subject-wise progress synced with Syllabus checkboxes / Supabase */}
+      <SubjectProgressList subjects={subjects} progress={subjectProgress} />
 
       {/* Notices & Official PSC Source Links */}
       <NoticesPreviewCard notices={notices} />

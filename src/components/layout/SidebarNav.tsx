@@ -11,6 +11,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { useAuth } from '../../auth/AuthContext';
 import { cn } from '../../lib/cn';
 import { AppLogo } from '../brand/AppLogo';
 import { Badge } from '../ui/Badge';
@@ -25,11 +26,14 @@ const PRIMARY_ITEMS = [
 
 export function SidebarNav() {
   const { lang, t } = useLanguage();
+  const { user } = useAuth();
 
   const secondaryItems = [
     { to: '/tools', label: lang === 'bn' ? 'টুলস ও ফ্ল্যাশকার্ড' : 'Study Tools', icon: Wrench },
     { to: '/notices', label: lang === 'bn' ? 'নোটিশ বোর্ড' : 'Notices', icon: Bell },
-    { to: '/admin', label: lang === 'bn' ? 'অ্যাডমিন প্যানেল' : 'Admin Panel', icon: ShieldCheck },
+    ...(user?.isDemo || user?.role === 'admin'
+      ? [{ to: '/admin', label: lang === 'bn' ? 'অ্যাডমিন প্যানেল' : 'Admin Panel', icon: ShieldCheck }]
+      : []),
     { to: '/design-system', label: t('nav.designSystem'), icon: Palette },
   ] as const;
 

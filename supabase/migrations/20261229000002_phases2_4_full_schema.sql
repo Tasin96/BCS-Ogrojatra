@@ -230,19 +230,92 @@ create table if not exists public.sync_idempotency_log (
   processed_at timestamptz not null default now()
 );
 
--- 9. Safe Leaderboard View (security_invoker = true, exposes anonymized display name + best %)
-create or replace view public.leaderboard_summary
-with (security_invoker = true) as
-select
-  p.id as user_id,
-  coalesce(nullif(p.full_name, ''), 'Candidate') as display_name,
-  count(t.id)::integer as attempts_count,
-  round(avg((t.score / nullif(t.max_score, 0)) * 100), 1) as avg_pct,
-  max(round((t.score / nullif(t.max_score, 0)) * 100, 1)) as best_pct
-from public.profiles p
-join public.test_attempts t on t.user_id = p.id
-where t.is_sample = false
-group by p.id, p.full_name;
+create index if not exists idx_written_prompts_subject on public.written_prompts (subject_id) where subject_id is not null;
+create index if not exists idx_user_written_submissions_prompt on public.user_written_submissions (prompt_id);
+create index if not exists idx_routine_blocks_subject on public.routine_blocks (subject_id) where subject_id is not null;
+create index if not exists idx_flashcards_subject on public.flashcards (subject_id) where subject_id is not null;
+create index if not exists idx_sync_idempotency_user on public.sync_idempotency_log (user_id);
+
+drop trigger if exists trg_user_note_annotations_updated_at on public.user_note_annotations;
+create trigger trg_user_note_annotations_updated_at before update on public.user_note_annotations
+  for each row execute function private.set_updated_at();
+
+drop trigger if exists trg_user_written_submissions_updated_at on public.user_written_submissions;
+create trigger trg_user_written_submissions_updated_at before update on public.user_written_submissions
+  for each row execute function private.set_updated_at();
+
+drop trigger if exists trg_viva_questions_updated_at on public.viva_questions;
+create trigger trg_viva_questions_updated_at before update on public.viva_questions
+  for each row execute function private.set_updated_at();
+
+drop trigger if exists trg_user_viva_checklist_updated_at on public.user_viva_checklist;
+create trigger trg_user_viva_checklist_updated_at before update on public.user_viva_checklist
+  for each row execute function private.set_updated_at();
+
+drop trigger if exists trg_current_affairs_updated_at on public.current_affairs;
+create trigger trg_current_affairs_updated_at before update on public.current_affairs
+  for each row execute function private.set_updated_at();
+
+-- 9. Privacy-safe Leaderboard Projection (zero PII/email; readable by authenticated users)
+create table if not exists public.leaderboard_entries (
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  display_name text not null default 'Candidate' check (char_length(display_name) between 1 and 120),
+  attempts_count integer not null default 0 check (attempts_count >= 0),
+  avg_pct numeric(5, 2) not null default 0,
+  best_pct numeric(5, 2) not null default 0,
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists idx_leaderboard_avg_pct on public.leaderboard_entries (avg_pct desc);
+
+create or replace function private.refresh_leaderboard_entry()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  target_user_id uuid := coalesce(new.user_id, old.user_id);
+  v_display_name text;
+  v_count integer;
+  v_avg numeric(5, 2);
+  v_best numeric(5, 2);
+begin
+  select coalesce(nullif(p.full_name, ''), 'Candidate')
+    into v_display_name
+    from public.profiles p
+    where p.id = target_user_id;
+
+  select
+    count(*)::integer,
+    coalesce(round(avg((t.score / nullif(t.max_score, 0)) * 100), 2), 0),
+    coalesce(round(max((t.score / nullif(t.max_score, 0)) * 100), 2), 0)
+    into v_count, v_avg, v_best
+    from public.test_attempts t
+    where t.user_id = target_user_id and t.is_sample = false;
+
+  if v_count = 0 then
+    delete from public.leaderboard_entries where user_id = target_user_id;
+  else
+    insert into public.leaderboard_entries (user_id, display_name, attempts_count, avg_pct, best_pct, updated_at)
+    values (target_user_id, coalesce(v_display_name, 'Candidate'), v_count, v_avg, v_best, now())
+    on conflict (user_id) do update set
+      display_name = excluded.display_name,
+      attempts_count = excluded.attempts_count,
+      avg_pct = excluded.avg_pct,
+      best_pct = excluded.best_pct,
+      updated_at = now();
+  end if;
+  return null;
+end;
+$$;
+
+revoke all on function private.refresh_leaderboard_entry() from public, anon, authenticated;
+
+drop trigger if exists trg_test_attempts_leaderboard on public.test_attempts;
+create trigger trg_test_attempts_leaderboard
+  after insert or update or delete on public.test_attempts
+  for each row execute function private.refresh_leaderboard_entry();
 
 -- ============================================================================
 -- Enable RLS + Least-Privilege Grants
@@ -262,6 +335,7 @@ alter table public.routine_blocks enable row level security;
 alter table public.flashcards enable row level security;
 alter table public.vocabulary_items enable row level security;
 alter table public.sync_idempotency_log enable row level security;
+alter table public.leaderboard_entries enable row level security;
 
 -- Public readable catalog tables (admin-writable)
 grant select on table public.syllabus_nodes, public.study_notes, public.questions, public.written_prompts, public.viva_questions, public.current_affairs to anon, authenticated;
@@ -280,7 +354,10 @@ grant select, insert, update, delete on table
 to authenticated;
 
 grant select, insert on table public.sync_idempotency_log to authenticated;
-grant select on public.leaderboard_summary to authenticated;
+grant select on table public.leaderboard_entries to authenticated;
+
+create policy "leaderboard_select_authenticated" on public.leaderboard_entries
+  for select to authenticated using (true);
 
 -- Catalog RLS policies
 do $$

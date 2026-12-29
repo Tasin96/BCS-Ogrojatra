@@ -14,9 +14,11 @@ import { cn } from '../../lib/cn';
 import { GlassCard } from '../ui/GlassCard';
 import { GlassButton } from '../ui/GlassButton';
 import { Badge, SampleDataBadge } from '../ui/Badge';
+import { useToast } from '../ui/Toast';
 
 export function MaterialsSection() {
   const { lang } = useLanguage();
+  const { showToast } = useToast();
   const {
     subjects,
     notes,
@@ -59,7 +61,14 @@ export function MaterialsSection() {
   function handlePdfFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     if (!file) return;
-    if (file.type !== 'application/pdf') return;
+    if (file.type !== 'application/pdf') {
+      showToast(lang === 'bn' ? 'অনুগ্রহ করে কেবল PDF ফাইল নির্বাচন করুন।' : 'Please choose a valid PDF file.', 'error');
+      return;
+    }
+    if (file.size > 25 * 1024 * 1024) {
+      showToast(lang === 'bn' ? 'PDF ফাইল ২৫MB-এর কম হতে হবে।' : 'PDF file must be under 25 MB.', 'error');
+      return;
+    }
     if (localPdfUrl) URL.revokeObjectURL(localPdfUrl);
     setLocalPdfUrl(URL.createObjectURL(file));
     setLocalPdfName(file.name);

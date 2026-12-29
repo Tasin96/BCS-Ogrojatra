@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import {
   CloudDownload,
@@ -50,6 +50,12 @@ export function ProfilePage() {
   const [syncing, setSyncing] = useState(false);
   const [errors, setErrors] = useState<Record<string, TranslationKey>>({});
 
+  useEffect(() => {
+    setFullName(user?.fullName ?? '');
+    setTargetBcsLabel(user?.targetBcsLabel ?? '');
+    setTargetExamDate(user?.targetExamDate ?? '');
+  }, [user?.fullName, user?.targetBcsLabel, user?.targetExamDate]);
+
   async function handleSave(event: FormEvent) {
     event.preventDefault();
     const parsed = updateProfileSchema.safeParse({
@@ -94,6 +100,8 @@ export function ProfilePage() {
           : `Offline pack saved (${kb} KB)`,
         'success',
       );
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : t('dash.loadErrorTitle'), 'error');
     } finally {
       setSyncing(false);
     }
@@ -106,6 +114,13 @@ export function ProfilePage() {
       showToast(
         lang === 'bn' ? 'অফলাইন ডেটা সিঙ্ক সম্পন্ন হয়েছে।' : 'Offline data synced.',
         'success',
+      );
+    } catch (err) {
+      showToast(
+        err instanceof Error
+          ? err.message
+          : lang === 'bn' ? 'সিঙ্ক সম্পন্ন করা যায়নি।' : 'Sync failed.',
+        'error',
       );
     } finally {
       setSyncing(false);
@@ -267,8 +282,13 @@ export function ProfilePage() {
             size="sm"
             leftIcon={<Trash2 className="h-4 w-4" />}
             onClick={() => {
-              void clearOfflineCache();
-              showToast(lang === 'bn' ? 'অফলাইন ক্যাশ মুছে ফেলা হয়েছে।' : 'Offline cache cleared.', 'info');
+              void clearOfflineCache()
+                .then(() =>
+                  showToast(lang === 'bn' ? 'অফলাইন ক্যাশ মুছে ফেলা হয়েছে।' : 'Offline cache cleared.', 'info'),
+                )
+                .catch((err: unknown) =>
+                  showToast(err instanceof Error ? err.message : t('dash.loadErrorTitle'), 'error'),
+                );
             }}
           >
             {lang === 'bn' ? 'ক্যাশ পরিষ্কার' : 'Clear Cache'}

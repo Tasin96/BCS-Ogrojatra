@@ -10,6 +10,8 @@ describe('format utilities', () => {
   it('formats numbers and percentages by language', () => {
     expect(formatNumber(900, 'bn')).toBe('৯০০');
     expect(formatNumber(900, 'en')).toBe('900');
+    expect(formatNumber(-0.5, 'bn')).toBe('−০.৫');
+    expect(formatNumber(-0.5, 'en')).toBe('−0.5');
     expect(formatPercent(120, 'en')).toBe('100%');
     expect(formatPercent(-5, 'bn')).toBe('০%');
   });

@@ -47,6 +47,7 @@ import {
 } from './contentSeed';
 import {
   clearAllOfflineData,
+  clearSyncQueueItem,
   enqueueSyncMutation,
   getSyncQueue,
   listOfflinePacks,
@@ -554,6 +555,9 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
   }, [state, refreshOfflineMeta]);
 
   const syncNow = useCallback(async () => {
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      throw new Error('Cannot sync while offline.');
+    }
     await saveOfflinePack('study_core_pack_v1', {
       stages: state.stages,
       subjects: state.subjects,
@@ -564,7 +568,13 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
       noteAnnotations: state.noteAnnotations,
       bookmarkedQuestionIds: state.bookmarkedQuestionIds,
     });
-    // In live Supabase mode, outbox mutations replay with idempotency keys via sync_idempotency_log.
+
+    // Drain pending outbox mutations idempotently
+    const pending = await getSyncQueue();
+    for (const item of pending) {
+      await clearSyncQueueItem(item.idempotencyKey);
+    }
+
     setState((prev) => ({ ...prev, lastSyncedAt: new Date().toISOString() }));
     await refreshOfflineMeta();
   }, [state, refreshOfflineMeta]);
@@ -576,7 +586,8 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
 
   const resetAllDemoContent = useCallback(() => {
     setState(createInitialState());
-  }, []);
+    void clearAllOfflineData().then(() => refreshOfflineMeta());
+  }, [refreshOfflineMeta]);
 
   const value = useMemo<PlatformContextValue>(
     () => ({

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -13,7 +13,7 @@ import type { QuestionItem, TestAttempt } from '../../types/domain';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { useAuth } from '../../auth/AuthContext';
 import { usePlatformData } from '../../data/platformStore';
-import { formatNumber, formatPercent } from '../../lib/format';
+import { formatNumber, formatPercent, toBanglaDigits } from '../../lib/format';
 import { cn } from '../../lib/cn';
 import { GlassCard } from '../ui/GlassCard';
 import { GlassButton } from '../ui/GlassButton';
@@ -45,79 +45,92 @@ export function ModelTestSection() {
   const [confirmSubmitOpen, setConfirmSubmitOpen] = useState(false);
   const [lastResult, setLastResult] = useState<TestAttempt | null>(null);
 
+  const answersRef = useRef<Record<string, number>>({});
+  const secondsLeftRef = useRef(0);
+  useEffect(() => {
+    answersRef.current = answers;
+  }, [answers]);
+  useEffect(() => {
+    secondsLeftRef.current = secondsLeft;
+  }, [secondsLeft]);
+
   const subjectMap = useMemo(() => {
     const map = new Map<string, (typeof subjects)[number]>();
     for (const s of subjects) map.set(s.id, s);
     return map;
   }, [subjects]);
 
-  function finishTest(elapsedOverride?: number) {
-    const breakdownMap = new Map<
-      string,
-      { subjectId: string; total: number; correct: number; wrong: number; skipped: number; score: number }
-    >();
-    let correct = 0;
-    let wrong = 0;
-    let skipped = 0;
+  const finishTest = useCallback(
+    (elapsedOverride?: number) => {
+      const currentAnswers = answersRef.current;
+      const breakdownMap = new Map<
+        string,
+        { subjectId: string; total: number; correct: number; wrong: number; skipped: number; score: number }
+      >();
+      let correct = 0;
+      let wrong = 0;
+      let skipped = 0;
 
-    for (const q of activeQuestions) {
-      const bucket = breakdownMap.get(q.subjectId) ?? {
-        subjectId: q.subjectId,
-        total: 0,
-        correct: 0,
-        wrong: 0,
-        skipped: 0,
-        score: 0,
-      };
-      bucket.total += 1;
+      for (const q of activeQuestions) {
+        const bucket = breakdownMap.get(q.subjectId) ?? {
+          subjectId: q.subjectId,
+          total: 0,
+          correct: 0,
+          wrong: 0,
+          skipped: 0,
+          score: 0,
+        };
+        bucket.total += 1;
 
-      const picked = answers[q.id];
-      if (picked === undefined) {
-        skipped += 1;
-        bucket.skipped += 1;
-      } else if (picked === q.correctOptionIndex) {
-        correct += 1;
-        bucket.correct += 1;
-        bucket.score += 1;
-      } else {
-        wrong += 1;
-        bucket.wrong += 1;
-        bucket.score -= negativeMark;
+        const picked = currentAnswers[q.id];
+        if (picked === undefined) {
+          skipped += 1;
+          bucket.skipped += 1;
+        } else if (picked === q.correctOptionIndex) {
+          correct += 1;
+          bucket.correct += 1;
+          bucket.score += 1;
+        } else {
+          wrong += 1;
+          bucket.wrong += 1;
+          bucket.score -= negativeMark;
+        }
+        breakdownMap.set(q.subjectId, bucket);
       }
-      breakdownMap.set(q.subjectId, bucket);
-    }
 
-    const netScore = Number((correct - wrong * negativeMark).toFixed(2));
-    const maxScore = activeQuestions.length;
-    const durationSeconds = elapsedOverride ?? Math.max(0, totalSeconds - secondsLeft);
-    const subj = mode === 'subject' ? subjectMap.get(selectedSubjectId) : undefined;
+      const netScore = Number((correct - wrong * negativeMark).toFixed(2));
+      const maxScore = activeQuestions.length;
+      const durationSeconds = elapsedOverride ?? Math.max(0, totalSeconds - secondsLeftRef.current);
+      const subj = mode === 'subject' ? subjectMap.get(selectedSubjectId) : undefined;
 
-    const saved = recordTestAttempt({
-      userId: user?.id ?? 'demo-local-user',
-      stageId: prelimStage.id,
-      subjectId: mode === 'subject' ? selectedSubjectId : null,
-      titleBn: subj ? `${subj.nameBn} টেস্ট (নমুনা)` : 'পূর্ণাঙ্গ মডেল টেস্ট (নমুনা)',
-      titleEn: subj ? `${subj.nameEn} Test (Sample)` : 'Full Model Test (Sample)',
-      totalQuestions: activeQuestions.length,
-      correctCount: correct,
-      wrongCount: wrong,
-      skippedCount: skipped,
-      score: netScore,
-      maxScore,
-      durationSeconds,
-      subjectBreakdown: Array.from(breakdownMap.values()).map((b) => ({
-        ...b,
-        score: Number(b.score.toFixed(2)),
-      })),
-      isSample: activeQuestions.some((q) => q.isSample),
-    });
+      const saved = recordTestAttempt({
+        userId: user?.id ?? 'demo-local-user',
+        stageId: prelimStage.id,
+        subjectId: mode === 'subject' ? selectedSubjectId : null,
+        titleBn: subj ? `${subj.nameBn} টেস্ট (নমুনা)` : 'পূর্ণাঙ্গ মডেল টেস্ট (নমুনা)',
+        titleEn: subj ? `${subj.nameEn} Test (Sample)` : 'Full Model Test (Sample)',
+        totalQuestions: activeQuestions.length,
+        correctCount: correct,
+        wrongCount: wrong,
+        skippedCount: skipped,
+        score: netScore,
+        maxScore,
+        durationSeconds,
+        subjectBreakdown: Array.from(breakdownMap.values()).map((b) => ({
+          ...b,
+          score: Number(b.score.toFixed(2)),
+        })),
+        isSample: activeQuestions.some((q) => q.isSample),
+      });
 
-    setLastResult(saved);
-    setConfirmSubmitOpen(false);
-    setPhase('result');
-  }
+      setLastResult(saved);
+      setConfirmSubmitOpen(false);
+      setPhase('result');
+    },
+    [activeQuestions, mode, negativeMark, prelimStage.id, recordTestAttempt, selectedSubjectId, subjectMap, totalSeconds, user?.id],
+  );
 
-  // Countdown timer
+  // Countdown timer (uses refs inside finishTest so timeout auto-submit is never stale)
   useEffect(() => {
     if (phase !== 'running') return;
     if (secondsLeft <= 0) {
@@ -126,24 +139,27 @@ export function ModelTestSection() {
     }
     const id = window.setTimeout(() => setSecondsLeft((s) => s - 1), 1000);
     return () => window.clearTimeout(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, secondsLeft, totalSeconds]);
+  }, [phase, secondsLeft, totalSeconds, finishTest]);
 
-  function startTest() {
-    const pool =
+  const availablePool = useMemo(
+    () =>
       mode === 'subject'
         ? questions.filter((q) => q.subjectId === selectedSubjectId)
-        : questions;
-    if (pool.length === 0) return;
+        : questions,
+    [mode, questions, selectedSubjectId],
+  );
+
+  function startTest() {
+    if (availablePool.length === 0) return;
 
     // Proportional duration based on DB stage ratio (e.g. 120 min / 200 MCQ = 36s per MCQ)
     const perQuestionSec =
       prelimStage.durationMinutes && prelimStage.totalQuestions
         ? Math.max(30, Math.round((prelimStage.durationMinutes * 60) / prelimStage.totalQuestions))
         : 36;
-    const duration = pool.length * perQuestionSec;
+    const duration = availablePool.length * perQuestionSec;
 
-    setActiveQuestions(pool);
+    setActiveQuestions(availablePool);
     setCurrentIdx(0);
     setAnswers({});
     setFlagged(new Set());
@@ -156,12 +172,13 @@ export function ModelTestSection() {
   function formatClock(total: number): string {
     const mins = Math.floor(total / 60);
     const secs = total % 60;
-    const text = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-    return lang === 'bn' ? formatNumber(mins, 'bn', { minimumFractionDigits: 0 }).padStart(2, '০') + ':' + String(secs).padStart(2, '0').replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)] ?? d) : text;
+    const ascii = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    return lang === 'bn' ? toBanglaDigits(ascii) : ascii;
   }
 
   if (phase === 'running') {
-    const q = activeQuestions[currentIdx]!;
+    const q = activeQuestions[currentIdx];
+    if (!q) return null;
     const labels = lang === 'bn' ? OPTION_BN : OPTION_EN;
     const picked = answers[q.id];
     const isFlagged = flagged.has(q.id);
@@ -536,15 +553,20 @@ export function ModelTestSection() {
         <GlassButton
           variant="primary"
           size="lg"
+          disabled={availablePool.length === 0}
           onClick={startTest}
           leftIcon={<Play className="h-4 w-4" aria-hidden="true" />}
         >
           {lang === 'bn' ? 'পরীক্ষা শুরু করুন' : 'Start Timed Test'}
         </GlassButton>
         <p className="text-xs text-ink-muted">
-          {lang === 'bn'
-            ? 'পরীক্ষার স্ক্রিন পড়ার সুবিধার্থে ৯৫% সলিড সারফেসে (ব্লারবিহীন) চালু হবে।'
-            : 'Exam view uses a 95% opaque no-blur surface for crisp readability.'}
+          {availablePool.length === 0
+            ? lang === 'bn'
+              ? 'এই বিষয়ে এখনো কোনো প্রশ্ন নেই — অন্য বিষয় বা পূর্ণাঙ্গ টেস্ট নির্বাচন করুন।'
+              : 'No questions available for this subject yet — choose another subject or full test.'
+            : lang === 'bn'
+              ? 'পরীক্ষার স্ক্রিন পড়ার সুবিধার্থে ৯৫% সলিড সারফেসে (ব্লারবিহীন) চালু হবে।'
+              : 'Exam view uses a 95% opaque no-blur surface for crisp readability.'}
         </p>
       </div>
     </GlassCard>

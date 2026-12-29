@@ -15,7 +15,7 @@ import { formatNumber } from '../lib/format';
 import { cn } from '../lib/cn';
 import { GlassCard } from '../components/ui/GlassCard';
 import { GlassButton } from '../components/ui/GlassButton';
-import { Badge } from '../components/ui/Badge';
+import { Badge, SampleDataBadge } from '../components/ui/Badge';
 import { Tabs } from '../components/ui/Tabs';
 import { useToast } from '../components/ui/Toast';
 
@@ -64,7 +64,14 @@ export function ToolsPage() {
 
   function submitRoutine(e: FormEvent) {
     e.preventDefault();
-    if (!routineLabel.trim()) return;
+    if (!routineLabel.trim()) {
+      showToast(lang === 'bn' ? 'অধ্যয়ন ব্লকের নাম লিখুন।' : 'Enter a routine block label.', 'error');
+      return;
+    }
+    if (startTime >= endTime) {
+      showToast(lang === 'bn' ? 'শেষ সময় অবশ্যই শুরুর সময়ের পরে হতে হবে।' : 'End time must be after start time.', 'error');
+      return;
+    }
     addRoutineBlock({
       startTime,
       endTime,
@@ -77,7 +84,10 @@ export function ToolsPage() {
 
   function submitFlashcard(e: FormEvent) {
     e.preventDefault();
-    if (!frontDraft.trim() || !backDraft.trim()) return;
+    if (!frontDraft.trim() || !backDraft.trim()) {
+      showToast(lang === 'bn' ? 'প্রশ্ন ও উত্তর উভয় দিক পূরণ করুন।' : 'Fill both front and back of the card.', 'error');
+      return;
+    }
     addFlashcard({
       front: frontDraft.trim(),
       back: backDraft.trim(),
@@ -92,7 +102,10 @@ export function ToolsPage() {
 
   function submitVocab(e: FormEvent) {
     e.preventDefault();
-    if (!wordDraft.trim() || !meaningDraft.trim()) return;
+    if (!wordDraft.trim() || !meaningDraft.trim()) {
+      showToast(lang === 'bn' ? 'শব্দ ও অর্থ উভয়টি লিখুন।' : 'Enter both word and meaning.', 'error');
+      return;
+    }
     addVocab({
       language: vocabLang,
       word: wordDraft.trim(),
@@ -421,11 +434,14 @@ export function ToolsPage() {
       {tab === 'reminders' ? (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <GlassCard variant="tinted" className="space-y-2">
-            <div className="flex items-center gap-2 text-[#DDAEAD]">
-              <Flame className="h-5 w-5" aria-hidden="true" />
-              <h2 className="text-base font-bold">
-                {lang === 'bn' ? 'ধারাবাহিকতা (Streak)' : 'Study Streak'}
-              </h2>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-[#DDAEAD]">
+                <Flame className="h-5 w-5" aria-hidden="true" />
+                <h2 className="text-base font-bold">
+                  {lang === 'bn' ? 'ধারাবাহিকতা (Streak)' : 'Study Streak'}
+                </h2>
+              </div>
+              <SampleDataBadge label={lang === 'bn' ? 'নমুনা' : 'Sample'} />
             </div>
             <p className="text-4xl font-bold text-white tabular-nums">
               {formatNumber(SAMPLE_STREAK.currentStreak, lang)}{' '}

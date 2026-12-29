@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import type { ExamStage, ExamSubject } from '../types/domain';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useAuth } from '../auth/AuthContext';
 import { usePlatformData } from '../data/platformStore';
 import { parseQuestionsCsv, QUESTION_CSV_TEMPLATE } from '../lib/csv';
 import { formatNumber, formatShortDate } from '../lib/format';
@@ -22,6 +23,7 @@ type AdminTab = 'structure' | 'questions' | 'csv' | 'notices';
 
 export function AdminPage() {
   const { lang } = useLanguage();
+  const { user } = useAuth();
   const { showToast } = useToast();
   const {
     stages,
@@ -164,6 +166,24 @@ export function AdminPage() {
     showToast(lang === 'bn' ? 'নোটিশ প্রকাশিত হয়েছে।' : 'Notice published.', 'success');
   }
 
+  if (user && !user.isDemo && user.role !== 'admin') {
+    return (
+      <GlassCard variant="reading" padding="lg" className="mx-auto max-w-lg space-y-3 text-center">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-danger-bg text-danger">
+          <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+        </div>
+        <h1 className="text-xl font-bold text-heading">
+          {lang === 'bn' ? 'অ্যাডমিন অনুমতি প্রয়োজন' : 'Admin Access Required'}
+        </h1>
+        <p className="text-sm text-ink-muted">
+          {lang === 'bn'
+            ? 'এই পৃষ্ঠাটি কেবল অনুমোদিত অ্যাডমিন অ্যাকাউন্টের জন্য সংরক্ষিত।'
+            : 'This panel is restricted to accounts with the admin role.'}
+        </p>
+      </GlassCard>
+    );
+  }
+
   return (
     <div className="space-y-5 animate-fade-in-up">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -206,7 +226,25 @@ export function AdminPage() {
             </h2>
             {stages.map((stage) => {
               const draft = stageDrafts[stage.id] ?? stage;
-              return (
+              if (user && !user.isDemo && user.role !== 'admin') {
+    return (
+      <GlassCard variant="reading" padding="lg" className="mx-auto max-w-lg space-y-3 text-center">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-danger-bg text-danger">
+          <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+        </div>
+        <h1 className="text-xl font-bold text-heading">
+          {lang === 'bn' ? 'অ্যাডমিন অনুমতি প্রয়োজন' : 'Admin Access Required'}
+        </h1>
+        <p className="text-sm text-ink-muted">
+          {lang === 'bn'
+            ? 'এই পৃষ্ঠাটি কেবল অনুমোদিত অ্যাডমিন অ্যাকাউন্টের জন্য সংরক্ষিত।'
+            : 'This panel is restricted to accounts with the admin role.'}
+        </p>
+      </GlassCard>
+    );
+  }
+
+  return (
                 <div
                   key={stage.id}
                   className="glass-compact grid grid-cols-1 gap-2.5 p-3 sm:grid-cols-12 sm:items-end"
@@ -272,6 +310,18 @@ export function AdminPage() {
                     size="sm"
                     leftIcon={<Save className="h-3.5 w-3.5" />}
                     onClick={() => {
+                      if (!Number.isFinite(draft.totalMarks) || draft.totalMarks <= 0) {
+                        showToast(lang === 'bn' ? 'মোট নম্বর অবশ্যই ০-এর বেশি হতে হবে।' : 'Total marks must be greater than 0.', 'error');
+                        return;
+                      }
+                      if (draft.durationMinutes !== null && (!Number.isFinite(draft.durationMinutes) || draft.durationMinutes <= 0)) {
+                        showToast(lang === 'bn' ? 'সময় অবশ্যই ০ মিনিটের বেশি হতে হবে।' : 'Duration must be greater than 0 minutes.', 'error');
+                        return;
+                      }
+                      if (!Number.isFinite(draft.negativeMarkPerWrong) || draft.negativeMarkPerWrong < 0) {
+                        showToast(lang === 'bn' ? 'নেগেটিভ মার্ক ঋণাত্মক হতে পারবে না।' : 'Negative mark cannot be negative.', 'error');
+                        return;
+                      }
                       updateExamStage(draft);
                       showToast(lang === 'bn' ? 'কাঠামো সংরক্ষিত হয়েছে।' : 'Stage updated.', 'success');
                     }}
@@ -291,7 +341,25 @@ export function AdminPage() {
             <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
               {subjects.map((subj) => {
                 const draft = subjectDrafts[subj.id] ?? subj;
-                return (
+                if (user && !user.isDemo && user.role !== 'admin') {
+    return (
+      <GlassCard variant="reading" padding="lg" className="mx-auto max-w-lg space-y-3 text-center">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-danger-bg text-danger">
+          <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+        </div>
+        <h1 className="text-xl font-bold text-heading">
+          {lang === 'bn' ? 'অ্যাডমিন অনুমতি প্রয়োজন' : 'Admin Access Required'}
+        </h1>
+        <p className="text-sm text-ink-muted">
+          {lang === 'bn'
+            ? 'এই পৃষ্ঠাটি কেবল অনুমোদিত অ্যাডমিন অ্যাকাউন্টের জন্য সংরক্ষিত।'
+            : 'This panel is restricted to accounts with the admin role.'}
+        </p>
+      </GlassCard>
+    );
+  }
+
+  return (
                   <div key={subj.id} className="glass-compact flex items-center gap-2 p-2.5">
                     <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">
                       {lang === 'bn' ? subj.nameBn : subj.nameEn}
@@ -313,6 +381,10 @@ export function AdminPage() {
                       variant="secondary"
                       size="sm"
                       onClick={() => {
+                        if (!Number.isFinite(draft.marks) || draft.marks <= 0) {
+                          showToast(lang === 'bn' ? 'বিষয়ের নম্বর অবশ্যই ০-এর বেশি হতে হবে।' : 'Subject marks must be greater than 0.', 'error');
+                          return;
+                        }
                         updateExamSubject(draft);
                         showToast(lang === 'bn' ? 'বিষয়ের নম্বর আপডেট হয়েছে।' : 'Subject saved.', 'success');
                       }}

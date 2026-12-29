@@ -14,7 +14,9 @@ export function formatNumber(
   const formatted = new Intl.NumberFormat('en-US', {
     maximumFractionDigits: options?.maximumFractionDigits ?? 2,
     minimumFractionDigits: options?.minimumFractionDigits ?? 0,
-  }).format(value);
+  })
+    .format(value)
+    .replace(/-/g, '−');
   return lang === 'bn' ? toBanglaDigits(formatted) : formatted;
 }
 

@@ -5,6 +5,7 @@ import { ThemeProvider } from './theme/ThemeContext';
 import { AuthProvider, useAuth } from './auth/AuthContext';
 import { PlatformProvider } from './data/platformStore';
 import { ToastProvider } from './components/ui/Toast';
+import { ErrorBoundary } from './components/ui/ErrorBoundary';
 import { SplashScreen } from './components/brand/SplashScreen';
 import { AppShell } from './components/layout/AppShell';
 import { AuthPage } from './pages/AuthPage';
@@ -124,20 +125,22 @@ export function App() {
   const dismissSplash = useCallback(() => setShowSplash(false), []);
 
   return (
-    <ThemeProvider>
-      <LanguageProvider>
-        <ToastProvider>
-          <AuthProvider>
-            <PlatformProvider>
-              {showSplash ? <SplashScreen onComplete={dismissSplash} /> : null}
-              <BrowserRouter>
-                <AppRoutes />
-              </BrowserRouter>
-            </PlatformProvider>
-          </AuthProvider>
-        </ToastProvider>
-      </LanguageProvider>
-    </ThemeProvider>
+    <ErrorBoundary>
+      <ThemeProvider>
+        <LanguageProvider>
+          <ToastProvider>
+            <AuthProvider>
+              <PlatformProvider>
+                {showSplash ? <SplashScreen onComplete={dismissSplash} /> : null}
+                <BrowserRouter>
+                  <AppRoutes />
+                </BrowserRouter>
+              </PlatformProvider>
+            </AuthProvider>
+          </ToastProvider>
+        </LanguageProvider>
+      </ThemeProvider>
+    </ErrorBoundary>
   );
 }
 
