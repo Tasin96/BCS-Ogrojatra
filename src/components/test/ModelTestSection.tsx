@@ -736,7 +736,7 @@ export function ModelTestSection() {
             {lang === 'bn' ? 'বিগত বছরের প্রশ্ন' : 'Previous Years'}
           </p>
           <p className="mt-1 text-xs opacity-85">
-            {lang === 'bn' ? '৩৫তম–৪৬তম যাচাইকৃত (১১ ব্যাচ)' : 'Verified 35th–46th (11 batches)'}
+            {lang === 'bn' ? '৩০তম–৪৬তম যাচাইকৃত (১৬ ব্যাচ)' : 'Verified 30th–46th (16 batches)'}
           </p>
         </button>
 

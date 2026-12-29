@@ -13,6 +13,7 @@ import {
 } from '../data/contentSeed';
 import { BCS_BATCHES, PREVIOUS_YEAR_QUESTIONS } from '../data/previousYearsSeed';
 import { LEGACY_PREVIOUS_YEAR_QUESTIONS } from '../data/previousYearsLegacySeed';
+import { PYQ_30_TO_34_QUESTIONS } from '../data/previousYears30to34Seed';
 import { EXTRA_FLASHCARDS, EXTRA_STUDY_NOTES, EXTRA_SYLLABUS_NODES, EXTRA_VOCAB } from '../data/masterLibrary';
 import { DEEP_FLASHCARDS, DEEP_STUDY_NOTES, DEEP_SYLLABUS_NODES, DEEP_VOCAB } from '../data/deepNotesLibrary';
 import { DEEP_PRACTICE_QUESTIONS } from '../data/deepPracticeQuestions';
@@ -96,15 +97,19 @@ describe('Content integrity & syllabus coverage', () => {
     expect(covered.size).toBe(10);
   });
 
-  it('validates all verified previous-year BCS Q&As across all 11 batches and prevents ID collisions', () => {
+  it('validates all verified previous-year BCS Q&As across all 16 batches and prevents ID collisions', () => {
     const validSubjects = new Set(EXAM_SUBJECTS_REFERENCE.map((s) => s.id));
     const validBatches = new Set(BCS_BATCHES.map((b) => b.id));
     const allIds = new Set<string>();
-    const allPyqs = [...PREVIOUS_YEAR_QUESTIONS, ...LEGACY_PREVIOUS_YEAR_QUESTIONS];
+    const allPyqs = [
+      ...PREVIOUS_YEAR_QUESTIONS,
+      ...LEGACY_PREVIOUS_YEAR_QUESTIONS,
+      ...PYQ_30_TO_34_QUESTIONS,
+    ];
     const coveredBatches = new Set(allPyqs.map((q) => q.examYearLabel));
 
-    expect(allPyqs.length).toBeGreaterThanOrEqual(89);
-    expect(coveredBatches.size).toBe(11);
+    expect(allPyqs.length).toBeGreaterThanOrEqual(114);
+    expect(coveredBatches.size).toBe(16);
     for (const q of [
       ...SEED_QUESTIONS,
       ...DEEP_PRACTICE_QUESTIONS,
@@ -123,7 +128,7 @@ describe('Content integrity & syllabus coverage', () => {
         SUPER_QUESTIONS.length +
         ALL_SUBJ_QUESTIONS.length +
         allPyqs.length,
-    ).toBeGreaterThanOrEqual(268);
+    ).toBeGreaterThanOrEqual(293);
 
     for (const q of allPyqs) {
       expect(q.questionType).toBe('previous_year');
@@ -180,7 +185,7 @@ describe('Content integrity & syllabus coverage', () => {
   });
 
   it('validates all curated BCS PDF library entries, priority ordering, and resource links', () => {
-    expect(BCS_PDF_LIBRARY.length).toBeGreaterThanOrEqual(25);
+    expect(BCS_PDF_LIBRARY.length).toBeGreaterThanOrEqual(26);
     expect(BCS_PDF_LIBRARY[0]?.isPriority).toBe(true);
     const firstNonPriorityIdx = BCS_PDF_LIBRARY.findIndex((p) => !p.isPriority);
     if (firstNonPriorityIdx !== -1) {

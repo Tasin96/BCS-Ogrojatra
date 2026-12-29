@@ -96,8 +96,8 @@ export function PreviousYearsSection() {
             </div>
             <p className="max-w-2xl text-xs leading-relaxed text-[#F7EEE5]/90">
               {lang === 'bn'
-                ? '৩৫তম থেকে ৪৬তম বিসিএস (১১টি ব্যাচ) প্রিলিমিনারির যাচাইকৃত প্রশ্ন ও ব্যাখ্যা। বিপিএসসি চূড়ান্ত MCQ উত্তরপত্র প্রকাশ করে না — বিতর্কিত প্রশ্ন বাদ দেওয়া হয়েছে। পূর্ণাঙ্গ ২০০ প্রশ্নের সেট Admin CSV দিয়ে যুক্ত করতে পারবেন।'
-                : 'Verified Q&As across 11 BCS Preliminary batches (35th–46th BCS, including 39th Special). Contested items are omitted; import full 200-question sets via Admin CSV.'}
+                ? '৩০তম থেকে ৪৬তম বিসিএস (১৬টি ব্যাচ) প্রিলিমিনারির যাচাইকৃত প্রশ্ন ও ব্যাখ্যা। বিপিএসসি চূড়ান্ত MCQ উত্তরপত্র প্রকাশ করে না — বিতর্কিত প্রশ্ন বাদ দেওয়া হয়েছে এবং প্রতিটি উত্তর একাধিক উৎস থেকে যাচাইকৃত।'
+                : 'Multi-source verified Q&As across 16 BCS Preliminary batches (30th–46th BCS, including 32nd & 39th Special). Contested items are excluded.'}
             </p>
           </div>
           <Link to="/admin">
@@ -140,7 +140,7 @@ export function PreviousYearsSection() {
                     : 'border border-white/25 bg-white/10 text-white hover:bg-white/20',
                 )}
               >
-                {lang === 'bn' ? batch.labelBn : batch.labelEn} ({formatNumber(count, lang)})
+                {lang === 'bn' ? batch.labelBn : batch.labelEn} ({formatNumber(count, lang)}/{formatNumber(batch.expectedTotal, lang)})
               </button>
             );
           })}
@@ -217,7 +217,10 @@ export function PreviousYearsSection() {
               {lang === 'bn' ? activeBatchMeta.labelBn : activeBatchMeta.labelEn}
             </strong>{' '}
             — {lang === 'bn' ? 'পরীক্ষার তারিখ:' : 'Exam date:'}{' '}
-            {lang === 'bn' ? activeBatchMeta.examDateBn : activeBatchMeta.examDateEn}
+            {lang === 'bn' ? activeBatchMeta.examDateBn : activeBatchMeta.examDateEn} •{' '}
+            {lang === 'bn' ? 'সংগৃহীত যাচাইকৃত:' : 'Verified loaded:'}{' '}
+            {formatNumber(countByBatch.get(activeBatchMeta.id) ?? 0, lang)} /{' '}
+            {formatNumber(activeBatchMeta.expectedTotal, lang)}
           </span>
         </div>
       ) : null}

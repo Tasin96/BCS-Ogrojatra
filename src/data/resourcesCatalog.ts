@@ -57,7 +57,7 @@ export interface BcsPdfItem {
 /**
  * Built-in, downloadable, offline-ready PDF library stored inside `public/pdfs/`.
  * Ordered by BCS exam priority so highest-yield resources appear FIRST.
- * Zero pirated books: 23 original curated Bangla study booklets generated directly from
+ * Zero pirated books: 24 original curated Bangla study booklets generated directly from
  * verified in-repo sources + 2 public-domain / official UN legal documents.
  */
 export const BCS_PDF_LIBRARY: BcsPdfItem[] = [
@@ -91,6 +91,24 @@ export const BCS_PDF_LIBRARY: BcsPdfItem[] = [
     filePath: '/pdfs/23-bcs-previous-years-35th-39th.pdf',
     fileName: '23-bcs-previous-years-35th-39th.pdf',
     sizeKb: 679,
+    tagBn: 'বিগত প্রশ্ন PDF',
+    tagEn: 'Past Q&A PDF',
+    sourceLabel: 'বিগত বিসিএস আর্কাইভ (যাচাইকৃত)',
+    isOfficialDoc: false,
+    isPriority: true,
+  },
+  {
+    id: 'pdf-pyq-30-34',
+    category: 'archives',
+    titleBn: '৩০তম–৩৪তম বিসিএস প্রশ্ন ও উত্তর ব্যাংক (২৫টি)',
+    titleEn: '30th–34th BCS Verified Q&A Bank (25 MCQs)',
+    descriptionBn:
+      '৩০, ৩১, ৩২ বিশেষ, ৩৩ ও ৩৪তম বিসিএস প্রিলিমিনারির যাচাইকৃত ২৫টি প্রশ্ন, সঠিক উত্তর ও বিস্তারিত ব্যাখ্যা।',
+    descriptionEn:
+      '25 multi-source verified Preliminary questions across 30th–34th BCS batches with answer highlights & explanations.',
+    filePath: '/pdfs/24-bcs-previous-years-30th-34th.pdf',
+    fileName: '24-bcs-previous-years-30th-34th.pdf',
+    sizeKb: 580,
     tagBn: 'বিগত প্রশ্ন PDF',
     tagEn: 'Past Q&A PDF',
     sourceLabel: 'বিগত বিসিএস আর্কাইভ (যাচাইকৃত)',

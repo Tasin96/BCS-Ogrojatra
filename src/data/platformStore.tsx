@@ -43,6 +43,7 @@ import {
 } from './contentSeed';
 import { PREVIOUS_YEAR_QUESTIONS } from './previousYearsSeed';
 import { LEGACY_PREVIOUS_YEAR_QUESTIONS } from './previousYearsLegacySeed';
+import { PYQ_30_TO_34_QUESTIONS } from './previousYears30to34Seed';
 import {
   EXTRA_FLASHCARDS,
   EXTRA_STUDY_NOTES,
@@ -147,6 +148,7 @@ function createInitialUserState(): PersistedUserState {
     questions: [
       ...PREVIOUS_YEAR_QUESTIONS,
       ...LEGACY_PREVIOUS_YEAR_QUESTIONS,
+      ...PYQ_30_TO_34_QUESTIONS,
       ...SUPER_QUESTIONS,
       ...ALL_SUBJ_QUESTIONS,
       ...DEEP_PRACTICE_QUESTIONS,
@@ -185,6 +187,7 @@ function loadUserState(userId: string | null): PersistedUserState {
     merged.questions = mergeById(merged.questions, [
       ...PREVIOUS_YEAR_QUESTIONS,
       ...LEGACY_PREVIOUS_YEAR_QUESTIONS,
+      ...PYQ_30_TO_34_QUESTIONS,
       ...SUPER_QUESTIONS,
       ...ALL_SUBJ_QUESTIONS,
       ...DEEP_PRACTICE_QUESTIONS,

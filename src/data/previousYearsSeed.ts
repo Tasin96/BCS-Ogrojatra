@@ -8,20 +8,26 @@ export interface BcsBatchMeta {
   labelEn: string;
   examDateBn: string;
   examDateEn: string;
+  expectedTotal: number;
 }
 
 export const BCS_BATCHES: BcsBatchMeta[] = [
-  { id: '46', labelBn: '৪৬তম বিসিএস', labelEn: '46th BCS', examDateBn: '২৬ এপ্রিল ২০২৪', examDateEn: '26 Apr 2024' },
-  { id: '45', labelBn: '৪৫তম বিসিএস', labelEn: '45th BCS', examDateBn: '১৯ মে ২০২৩', examDateEn: '19 May 2023' },
-  { id: '44', labelBn: '৪৪তম বিসিএস', labelEn: '44th BCS', examDateBn: '২৭ মে ২০২২', examDateEn: '27 May 2022' },
-  { id: '43', labelBn: '৪৩তম বিসিএস', labelEn: '43rd BCS', examDateBn: '২৯ অক্টোবর ২০২১', examDateEn: '29 Oct 2021' },
-  { id: '41', labelBn: '৪১তম বিসিএস', labelEn: '41st BCS', examDateBn: '১৯ মার্চ ২০২১', examDateEn: '19 Mar 2021' },
-  { id: '40', labelBn: '৪০তম বিসিএস', labelEn: '40th BCS', examDateBn: '৩ মে ২০১৯', examDateEn: '3 May 2019' },
-  { id: '39', labelBn: '৩৯তম বিশেষ', labelEn: '39th Special', examDateBn: '৩ আগস্ট ২০১৮', examDateEn: '3 Aug 2018' },
-  { id: '38', labelBn: '৩৮তম বিসিএস', labelEn: '38th BCS', examDateBn: '২৯ ডিসেম্বর ২০১৭', examDateEn: '29 Dec 2017' },
-  { id: '37', labelBn: '৩৭তম বিসিএস', labelEn: '37th BCS', examDateBn: '৩০ সেপ্টেম্বর ২০১৬', examDateEn: '30 Sep 2016' },
-  { id: '36', labelBn: '৩৬তম বিসিএস', labelEn: '36th BCS', examDateBn: '৮ জানুয়ারি ২০১৬', examDateEn: '8 Jan 2016' },
-  { id: '35', labelBn: '৩৫তম বিসিএস', labelEn: '35th BCS', examDateBn: '৬ মার্চ ২০১৫', examDateEn: '6 Mar 2015' },
+  { id: '46', labelBn: '৪৬তম বিসিএস', labelEn: '46th BCS', examDateBn: '২৬ এপ্রিল ২০২৪', examDateEn: '26 Apr 2024', expectedTotal: 200 },
+  { id: '45', labelBn: '৪৫তম বিসিএস', labelEn: '45th BCS', examDateBn: '১৯ মে ২০২৩', examDateEn: '19 May 2023', expectedTotal: 200 },
+  { id: '44', labelBn: '৪৪তম বিসিএস', labelEn: '44th BCS', examDateBn: '২৭ মে ২০২২', examDateEn: '27 May 2022', expectedTotal: 200 },
+  { id: '43', labelBn: '৪৩তম বিসিএস', labelEn: '43rd BCS', examDateBn: '২৯ অক্টোবর ২০২১', examDateEn: '29 Oct 2021', expectedTotal: 200 },
+  { id: '41', labelBn: '৪১তম বিসিএস', labelEn: '41st BCS', examDateBn: '১৯ মার্চ ২০২১', examDateEn: '19 Mar 2021', expectedTotal: 200 },
+  { id: '40', labelBn: '৪০তম বিসিএস', labelEn: '40th BCS', examDateBn: '৩ মে ২০১৯', examDateEn: '3 May 2019', expectedTotal: 200 },
+  { id: '39', labelBn: '৩৯তম বিশেষ', labelEn: '39th Special', examDateBn: '৩ আগস্ট ২০১৮', examDateEn: '3 Aug 2018', expectedTotal: 200 },
+  { id: '38', labelBn: '৩৮তম বিসিএস', labelEn: '38th BCS', examDateBn: '২৯ ডিসেম্বর ২০১৭', examDateEn: '29 Dec 2017', expectedTotal: 200 },
+  { id: '37', labelBn: '৩৭তম বিসিএস', labelEn: '37th BCS', examDateBn: '৩০ সেপ্টেম্বর ২০১৬', examDateEn: '30 Sep 2016', expectedTotal: 200 },
+  { id: '36', labelBn: '৩৬তম বিসিএস', labelEn: '36th BCS', examDateBn: '৮ জানুয়ারি ২০১৬', examDateEn: '8 Jan 2016', expectedTotal: 200 },
+  { id: '35', labelBn: '৩৫তম বিসিএস', labelEn: '35th BCS', examDateBn: '৬ মার্চ ২০১৫', examDateEn: '6 Mar 2015', expectedTotal: 200 },
+  { id: '34', labelBn: '৩৪তম বিসিএস', labelEn: '34th BCS', examDateBn: '২৪ মে ২০১৩', examDateEn: '24 May 2013', expectedTotal: 100 },
+  { id: '33', labelBn: '৩৩তম বিসিএস', labelEn: '33rd BCS', examDateBn: '১ জুন ২০১২', examDateEn: '1 Jun 2012', expectedTotal: 100 },
+  { id: '32', labelBn: '৩২তম বিশেষ', labelEn: '32nd Special', examDateBn: '৯ মার্চ ২০১২', examDateEn: '9 Mar 2012', expectedTotal: 100 },
+  { id: '31', labelBn: '৩১তম বিসিএস', labelEn: '31st BCS', examDateBn: '২৭ মে ২০১১', examDateEn: '27 May 2011', expectedTotal: 100 },
+  { id: '30', labelBn: '৩০তম বিসিএস', labelEn: '30th BCS', examDateBn: '৩০ জুলাই ২০১০', examDateEn: '30 Jul 2010', expectedTotal: 100 },
 ];
 
 /**
