@@ -37,6 +37,183 @@ export const RESOURCE_CATEGORIES: ResourceCategoryMeta[] = [
   { id: 'portals', labelBn: 'জাতীয় পোর্টাল', labelEn: 'National Portal' },
 ];
 
+export interface BcsPdfItem {
+  id: string;
+  category: ResourceCategoryId;
+  titleBn: string;
+  titleEn: string;
+  descriptionBn: string;
+  descriptionEn: string;
+  filePath: string;
+  fileName: string;
+  sizeKb: number;
+  tagBn: string;
+  tagEn: string;
+  sourceLabel: string;
+  isOfficialDoc: boolean;
+}
+
+/**
+ * Built-in, downloadable, offline-ready PDF library stored inside `public/pdfs/`.
+ * Zero pirated books: 8 original curated Bangla study booklets generated directly from
+ * verified in-repo sources + the public-domain text of the Constitution of Bangladesh.
+ */
+export const BCS_PDF_LIBRARY: BcsPdfItem[] = [
+  {
+    id: 'pdf-guideline',
+    category: 'official_exam',
+    titleBn: 'বিসিএস সম্পূর্ণ গাইডলাইন ও রোডম্যাপ',
+    titleEn: 'Complete BCS Guideline & Roadmap',
+    descriptionBn:
+      'পরীক্ষার কাঠামো (২০০/৯০০/১০০), যোগ্যতা, আবেদন প্রক্রিয়া, ক্যাডার তালিকা ও পছন্দক্রম এবং ৩/৬/১২ মাসের স্টাডি প্ল্যান।',
+    descriptionEn:
+      'Exam structure (200/900/100), eligibility, application steps, cadre preference guide, and 3/6/12-month plans.',
+    filePath: '/pdfs/01-bcs-guideline-roadmap.pdf',
+    fileName: '01-bcs-guideline-roadmap.pdf',
+    sizeKb: 144,
+    tagBn: 'গাইডবুক PDF',
+    tagEn: 'Guidebook PDF',
+    sourceLabel: 'বিসিএস অগ্রযাত্রা (বিপিএসসি কাঠামো ভিত্তিক)',
+    isOfficialDoc: false,
+  },
+  {
+    id: 'pdf-pyq',
+    category: 'archives',
+    titleBn: '৪০তম–৪৬তম বিসিএস প্রশ্ন ও উত্তর ব্যাংক (৫৪টি)',
+    titleEn: '40th–46th BCS Verified Q&A Bank (54 MCQs)',
+    descriptionBn:
+      '৪০, ৪১, ৪৩, ৪৪, ৪৫ ও ৪৬তম বিসিএস প্রিলিমিনারির যাচাইকৃত ৫৪টি প্রশ্ন, সঠিক উত্তর ও বিস্তারিত ব্যাখ্যা।',
+    descriptionEn:
+      '54 verified Preliminary questions across 40th–46th BCS batches with answer highlights & explanations.',
+    filePath: '/pdfs/02-bcs-previous-years-40th-46th.pdf',
+    fileName: '02-bcs-previous-years-40th-46th.pdf',
+    sizeKb: 550,
+    tagBn: 'বিগত প্রশ্ন PDF',
+    tagEn: 'Past Q&A PDF',
+    sourceLabel: 'বিগত বিসিএস আর্কাইভ (যাচাইকৃত)',
+    isOfficialDoc: false,
+  },
+  {
+    id: 'pdf-notes',
+    category: 'textbooks',
+    titleBn: 'প্রিলিমিনারি ১০ বিষয়ের মাস্টার রিভিশন নোটস',
+    titleEn: 'All 10 Subjects Master Revision Notes',
+    descriptionBn:
+      'বাংলা, ইংরেজি সাহিত্য, সংবিধান, জাতিসংঘ, গণিত সূত্র, বিজ্ঞান SI একক/ভিটামিন, আইসিটি, মানসিক দক্ষতা, সুশাসন ও ভূগোল।',
+    descriptionEn:
+      'Original revision notes & formula sheets spanning all 10 Preliminary subjects.',
+    filePath: '/pdfs/03-bcs-master-notes-10-subjects.pdf',
+    fileName: '03-bcs-master-notes-10-subjects.pdf',
+    sizeKb: 166,
+    tagBn: 'মাস্টার নোটস PDF',
+    tagEn: 'Master Notes PDF',
+    sourceLabel: 'বিসিএস অগ্রযাত্রা (NCTB পাঠ্যবই ভিত্তিক)',
+    isOfficialDoc: false,
+  },
+  {
+    id: 'pdf-constitution',
+    category: 'law_stats',
+    titleBn: 'গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধান (সম্পূর্ণ PDF)',
+    titleEn: 'Constitution of Bangladesh (Full Public PDF)',
+    descriptionBn:
+      'বাংলাদেশের সংবিধানের ২০১৮ সংশোধনী পর্যন্ত পূর্ণাঙ্গ ইংরেজি পাঠ — সরাসরি অ্যাপে পড়ুন বা অফলাইনে ডাউনলোড করুন।',
+    descriptionEn:
+      'Complete text of the Constitution of Bangladesh (through 2018 amendments) via Constitute Project.',
+    filePath: '/pdfs/bangladesh-constitution-2018.pdf',
+    fileName: 'bangladesh-constitution-2018.pdf',
+    sizeKb: 418,
+    tagBn: 'পূর্ণাঙ্গ দলিল PDF',
+    tagEn: 'Legal Document PDF',
+    sourceLabel: 'Constitute Project (Public Legal Text)',
+    isOfficialDoc: true,
+  },
+  {
+    id: 'pdf-syllabus',
+    category: 'official_exam',
+    titleBn: 'প্রিলিমিনারি ও লিখিত সিলেবাস চেকলিস্ট',
+    titleEn: 'Printable Syllabus Checklist (200 + 900)',
+    descriptionBn:
+      'প্রিন্ট করে টিক দেওয়ার উপযোগী ১০ বিষয়ের ৩৪টি সাবটপিক এবং লিখিত ৯০০ নম্বরের ৬টি পেপার বণ্টন।',
+    descriptionEn:
+      'Printable tick-box sheet covering 34 Preliminary subtopics and 6 Written papers totaling 900 marks.',
+    filePath: '/pdfs/04-bcs-syllabus-checklist.pdf',
+    fileName: '04-bcs-syllabus-checklist.pdf',
+    sizeKb: 110,
+    tagBn: 'চেকলিস্ট PDF',
+    tagEn: 'Checklist PDF',
+    sourceLabel: 'বিসিএস অগ্রযাত্রা সিলেবাস কাঠামো',
+    isOfficialDoc: false,
+  },
+  {
+    id: 'pdf-vocab',
+    category: 'textbooks',
+    titleBn: 'ফ্ল্যাশকার্ড ও দ্বিভাষিক ভোকাবুলারি প্যাক',
+    titleEn: 'Flashcards & Bilingual Vocabulary Pack',
+    descriptionBn:
+      'দ্রুত রিভিশনের জন্য ১৫টি উচ্চ-ফলনশীল ফ্ল্যাশকার্ড এবং ১৫টি ইংরেজি ও বাংলা শব্দভান্ডার (সমার্থক ও প্রয়োগসহ)।',
+    descriptionEn:
+      '15 high-yield flashcards paired with 15 English & Bangla vocabulary words, synonyms, and examples.',
+    filePath: '/pdfs/05-bcs-vocabulary-flashcards.pdf',
+    fileName: '05-bcs-vocabulary-flashcards.pdf',
+    sizeKb: 146,
+    tagBn: 'রিভিশন প্যাক PDF',
+    tagEn: 'Revision Pack PDF',
+    sourceLabel: 'বিসিএস অগ্রযাত্রা মৌলিক সংকলন',
+    isOfficialDoc: false,
+  },
+  {
+    id: 'pdf-written',
+    category: 'official_exam',
+    titleBn: 'লিখিত পরীক্ষা (৯০০ নম্বর) ও রুব্রিক গাইড',
+    titleEn: 'Written Exam (900 Marks) & Rubric Guide',
+    descriptionBn:
+      '৬টি সাধারণ ক্যাডার লিখিত পেপারের নম্বর বণ্টন, মৌলিক অনুশীলন প্রশ্ন, মডেল উত্তর কাঠামো ও স্ব-মূল্যায়ন রুব্রিক।',
+    descriptionEn:
+      '6 Written paper marks breakdown, practice prompts, model answer outlines, and self-grading rubrics.',
+    filePath: '/pdfs/06-bcs-written-900-rubric.pdf',
+    fileName: '06-bcs-written-900-rubric.pdf',
+    sizeKb: 140,
+    tagBn: 'লিখিত গাইড PDF',
+    tagEn: 'Written Guide PDF',
+    sourceLabel: 'বিসিএস অগ্রযাত্রা মৌলিক লিখিত অনুশীলন',
+    isOfficialDoc: false,
+  },
+  {
+    id: 'pdf-viva',
+    category: 'official_exam',
+    titleBn: 'ভাইভা (১০০ নম্বর) ও ক্যাডার প্রস্তুতি গাইড',
+    titleEn: 'Viva Voce (100 Marks) & Cadre Guide',
+    descriptionBn:
+      '৮টি ক্যাডার বিভাগ (সাধারণ, প্রশাসন, পররাষ্ট্র, পুলিশ, কর, শুল্ক, নিরীক্ষা, শিক্ষা) ও ইন্টারভিউ চেকলিস্ট।',
+    descriptionEn:
+      'Guidance across 8 cadre categories plus final interview preparation checklist.',
+    filePath: '/pdfs/07-bcs-viva-cadre-guide.pdf',
+    fileName: '07-bcs-viva-cadre-guide.pdf',
+    sizeKb: 98,
+    tagBn: 'ভাইভা গাইড PDF',
+    tagEn: 'Viva Guide PDF',
+    sourceLabel: 'বিসিএস অগ্রযাত্রা ভাইভা নির্দেশনা',
+    isOfficialDoc: false,
+  },
+  {
+    id: 'pdf-mcq',
+    category: 'archives',
+    titleBn: 'বিষয়ভিত্তিক অনুশীলন MCQ ওয়ার্কবুক',
+    titleEn: 'Subject-Wise Practice MCQ Workbook',
+    descriptionBn:
+      '১০টি বিষয়ের ১৯টি মৌলিক অনুশীলন MCQ প্রশ্নপত্র এবং শেষে পূর্ণাঙ্গ উত্তরমালা ও ব্যাখ্যা।',
+    descriptionEn:
+      '19 original conceptual MCQs spanning all 10 Preliminary subjects with an answer key & explanations.',
+    filePath: '/pdfs/08-bcs-practice-mcq-workbook.pdf',
+    fileName: '08-bcs-practice-mcq-workbook.pdf',
+    sizeKb: 230,
+    tagBn: 'ওয়ার্কবুক PDF',
+    tagEn: 'Workbook PDF',
+    sourceLabel: 'বিসিএস অগ্রযাত্রা মৌলিক অনুশীলন',
+    isOfficialDoc: false,
+  },
+];
+
 /**
  * Verified official, government, and legitimate public BCS preparation resources.
  * No pirated books or copyrighted PDF mirrors are included.

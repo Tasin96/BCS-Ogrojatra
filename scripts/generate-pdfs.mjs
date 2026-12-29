@@ -1,0 +1,566 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
+
+import { EXAM_STAGES_REFERENCE, EXAM_SUBJECTS_REFERENCE } from '../src/data/examCatalog.ts';
+import {
+  BCS_INTRO_SECTIONS,
+  CADRE_CHOICE_TIPS,
+  CADRE_LIST_GUIDE,
+  OFFICIAL_BOOKLIST,
+  STAGE_ROADMAPS,
+  STUDY_PLANS,
+  TIME_MANAGEMENT_TIPS,
+} from '../src/data/guidelineContent.ts';
+import {
+  SEED_FLASHCARDS,
+  SEED_QUESTIONS,
+  SEED_STUDY_NOTES,
+  SEED_SYLLABUS_NODES,
+  SEED_VIVA_QUESTIONS,
+  SEED_VOCAB,
+  SEED_WRITTEN_PROMPTS,
+  VIVA_CHECKLIST_ITEMS,
+} from '../src/data/contentSeed.ts';
+import { BCS_BATCHES, PREVIOUS_YEAR_QUESTIONS } from '../src/data/previousYearsSeed.ts';
+import {
+  EXTRA_FLASHCARDS,
+  EXTRA_STUDY_NOTES,
+  EXTRA_SYLLABUS_NODES,
+  EXTRA_VOCAB,
+} from '../src/data/masterLibrary.ts';
+
+const ROOT = process.cwd();
+const OUT_DIR = path.join(ROOT, 'public', 'pdfs');
+const FONT_DIR = path.join(ROOT, 'node_modules', '@fontsource', 'hind-siliguri', 'files');
+
+const BROWSER_CANDIDATES = [
+  'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+  'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+];
+const BROWSER_PATH = BROWSER_CANDIDATES.find((p) => fs.existsSync(p));
+if (!BROWSER_PATH) {
+  throw new Error('Chrome or Edge executable not found for PDF generation.');
+}
+
+fs.mkdirSync(OUT_DIR, { recursive: true });
+
+function loadFontDataUri(filename) {
+  const buf = fs.readFileSync(path.join(FONT_DIR, filename));
+  return `data:font/woff2;base64,${buf.toString('base64')}`;
+}
+
+const FONT_CSS = `
+@font-face {
+  font-family: 'HindSiliguri';
+  src: url('${loadFontDataUri('hind-siliguri-bengali-400-normal.woff2')}') format('woff2');
+  font-weight: 400; font-style: normal;
+}
+@font-face {
+  font-family: 'HindSiliguri';
+  src: url('${loadFontDataUri('hind-siliguri-latin-400-normal.woff2')}') format('woff2');
+  font-weight: 400; font-style: normal; unicode-range: U+0000-00FF, U+2000-206F, U+2212;
+}
+@font-face {
+  font-family: 'HindSiliguri';
+  src: url('${loadFontDataUri('hind-siliguri-bengali-600-normal.woff2')}') format('woff2');
+  font-weight: 600; font-style: normal;
+}
+@font-face {
+  font-family: 'HindSiliguri';
+  src: url('${loadFontDataUri('hind-siliguri-bengali-700-normal.woff2')}') format('woff2');
+  font-weight: 700; font-style: normal;
+}
+@font-face {
+  font-family: 'HindSiliguri';
+  src: url('${loadFontDataUri('hind-siliguri-latin-700-normal.woff2')}') format('woff2');
+  font-weight: 700; font-style: normal; unicode-range: U+0000-00FF, U+2000-206F, U+2212;
+}
+`;
+
+const BASE_CSS = `
+${FONT_CSS}
+@page { size: A4; margin: 14mm 12mm 16mm 12mm; }
+* { box-sizing: border-box; }
+body {
+  font-family: 'HindSiliguri', sans-serif;
+  color: #2B1D21;
+  background: #FFFFFF;
+  font-size: 10.2pt;
+  line-height: 1.55;
+  margin: 0;
+}
+.hero {
+  background: linear-gradient(135deg, #713B4B 0%, #522734 100%);
+  color: #FFFFFF;
+  padding: 20px 24px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+.hero .kicker {
+  display: inline-block;
+  background: #DDAEAD;
+  color: #2B1D21;
+  font-weight: 700;
+  font-size: 8.5pt;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.hero h1 { font-size: 20pt; margin: 0 0 6px 0; line-height: 1.25; }
+.hero p { margin: 0; font-size: 10pt; opacity: 0.92; }
+.meta-bar {
+  display: flex; justify-content: space-between; gap: 12px;
+  font-size: 8.5pt; color: #5A4148;
+  border-bottom: 1.5px solid #DDAEAD;
+  padding-bottom: 8px; margin-bottom: 14px;
+}
+h2 {
+  font-size: 13pt; color: #713B4B;
+  border-left: 4px solid #A65F70;
+  padding-left: 9px; margin: 18px 0 8px 0;
+  break-after: avoid;
+}
+h3 { font-size: 11pt; color: #2B1D21; margin: 10px 0 4px 0; }
+.card {
+  border: 1px solid #E8D7D6;
+  background: #FCF9F6;
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin-bottom: 10px;
+  break-inside: avoid;
+}
+.card.highlight { background: #F7EEE5; border-color: #DDAEAD; }
+.badge {
+  display: inline-block; font-size: 8pt; font-weight: 700;
+  background: #DDAEAD; color: #2B1D21;
+  padding: 1px 8px; border-radius: 999px; margin-right: 4px; margin-bottom: 4px;
+}
+.badge.soft { background: #F1E3E3; color: #713B4B; }
+.badge.ok { background: #E3F3EA; color: #166534; }
+.opts {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px;
+  margin: 6px 0; font-size: 9.5pt;
+}
+.opt {
+  border: 1px solid #E6D5D4; border-radius: 7px; padding: 4px 8px; background: #FFFFFF;
+}
+.opt.correct {
+  border-color: #16A34A; background: #ECFDF3; color: #14532D; font-weight: 700;
+}
+.explain {
+  font-size: 9pt; color: #3D2B30; background: #F7EEE5;
+  border-left: 3px solid #A65F70; padding: 5px 9px; border-radius: 5px; margin-top: 5px;
+}
+table { width: 100%; border-collapse: collapse; margin: 8px 0 12px 0; font-size: 9.2pt; break-inside: avoid; }
+th { background: #713B4B; color: #FFFFFF; text-align: left; padding: 6px 8px; }
+td { border: 1px solid #E5D4D3; padding: 6px 8px; vertical-align: top; }
+tr:nth-child(even) td { background: #FCF8F5; }
+.checkbox {
+  display: inline-block; width: 11px; height: 11px; border: 1.4px solid #713B4B;
+  border-radius: 2px; margin-right: 7px; vertical-align: middle;
+}
+.src { font-size: 7.8pt; color: #6E565C; margin-top: 5px; }
+.para { margin: 5px 0; white-space: pre-line; }
+.footer-note {
+  margin-top: 22px; border-top: 1px solid #DDAEAD; padding-top: 8px;
+  font-size: 8pt; color: #6E565C; text-align: center;
+}
+`;
+
+const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+const bn = (n) => String(n).replace(/\d/g, (d) => BN_DIGITS[Number(d)] ?? d);
+const esc = (s) =>
+  String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+const OPTION_BN = ['ক', 'খ', 'গ', 'ঘ'];
+const subjectById = new Map(EXAM_SUBJECTS_REFERENCE.map((s) => [s.id, s]));
+const prelimSubjects = EXAM_SUBJECTS_REFERENCE.filter((s) => s.stageId === 'preliminary');
+const writtenSubjects = EXAM_SUBJECTS_REFERENCE.filter((s) => s.stageId === 'written_general');
+const allSyllabus = [...SEED_SYLLABUS_NODES, ...EXTRA_SYLLABUS_NODES];
+const allNotes = [...SEED_STUDY_NOTES, ...EXTRA_STUDY_NOTES];
+const allFlashcards = [...SEED_FLASHCARDS, ...EXTRA_FLASHCARDS];
+const allVocab = [...SEED_VOCAB, ...EXTRA_VOCAB];
+
+function wrapDoc(titleBn, subtitleBn, badgeBn, bodyHtml, sourceNote) {
+  return `<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<title>${esc(titleBn)}</title>
+<style>${BASE_CSS}</style>
+</head>
+<body>
+  <div class="hero">
+    <span class="kicker">${esc(badgeBn)}</span>
+    <h1>${esc(titleBn)}</h1>
+    <p>${esc(subtitleBn)}</p>
+  </div>
+  <div class="meta-bar">
+    <span><strong>বিসিএস অগ্রযাত্রা</strong> — প্রস্তুতি থেকে ক্যাডার</span>
+    <span>${esc(sourceNote)}</span>
+    <span>প্রকাশকাল: ডিসেম্বর ২০২৬</span>
+  </div>
+  ${bodyHtml}
+  <div class="footer-note">
+    বিসিএস অগ্রযাত্রা (bcs-ogrojatra.vercel.app) — মৌলিক ও অফিশিয়াল পাবলিক তথ্যভিত্তিক প্রস্তুতি উপকরণ। কোনো পাইরেটেড বই ব্যবহৃত হয়নি। সর্বশেষ সরকারি বিজ্ঞপ্তি যাচাই করুন: www.bpsc.gov.bd
+  </div>
+</body>
+</html>`;
+}
+
+function renderPdf(filename, html) {
+  const tmpHtml = path.join(os.tmpdir(), `ogrojatra-${filename}.html`);
+  const outPdf = path.join(OUT_DIR, filename);
+  fs.writeFileSync(tmpHtml, html, 'utf8');
+  const fileUrl = `file:///${tmpHtml.replace(/\\/g, '/')}`;
+  execFileSync(
+    BROWSER_PATH,
+    [
+      '--headless=new',
+      '--disable-gpu',
+      '--no-sandbox',
+      '--no-pdf-header-footer',
+      `--print-to-pdf=${outPdf}`,
+      fileUrl,
+    ],
+    { stdio: 'pipe', timeout: 45000 },
+  );
+  fs.unlinkSync(tmpHtml);
+  const sizeKb = Math.round(fs.statSync(outPdf).size / 1024);
+  console.log(`Generated ${filename} (${sizeKb} KB)`);
+}
+
+// 1. Guideline & Roadmap
+{
+  const stagesTable = `
+    <table>
+      <tr><th>ধাপ</th><th>মোট নম্বর</th><th>প্রশ্ন / সময়</th><th>নেগেটিভ মার্কিং</th></tr>
+      ${EXAM_STAGES_REFERENCE.map(
+        (s) => `<tr>
+          <td><strong>${esc(s.nameBn)}</strong><br/><span class="src">${esc(s.nameEn)}</span></td>
+          <td>${bn(s.totalMarks)}</td>
+          <td>${s.totalQuestions ? `${bn(s.totalQuestions)}টি MCQ` : '—'}${s.durationMinutes ? ` / ${bn(s.durationMinutes)} মিনিট` : ''}</td>
+          <td>${s.negativeMarkPerWrong > 0 ? `−${bn(s.negativeMarkPerWrong.toFixed(2))}` : 'নেই'}</td>
+        </tr>`,
+      ).join('')}
+    </table>`;
+
+  const introHtml = BCS_INTRO_SECTIONS.map(
+    (item) => `<div class="card"><h3>${esc(item.titleBn)}</h3><p class="para">${esc(item.bodyBn)}</p></div>`,
+  ).join('');
+
+  const roadmapHtml = STAGE_ROADMAPS.map(
+    (item) => `<div class="card highlight"><h3>${esc(item.titleBn)}</h3><p class="para">${esc(item.bodyBn)}</p></div>`,
+  ).join('');
+
+  const cadreTable = `
+    <table>
+      <tr><th>ধরন</th><th>ক্যাডার</th><th>উপযোগিতা</th></tr>
+      ${CADRE_LIST_GUIDE.map(
+        (c) => `<tr><td>${esc(c.groupBn)}</td><td><strong>${esc(c.nameBn)}</strong></td><td>${esc(c.fitBn)}</td></tr>`,
+      ).join('')}
+    </table>
+    ${CADRE_CHOICE_TIPS.map((t) => `<div class="card"><h3>${esc(t.titleBn)}</h3><p class="para">${esc(t.bodyBn)}</p></div>`).join('')}`;
+
+  const plansHtml = STUDY_PLANS.map(
+    (plan) => `
+      <div class="card">
+        <h3>${esc(plan.titleBn)} — <span style="font-weight:400;color:#5A4148">${esc(plan.summaryBn)}</span></h3>
+        <table>
+          <tr><th>পর্যায়</th><th>মূল ফোকাস</th><th>দৈনিক সময়</th></tr>
+          ${plan.phases.map((p) => `<tr><td><strong>${esc(p.phaseBn)}</strong></td><td>${esc(p.focusBn)}</td><td>${esc(p.dailyHoursBn)}</td></tr>`).join('')}
+        </table>
+      </div>`,
+  ).join('');
+
+  const booksTable = `
+    <table>
+      <tr><th>বিষয়</th><th>অফিশিয়াল বই / উৎস</th><th>মন্তব্য</th></tr>
+      ${OFFICIAL_BOOKLIST.map(
+        (b) => `<tr><td><strong>${esc(b.subjectBn)}</strong></td><td>${esc(b.titleBn)}${b.officialUrl ? `<br/><span class="src">${esc(b.officialUrl)}</span>` : ''}</td><td>${esc(b.noteBn)}</td></tr>`,
+      ).join('')}
+    </table>`;
+
+  const tipsHtml = TIME_MANAGEMENT_TIPS.map(
+    (t) => `<div class="card"><h3>${esc(t.titleBn)}</h3><p class="para">${esc(t.bodyBn)}</p></div>`,
+  ).join('');
+
+  renderPdf(
+    '01-bcs-guideline-roadmap.pdf',
+    wrapDoc(
+      'বিসিএস সম্পূর্ণ গাইডলাইন ও প্রস্তুতি রোডম্যাপ',
+      'পরিচিতি, যোগ্যতা, আবেদন প্রক্রিয়া, ক্যাডার পছন্দক্রম, ৩/৬/১২ মাসের স্টাডি প্ল্যান ও অফিশিয়াল বইয়ের তালিকা',
+      'পূর্ণাঙ্গ গাইডবুক PDF',
+      `<h2>১. পরীক্ষার মূল কাঠামো</h2>${stagesTable}
+       <h2>২. পরিচিতি, যোগ্যতা ও আবেদন প্রক্রিয়া</h2>${introHtml}
+       <h2>৩. ধাপভিত্তিক রোডম্যাপ</h2>${roadmapHtml}
+       <h2>৪. ক্যাডার তালিকা ও পছন্দক্রম</h2>${cadreTable}
+       <h2>৫. ৩, ৬ ও ১২ মাসের স্টাডি প্ল্যান</h2>${plansHtml}
+       <h2>৬. অফিশিয়াল পাঠ্যবই ও নির্ভরযোগ্য উৎস</h2>${booksTable}
+       <h2>৭. সময় ব্যবস্থাপনা ও পরীক্ষার কৌশল</h2>${tipsHtml}`,
+      'সূত্র: বিপিএসসি ও এনসিটিবি অফিশিয়াল কাঠামো',
+    ),
+  );
+}
+
+// 2. Previous Years' BCS Q&A (40th–46th, 54 verified questions)
+{
+  const byBatch = new Map();
+  for (const q of PREVIOUS_YEAR_QUESTIONS) {
+    const list = byBatch.get(q.examYearLabel) ?? [];
+    list.push(q);
+    byBatch.set(q.examYearLabel, list);
+  }
+  const sections = BCS_BATCHES.map((b) => {
+    const list = byBatch.get(b.id) ?? [];
+    if (list.length === 0) return '';
+    return `
+      <h2>${esc(b.labelBn)} — ${esc(b.examDateBn)} (${bn(list.length)}টি যাচাইকৃত প্রশ্ন)</h2>
+      ${list
+        .map((q, idx) => {
+          const subj = subjectById.get(q.subjectId);
+          return `<div class="card">
+            <div>
+              <span class="badge">${bn(idx + 1)}</span>
+              ${subj ? `<span class="badge soft">${esc(subj.nameBn)}</span>` : ''}
+            </div>
+            <h3 style="margin-top:4px">${esc(q.promptBn)}</h3>
+            <div class="opts">
+              ${q.options
+                .map(
+                  (opt, oi) =>
+                    `<div class="opt ${oi === q.correctOptionIndex ? 'correct' : ''}">${OPTION_BN[oi]}) ${esc(opt.bn)}${oi === q.correctOptionIndex ? ' ✓' : ''}</div>`,
+                )
+                .join('')}
+            </div>
+            <div class="explain"><strong>ব্যাখ্যা:</strong> ${esc(q.explanationBn)}</div>
+            <div class="src">সূত্র: ${esc(q.sourceLabel)}</div>
+          </div>`;
+        })
+        .join('')}`;
+  }).join('');
+
+  renderPdf(
+    '02-bcs-previous-years-40th-46th.pdf',
+    wrapDoc(
+      'বিসিএস বিগত বছরের প্রশ্ন ও উত্তর ব্যাংক (৪০তম–৪৬তম)',
+      `মোট ${bn(PREVIOUS_YEAR_QUESTIONS.length)}টি যাচাইকৃত প্রিলিমিনারি প্রশ্ন, সঠিক উত্তর ও বিস্তারিত ব্যাখ্যা (বিতর্কিত প্রশ্ন বাদ দেওয়া হয়েছে)`,
+      'বিগত প্রশ্ন আর্কাইভ PDF',
+      sections,
+      'ব্যাচ: ৪০, ৪১, ৪৩, ৪৪, ৪৫ ও ৪৬তম',
+    ),
+  );
+}
+
+// 3. Master Revision Notes (All 10 Subjects)
+{
+  const body = allNotes
+    .map((n, i) => {
+      const subj = subjectById.get(n.subjectId);
+      const paras = n.bodyBn
+        .split('\n\n')
+        .map((p) => `<p class="para">${esc(p)}</p>`)
+        .join('');
+      return `<div class="card">
+        <span class="badge">${bn(i + 1)}</span>
+        ${subj ? `<span class="badge soft">${esc(subj.nameBn)}</span>` : ''}
+        <h3>${esc(n.titleBn)}</h3>
+        <p style="font-size:9pt;color:#5A4148;margin:0 0 6px 0">${esc(n.summaryBn)}</p>
+        ${paras}
+        <div class="src">সূত্র: ${esc(n.sourceLabel)}${n.sourceUrl ? ` (${esc(n.sourceUrl)})` : ''}</div>
+      </div>`;
+    })
+    .join('');
+
+  renderPdf(
+    '03-bcs-master-notes-10-subjects.pdf',
+    wrapDoc(
+      'বিসিএস প্রিলিমিনারি ১০ বিষয়ের মাস্টার রিভিশন নোটস',
+      'বাংলা, ইংরেজি, বাংলাদেশ, আন্তর্জাতিক, গণিত, বিজ্ঞান, আইসিটি, মানসিক দক্ষতা, সুশাসন ও ভূগোলের মৌলিক নোট ও সূত্র শিট',
+      'মাস্টার নোটস PDF',
+      body,
+      `মোট ${bn(allNotes.length)}টি অধ্যায়`,
+    ),
+  );
+}
+
+// 4. Printable Syllabus Checklist (Preliminary 200 + Written 900)
+{
+  const prelimTable = `
+    <table>
+      <tr><th>বিষয়</th><th>নম্বর</th><th>সাবটপিক ও প্রস্তুতি চেকলিস্ট</th></tr>
+      ${prelimSubjects
+        .map((subj) => {
+          const topics = allSyllabus.filter((n) => n.subjectId === subj.id && n.level === 'topic');
+          const subHtml = topics
+            .map((t) => {
+              const subs = allSyllabus.filter((n) => n.parentId === t.id && n.level === 'subtopic');
+              return `<div style="margin-bottom:5px"><strong>${esc(t.titleBn)}:</strong><br/>${subs
+                .map((s) => `<div><span class="checkbox"></span>${esc(s.titleBn)}</div>`)
+                .join('')}</div>`;
+            })
+            .join('');
+          return `<tr><td><strong>${esc(subj.nameBn)}</strong><br/><span class="src">${esc(subj.nameEn)}</span></td><td style="text-align:center"><strong>${bn(subj.marks)}</strong></td><td>${subHtml}</td></tr>`;
+        })
+        .join('')}
+      <tr><td><strong>মোট (প্রিলিমিনারি)</strong></td><td style="text-align:center"><strong>২০০</strong></td><td>সময়: ২ ঘণ্টা | নেগেটিভ: −০.৫০ / ভুল</td></tr>
+    </table>`;
+
+  const writtenTable = `
+    <table>
+      <tr><th>পেপার (সাধারণ ক্যাডার)</th><th>ইংরেজি নাম</th><th>নম্বর</th></tr>
+      ${writtenSubjects
+        .map(
+          (w) => `<tr><td><span class="checkbox"></span><strong>${esc(w.nameBn)}</strong></td><td>${esc(w.nameEn)}</td><td style="text-align:center"><strong>${bn(w.marks)}</strong></td></tr>`,
+        )
+        .join('')}
+      <tr><td colspan="2"><strong>মোট (লিখিত — সাধারণ ক্যাডার)</strong></td><td style="text-align:center"><strong>৯০০</strong></td></tr>
+    </table>`;
+
+  renderPdf(
+    '04-bcs-syllabus-checklist.pdf',
+    wrapDoc(
+      'বিসিএস প্রিলিমিনারি ও লিখিত সম্পূর্ণ সিলেবাস চেকলিস্ট',
+      'প্রিন্ট করে টিক দেওয়ার উপযোগী ১০ বিষয়ের ৩৪টি সাবটপিক এবং লিখিত ৯০০ নম্বরের পেপার বণ্টন',
+      'প্রিন্টেবল চেকলিস্ট PDF',
+      `<h2>১. প্রিলিমিনারি পরীক্ষা (২০০ নম্বর)</h2>${prelimTable}
+       <h2>২. লিখিত পরীক্ষা — সাধারণ ক্যাডার (৯০০ নম্বর)</h2>${writtenTable}`,
+      'বিপিএসসি কাঠামো ভিত্তিক',
+    ),
+  );
+}
+
+// 5. Flashcards & Bilingual Vocabulary Pack
+{
+  const fcRows = allFlashcards
+    .map((f, i) => {
+      const subj = f.subjectId ? subjectById.get(f.subjectId) : null;
+      return `<tr><td>${bn(i + 1)}</td><td>${subj ? esc(subj.nameBn) : '—'}</td><td><strong>${esc(f.front)}</strong></td><td>${esc(f.back)}</td></tr>`;
+    })
+    .join('');
+
+  const vcRows = allVocab
+    .map(
+      (v, i) => `<tr>
+        <td>${bn(i + 1)}</td>
+        <td><span class="badge ${v.language === 'bn' ? 'soft' : ''}">${v.language === 'bn' ? 'বাংলা' : 'EN'}</span> <strong>${esc(v.word)}</strong></td>
+        <td>${esc(v.meaning)}</td>
+        <td>${esc(v.synonym || '—')}</td>
+        <td>${esc(v.example || '—')}</td>
+      </tr>`,
+    )
+    .join('');
+
+  renderPdf(
+    '05-bcs-vocabulary-flashcards.pdf',
+    wrapDoc(
+      'বিসিএস ফ্ল্যাশকার্ড ও দ্বিভাষিক ভোকাবুলারি প্যাক',
+      'দ্রুত রিভিশনের জন্য ১৫টি গুরুত্বপূর্ণ ফ্ল্যাশকার্ড এবং ১৫টি বাংলা ও ইংরেজি শব্দভান্ডার (সমার্থক ও প্রয়োগসহ)',
+      'রিভিশন প্যাক PDF',
+      `<h2>১. গুরুত্বপূর্ণ ফ্ল্যাশকার্ড (${bn(allFlashcards.length)}টি)</h2>
+       <table><tr><th>#</th><th>বিষয়</th><th>প্রশ্ন / সংকেত</th><th>উত্তর</th></tr>${fcRows}</table>
+       <h2>২. দ্বিভাষিক ভোকাবুলারি বিল্ডার (${bn(allVocab.length)}টি)</h2>
+       <table><tr><th>#</th><th>শব্দ</th><th>অর্থ</th><th>সমার্থক</th><th>বাক্যে প্রয়োগ</th></tr>${vcRows}</table>`,
+      'দ্রুত রিভিশন শিট',
+    ),
+  );
+}
+
+// 6. Written 900-Mark Practice & Rubric Guide
+{
+  const papersTable = `
+    <table>
+      <tr><th>লিখিত পেপার</th><th>নম্বর</th></tr>
+      ${writtenSubjects.map((w) => `<tr><td><strong>${esc(w.nameBn)}</strong></td><td>${bn(w.marks)}</td></tr>`).join('')}
+      <tr><td><strong>মোট</strong></td><td><strong>৯০০</strong></td></tr>
+    </table>`;
+
+  const promptsHtml = SEED_WRITTEN_PROMPTS.map(
+    (p, idx) => `<div class="card">
+      <div><span class="badge">${bn(idx + 1)}</span><span class="badge soft">${esc(p.categoryBn)}</span><span class="badge ok">${bn(p.marks)} নম্বর</span></div>
+      <h3>${esc(p.promptBn)}</h3>
+      <div class="explain"><strong>মডেল উত্তর কাঠামো:</strong><br/>${esc(p.modelAnswerBn).replace(/\n/g, '<br/>')}</div>
+      <table style="margin-top:8px">
+        <tr><th>স্ব-মূল্যায়ন রুব্রিক</th><th>নম্বর</th></tr>
+        ${p.rubric.map((r) => `<tr><td><span class="checkbox"></span>${esc(r.labelBn)}</td><td style="text-align:center">${bn(r.maxPoints)}</td></tr>`).join('')}
+      </table>
+    </div>`,
+  ).join('');
+
+  renderPdf(
+    '06-bcs-written-900-rubric.pdf',
+    wrapDoc(
+      'বিসিএস লিখিত পরীক্ষা (৯০০ নম্বর) অনুশীলন ও রুব্রিক গাইড',
+      '৬টি পেপারের নম্বর বণ্টন, মৌলিক লিখিত প্রশ্ন, মডেল উত্তর কাঠামো এবং স্ব-মূল্যায়ন রুব্রিক',
+      'লিখিত প্রস্তুতি PDF',
+      `<h2>১. সাধারণ ক্যাডার নম্বর বণ্টন (৯০০)</h2>${papersTable}
+       <h2>২. অনুশীলন প্রশ্ন, মডেল উত্তর ও রুব্রিক</h2>${promptsHtml}`,
+      '৬টি লিখিত পেপার কভার্ড',
+    ),
+  );
+}
+
+// 7. Viva Voce & Cadre Preparation Guide
+{
+  const vivaHtml = SEED_VIVA_QUESTIONS.map(
+    (v, i) => `<div class="card">
+      <span class="badge">${bn(i + 1)}</span><span class="badge soft">${esc(v.cadreBn)}</span>
+      <h3>${esc(v.questionBn)}</h3>
+      <div class="explain"><strong>উত্তরের নির্দেশনা:</strong> ${esc(v.guidanceBn)}</div>
+    </div>`,
+  ).join('');
+
+  const checklistHtml = `<div class="card highlight"><h3>ভাইভা বোর্ডের আগে চূড়ান্ত চেকলিস্ট</h3>${VIVA_CHECKLIST_ITEMS.map(
+    (item) => `<div style="margin:4px 0"><span class="checkbox"></span>${esc(item.labelBn)}</div>`,
+  ).join('')}</div>`;
+
+  renderPdf(
+    '07-bcs-viva-cadre-guide.pdf',
+    wrapDoc(
+      'বিসিএস ভাইভা (১০০ নম্বর) ও ক্যাডারভিত্তিক প্রস্তুতি গাইড',
+      'সাধারণ, প্রশাসন, পররাষ্ট্র, পুলিশ, কর, শুল্ক, নিরীক্ষা ও শিক্ষা ক্যাডারের প্রশ্নোত্তর নির্দেশনা ও চেকলিস্ট',
+      'ভাইভা গাইড PDF',
+      `<h2>১. ক্যাডারভিত্তিক সম্ভাব্য প্রশ্ন ও দিকনির্দেশনা</h2>${vivaHtml}
+       <h2>২. ইন্টারভিউ প্রস্তুতি চেকলিস্ট</h2>${checklistHtml}`,
+      '৮টি ক্যাডার বিভাগ',
+    ),
+  );
+}
+
+// 8. Practice MCQ Workbook (19 original MCQs across 10 subjects)
+{
+  const qHtml = SEED_QUESTIONS.map((q, idx) => {
+    const subj = subjectById.get(q.subjectId);
+    return `<div class="card">
+      <span class="badge">${bn(idx + 1)}</span>
+      ${subj ? `<span class="badge soft">${esc(subj.nameBn)}</span>` : ''}
+      <h3>${esc(q.promptBn)}</h3>
+      <div class="opts">
+        ${q.options.map((o, oi) => `<div class="opt">${OPTION_BN[oi]}) ${esc(o.bn)}</div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  const answerKeyRows = SEED_QUESTIONS.map((q, idx) => {
+    return `<tr><td><strong>${bn(idx + 1)}</strong></td><td><strong>${OPTION_BN[q.correctOptionIndex]}</strong></td><td>${esc(q.explanationBn)}</td></tr>`;
+  }).join('');
+
+  renderPdf(
+    '08-bcs-practice-mcq-workbook.pdf',
+    wrapDoc(
+      'বিসিএস প্রিলিমিনারি মৌলিক অনুশীলন MCQ ওয়ার্কবুক',
+      `১০টি বিষয়ের ${bn(SEED_QUESTIONS.length)}টি মৌলিক ধারণাভিত্তিক MCQ প্রশ্নপত্র (শেষে উত্তরমালা ও ব্যাখ্যাসহ)`,
+      'অনুশীলন ওয়ার্কবুক PDF',
+      `<h2>১. প্রশ্নপত্র (নিজেকে যাচাই করুন)</h2>${qHtml}
+       <h2>২. উত্তরমালা ও ব্যাখ্যা</h2>
+       <table><tr><th>#</th><th>উত্তর</th><th>ব্যাখ্যা</th></tr>${answerKeyRows}</table>`,
+      '১০টি বিষয় কভার্ড',
+    ),
+  );
+}

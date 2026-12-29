@@ -13,7 +13,7 @@ import {
 } from '../data/contentSeed';
 import { BCS_BATCHES, PREVIOUS_YEAR_QUESTIONS } from '../data/previousYearsSeed';
 import { EXTRA_FLASHCARDS, EXTRA_STUDY_NOTES, EXTRA_SYLLABUS_NODES, EXTRA_VOCAB } from '../data/masterLibrary';
-import { BCS_RESOURCES } from '../data/resourcesCatalog';
+import { BCS_PDF_LIBRARY, BCS_RESOURCES } from '../data/resourcesCatalog';
 import { EXAM_SUBJECTS_REFERENCE } from '../data/examCatalog';
 
 describe('CSV parser, sanitizer, and bulk import', () => {
@@ -113,7 +113,20 @@ describe('Content integrity & syllabus coverage', () => {
     expect([...SEED_VOCAB, ...EXTRA_VOCAB].length).toBeGreaterThanOrEqual(15);
   });
 
-  it('validates all curated BCS resource links and study URLs use https://', () => {
+  it('validates all curated BCS PDF library entries and resource links', () => {
+    expect(BCS_PDF_LIBRARY.length).toBeGreaterThanOrEqual(9);
+    const pdfIds = new Set<string>();
+    const pdfPaths = new Set<string>();
+    for (const pdf of BCS_PDF_LIBRARY) {
+      expect(pdfIds.has(pdf.id)).toBe(false);
+      expect(pdfPaths.has(pdf.filePath)).toBe(false);
+      pdfIds.add(pdf.id);
+      pdfPaths.add(pdf.filePath);
+      expect(pdf.filePath.startsWith('/pdfs/')).toBe(true);
+      expect(pdf.filePath.endsWith('.pdf')).toBe(true);
+      expect(pdf.sizeKb).toBeGreaterThan(0);
+    }
+
     expect(BCS_RESOURCES.length).toBeGreaterThanOrEqual(15);
     const ids = new Set<string>();
     for (const res of BCS_RESOURCES) {
