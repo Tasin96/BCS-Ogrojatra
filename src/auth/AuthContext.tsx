@@ -14,6 +14,14 @@ import { getAppEnv } from '../lib/env';
 import { createDashboardRepository } from '../data/repositories';
 import type { UpdateProfileInput } from '../data/repositories/types';
 import { clearAllOfflineData } from '../data/offline/indexedDb';
+import {
+  captureInitialRecoveryState,
+  clearRecoveryFlag,
+  setRecoveryFlag,
+} from '../lib/authRecovery';
+
+// Capture URL recovery marker synchronously at module load before supabase-js strips #hash / ?code
+const BOOT_RECOVERY = captureInitialRecoveryState();
 
 const LEGACY_KEYS = [
   'bcs_ogrojatra_demo_session',
@@ -42,6 +50,8 @@ interface AuthContextValue {
   loading: boolean;
   isSupabaseConfigured: boolean;
   isPasswordRecovery: boolean;
+  recoveryUrlError: string | null;
+  clearRecoveryUrlError: () => void;
   signIn: (email: string, password: string) => Promise<AuthResult>;
   signUp: (params: {
     fullName: string;
@@ -94,8 +104,18 @@ async function fetchSupabaseProfile(authUser: User): Promise<UserProfile> {
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
-  const [isPasswordRecovery, setIsPasswordRecovery] = useState(false);
+  const [isPasswordRecovery, setIsPasswordRecovery] = useState<boolean>(() => {
+    const fresh = captureInitialRecoveryState();
+    return BOOT_RECOVERY.isRecovery || fresh.isRecovery;
+  });
+  const [recoveryUrlError, setRecoveryUrlError] = useState<string | null>(
+    () => BOOT_RECOVERY.urlError,
+  );
   const isSupabaseConfigured = useMemo(() => getAppEnv().isSupabaseConfigured, []);
+
+  const clearRecoveryUrlError = useCallback(() => {
+    setRecoveryUrlError(null);
+  }, []);
 
   useEffect(() => {
     scrubLegacyDemoStorage();
@@ -128,12 +148,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const { data: subscription } = client.auth.onAuthStateChange((event, session) => {
       if (event === 'SIGNED_OUT') {
+        clearRecoveryFlag();
         setUser(null);
         setIsPasswordRecovery(false);
         return;
       }
       if (event === 'PASSWORD_RECOVERY') {
+        setRecoveryFlag();
         setIsPasswordRecovery(true);
+        if (session?.user) {
+          void fetchSupabaseProfile(session.user)
+            .then((profile) => {
+              if (active) setUser(profile);
+            })
+            .catch(() => {
+              // Recovery session itself is still valid for updateUser({ password })
+            });
+        }
         return;
       }
       if (
@@ -169,6 +200,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     try {
       const profile = await fetchSupabaseProfile(data.user);
+      clearRecoveryFlag();
       setIsPasswordRecovery(false);
       setUser(profile);
       return {};
@@ -228,7 +260,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!client) {
       return { errorMessageKey: 'auth.supabaseMissingErr' };
     }
-    const redirectTo = `${window.location.origin}/auth`;
+    const redirectTo = `${window.location.origin}/auth?flow=recovery`;
     const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
     if (error) {
       return { errorText: error.message };
@@ -245,7 +277,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (error) {
       return { errorText: error.message };
     }
+    clearRecoveryFlag();
     setIsPasswordRecovery(false);
+    if (typeof window !== 'undefined') {
+      window.history.replaceState({}, '', '/auth');
+    }
     const { data } = await client.auth.getUser();
     if (data.user) {
       const profile = await fetchSupabaseProfile(data.user);
@@ -256,6 +292,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signOut = useCallback(async () => {
     const client = getSupabaseClient();
+    clearRecoveryFlag();
     try {
       if (user) {
         localStorage.removeItem(`bcs_ogrojatra_user_${user.id}_v2`);
@@ -287,6 +324,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       loading,
       isSupabaseConfigured,
       isPasswordRecovery,
+      recoveryUrlError,
+      clearRecoveryUrlError,
       signIn,
       signUp,
       requestPasswordReset,
@@ -299,6 +338,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       loading,
       isSupabaseConfigured,
       isPasswordRecovery,
+      recoveryUrlError,
+      clearRecoveryUrlError,
       signIn,
       signUp,
       requestPasswordReset,

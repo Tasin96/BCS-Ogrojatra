@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import {
   ArrowLeft,
   CheckCircle2,
@@ -21,21 +21,26 @@ import { GlowBackdrop } from '../components/layout/GlowBackdrop';
 import { GlassButton } from '../components/ui/GlassButton';
 import { GlassCard } from '../components/ui/GlassCard';
 import { Input } from '../components/ui/Input';
-import { Tabs } from '../components/ui/Tabs';
 import { Badge } from '../components/ui/Badge';
+import { Tabs } from '../components/ui/Tabs';
+import { useToast } from '../components/ui/Toast';
 
 type AuthMode = 'signin' | 'signup' | 'forgot' | 'recovery';
 
 export function AuthPage() {
   const { lang, toggleLang, t } = useLanguage();
   const { theme, toggleTheme } = useTheme();
+  const { showToast } = useToast();
   const {
     isSupabaseConfigured,
     isPasswordRecovery,
+    recoveryUrlError,
+    clearRecoveryUrlError,
     signIn,
     signUp,
     requestPasswordReset,
     completePasswordRecovery,
+    signOut,
   } = useAuth();
 
   const [mode, setMode] = useState<AuthMode>(() => (isPasswordRecovery ? 'recovery' : 'signin'));
@@ -50,6 +55,19 @@ export function AuthPage() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, TranslationKey>>({});
   const [bannerError, setBannerError] = useState<string | null>(null);
   const [bannerSuccess, setBannerSuccess] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!recoveryUrlError) return;
+    setBannerError(
+      lang === 'bn'
+        ? 'পাসওয়ার্ড রিসেট লিংকটির মেয়াদ শেষ বা অবৈধ। অনুগ্রহ করে নতুন লিংক পাঠান।'
+        : `Reset link is invalid or expired (${recoveryUrlError}). Please request a new link.`,
+    );
+    clearRecoveryUrlError();
+    if (typeof window !== 'undefined') {
+      window.history.replaceState({}, '', '/auth');
+    }
+  }, [recoveryUrlError, clearRecoveryUrlError, lang]);
 
   function switchMode(next: AuthMode) {
     setMode(next);
@@ -79,9 +97,10 @@ export function AuthPage() {
         if (result.errorMessageKey) setBannerError(t(result.errorMessageKey));
         else if (result.errorText) setBannerError(result.errorText);
         else {
-          setBannerSuccess(
-            lang === 'bn' ? 'নতুন পাসওয়ার্ড সফলভাবে সেট হয়েছে।' : 'Password updated successfully.',
-          );
+          const msg =
+            lang === 'bn' ? 'নতুন পাসওয়ার্ড সফলভাবে সেট হয়েছে।' : 'Password updated successfully.';
+          showToast(msg, 'success');
+          setBannerSuccess(msg);
           setMode('signin');
           setPassword('');
           setConfirmPassword('');
@@ -267,6 +286,16 @@ export function AuthPage() {
           <GlassCard padding="lg" className="flex flex-col justify-center lg:col-span-7">
             {activeMode === 'recovery' ? (
               <div className="mb-5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    void signOut().then(() => switchMode('signin'));
+                  }}
+                  className="mb-3 inline-flex cursor-pointer items-center gap-1.5 text-sm font-semibold text-brand-secondary-text hover:underline"
+                >
+                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  {lang === 'bn' ? 'বাতিল করে লগইনে ফিরুন' : 'Cancel & back to sign in'}
+                </button>
                 <h2 className="text-xl font-bold text-heading">
                   {lang === 'bn' ? 'নতুন পাসওয়ার্ড সেট করুন' : 'Set New Password'}
                 </h2>

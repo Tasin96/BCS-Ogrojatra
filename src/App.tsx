@@ -32,7 +32,7 @@ function RouteFallback() {
 }
 
 function ProtectedShell({ children }: { children: ReactNode }) {
-  const { user, loading } = useAuth();
+  const { user, loading, isPasswordRecovery } = useAuth();
   if (loading) {
     return (
       <div className="flex min-h-dvh items-center justify-center bg-canvas text-heading">
@@ -40,7 +40,7 @@ function ProtectedShell({ children }: { children: ReactNode }) {
       </div>
     );
   }
-  if (!user) {
+  if (!user || isPasswordRecovery) {
     return <Navigate to="/auth" replace />;
   }
   return (
@@ -51,13 +51,13 @@ function ProtectedShell({ children }: { children: ReactNode }) {
 }
 
 function AppRoutes() {
-  const { user, loading } = useAuth();
+  const { user, loading, isPasswordRecovery } = useAuth();
 
   return (
     <Routes>
       <Route
         path="/auth"
-        element={!loading && user ? <Navigate to="/" replace /> : <AuthPage />}
+        element={!loading && user && !isPasswordRecovery ? <Navigate to="/" replace /> : <AuthPage />}
       />
       <Route
         path="/"
