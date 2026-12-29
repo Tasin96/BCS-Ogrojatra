@@ -1,7 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   ArrowLeft,
-  CheckCircle2,
   Eye,
   EyeOff,
   Globe,
@@ -21,7 +20,6 @@ import { GlowBackdrop } from '../components/layout/GlowBackdrop';
 import { GlassButton } from '../components/ui/GlassButton';
 import { GlassCard } from '../components/ui/GlassCard';
 import { Input } from '../components/ui/Input';
-import { Badge } from '../components/ui/Badge';
 import { Tabs } from '../components/ui/Tabs';
 import { useToast } from '../components/ui/Toast';
 
@@ -219,71 +217,21 @@ export function AuthPage() {
         </button>
       </header>
 
-      <main className="mx-auto flex w-full max-w-5xl flex-1 items-center px-4 pt-2 pb-10 sm:px-6">
-        <div className="grid w-full grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
-          {/* Frosted Burgundy Brand Panel */}
-          <GlassCard
-            variant="tinted"
-            padding="lg"
-            className="relative flex flex-col justify-between overflow-hidden rounded-[24px] p-6 sm:p-8 lg:col-span-5"
-          >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full"
-              style={{
-                background: 'radial-gradient(circle, rgba(221,174,173,0.34) 0%, transparent 70%)',
-              }}
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full"
-              style={{
-                background: 'radial-gradient(circle, rgba(166,95,112,0.45) 0%, transparent 70%)',
-              }}
-            />
-
-            <div className="relative">
-              <div className="flex items-center gap-3.5">
-                <div className="rounded-2xl border border-[#DDAEAD]/45 bg-white/12 p-1.5">
-                  <AppLogo size={52} />
-                </div>
-                <div>
-                  <h1 className="text-2xl font-bold leading-tight text-white">{t('app.name')}</h1>
-                  <p className="text-xs font-medium text-[#F7EEE5]/90">{t('app.nameEn')}</p>
-                </div>
-              </div>
-
-              <div className="mt-5">
-                <Badge variant="accent">{t('app.tagline')}</Badge>
-              </div>
-
-              <h2 className="mt-5 text-2xl font-bold leading-snug text-white sm:text-3xl">
-                {t('auth.welcomeTitle')}
-              </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#F7EEE5]/92">
-                {t('auth.welcomeSubtitle')}
-              </p>
-
-              <ul className="mt-6 space-y-3 text-sm text-[#F7EEE5]/95">
-                {(['auth.heroPoint1', 'auth.heroPoint2', 'auth.heroPoint3'] as const).map((key) => (
-                  <li key={key} className="flex items-start gap-2.5">
-                    <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#DDAEAD]"
-                      aria-hidden="true"
-                    />
-                    <span>{t(key)}</span>
-                  </li>
-                ))}
-              </ul>
+      <main className="mx-auto flex w-full max-w-[420px] flex-1 items-center justify-center px-4 pb-12 pt-2">
+        <div className="w-full space-y-5">
+          {/* Minimal centered brand mark */}
+          <div className="flex flex-col items-center gap-2 text-center">
+            <div className="rounded-2xl border border-line/50 bg-[#713B4B]/92 p-2 shadow-[0_10px_24px_-12px_rgba(113,59,75,0.5)]">
+              <AppLogo size={40} />
             </div>
-
-            <div className="relative mt-8 hidden border-t border-white/18 pt-4 text-xs text-[#F7EEE5]/82 lg:block">
-              {t('app.name')} • {t('app.phaseBadge')} • {t('app.tagline')}
+            <div>
+              <h1 className="text-2xl font-bold leading-tight text-heading">{t('app.name')}</h1>
+              <p className="mt-0.5 text-xs font-medium text-ink-muted">{t('app.tagline')}</p>
             </div>
-          </GlassCard>
+          </div>
 
-          {/* Glass Auth form card */}
-          <GlassCard padding="lg" className="flex flex-col justify-center lg:col-span-7">
+          {/* Single minimal frosted glass card */}
+          <GlassCard padding="lg" className="rounded-[24px] p-6 sm:p-7">
             {activeMode === 'recovery' ? (
               <div className="mb-5">
                 <button
@@ -492,13 +440,7 @@ export function AuthPage() {
               <p role="alert" className="mt-4 text-center text-xs font-medium text-danger">
                 {t('auth.supabaseMissingErr')}
               </p>
-            ) : (
-              <p className="mt-5 text-center text-xs leading-relaxed text-ink-muted">
-                {lang === 'bn'
-                  ? 'আপনার সকল অগ্রগতি, মডেল টেস্ট স্কোর ও নোট নিরাপদ ক্লাউড অ্যাকাউন্টে সংরক্ষিত থাকবে।'
-                  : 'Your progress, model test scores, and study notes sync securely with your account.'}
-              </p>
-            )}
+            ) : null}
           </GlassCard>
         </div>
       </main>
