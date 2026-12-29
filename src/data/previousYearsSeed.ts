@@ -17,6 +17,11 @@ export const BCS_BATCHES: BcsBatchMeta[] = [
   { id: '43', labelBn: '৪৩তম বিসিএস', labelEn: '43rd BCS', examDateBn: '২৯ অক্টোবর ২০২১', examDateEn: '29 Oct 2021' },
   { id: '41', labelBn: '৪১তম বিসিএস', labelEn: '41st BCS', examDateBn: '১৯ মার্চ ২০২১', examDateEn: '19 Mar 2021' },
   { id: '40', labelBn: '৪০তম বিসিএস', labelEn: '40th BCS', examDateBn: '৩ মে ২০১৯', examDateEn: '3 May 2019' },
+  { id: '39', labelBn: '৩৯তম বিশেষ', labelEn: '39th Special', examDateBn: '৩ আগস্ট ২০১৮', examDateEn: '3 Aug 2018' },
+  { id: '38', labelBn: '৩৮তম বিসিএস', labelEn: '38th BCS', examDateBn: '২৯ ডিসেম্বর ২০১৭', examDateEn: '29 Dec 2017' },
+  { id: '37', labelBn: '৩৭তম বিসিএস', labelEn: '37th BCS', examDateBn: '৩০ সেপ্টেম্বর ২০১৬', examDateEn: '30 Sep 2016' },
+  { id: '36', labelBn: '৩৬তম বিসিএস', labelEn: '36th BCS', examDateBn: '৮ জানুয়ারি ২০১৬', examDateEn: '8 Jan 2016' },
+  { id: '35', labelBn: '৩৫তম বিসিএস', labelEn: '35th BCS', examDateBn: '৬ মার্চ ২০১৫', examDateEn: '6 Mar 2015' },
 ];
 
 /**

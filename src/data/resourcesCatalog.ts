@@ -57,7 +57,7 @@ export interface BcsPdfItem {
 /**
  * Built-in, downloadable, offline-ready PDF library stored inside `public/pdfs/`.
  * Ordered by BCS exam priority so highest-yield resources appear FIRST.
- * Zero pirated books: 22 original curated Bangla study booklets generated directly from
+ * Zero pirated books: 23 original curated Bangla study booklets generated directly from
  * verified in-repo sources + 2 public-domain / official UN legal documents.
  */
 export const BCS_PDF_LIBRARY: BcsPdfItem[] = [
@@ -73,6 +73,24 @@ export const BCS_PDF_LIBRARY: BcsPdfItem[] = [
     filePath: '/pdfs/02-bcs-previous-years-40th-46th.pdf',
     fileName: '02-bcs-previous-years-40th-46th.pdf',
     sizeKb: 550,
+    tagBn: 'বিগত প্রশ্ন PDF',
+    tagEn: 'Past Q&A PDF',
+    sourceLabel: 'বিগত বিসিএস আর্কাইভ (যাচাইকৃত)',
+    isOfficialDoc: false,
+    isPriority: true,
+  },
+  {
+    id: 'pdf-pyq-legacy',
+    category: 'archives',
+    titleBn: '৩৫তম–৩৯তম বিসিএস প্রশ্ন ও উত্তর ব্যাংক (৩৫টি)',
+    titleEn: '35th–39th BCS Verified Q&A Bank (35 MCQs)',
+    descriptionBn:
+      '৩৫, ৩৬, ৩৭, ৩৮ ও ৩৯তম বিশেষ বিসিএস প্রিলিমিনারির যাচাইকৃত ৩৫টি প্রশ্ন, সঠিক উত্তর ও বিস্তারিত ব্যাখ্যা।',
+    descriptionEn:
+      '35 multi-source verified Preliminary questions across 35th–39th BCS batches with answer highlights & explanations.',
+    filePath: '/pdfs/23-bcs-previous-years-35th-39th.pdf',
+    fileName: '23-bcs-previous-years-35th-39th.pdf',
+    sizeKb: 368,
     tagBn: 'বিগত প্রশ্ন PDF',
     tagEn: 'Past Q&A PDF',
     sourceLabel: 'বিগত বিসিএস আর্কাইভ (যাচাইকৃত)',
@@ -126,7 +144,7 @@ export const BCS_PDF_LIBRARY: BcsPdfItem[] = [
       '36 comprehensive original revision chapters covering all 10 Preliminary subjects.',
     filePath: '/pdfs/03-bcs-master-notes-10-subjects.pdf',
     fileName: '03-bcs-master-notes-10-subjects.pdf',
-    sizeKb: 489,
+    sizeKb: 490,
     tagBn: 'মাস্টার নোটস PDF',
     tagEn: 'Master Notes PDF',
     sourceLabel: 'বিসিএস অগ্রযাত্রা (NCTB ও bdlaws ভিত্তিক)',

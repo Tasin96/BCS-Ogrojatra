@@ -24,6 +24,7 @@ import {
   VIVA_CHECKLIST_ITEMS,
 } from '../src/data/contentSeed.ts';
 import { BCS_BATCHES, PREVIOUS_YEAR_QUESTIONS } from '../src/data/previousYearsSeed.ts';
+import { LEGACY_PREVIOUS_YEAR_QUESTIONS } from '../src/data/previousYearsLegacySeed.ts';
 import {
   EXTRA_FLASHCARDS,
   EXTRA_STUDY_NOTES,
@@ -765,3 +766,54 @@ renderNotesPack(
   'সমন্বিত মাস্টার PDF',
   ['note-ethics-thinkers-laws-bd', 'note-mental-verbal-spatial-drills', 'note-geo-climate-bd-resources', 'note-intl-geopolitics-nobel-awards'],
 );
+
+// 23. Previous Years' BCS Q&A (35th–39th, 35 verified questions)
+{
+  const byBatch = new Map();
+  for (const q of LEGACY_PREVIOUS_YEAR_QUESTIONS) {
+    const list = byBatch.get(q.examYearLabel) ?? [];
+    list.push(q);
+    byBatch.set(q.examYearLabel, list);
+  }
+  const sections = BCS_BATCHES.filter((b) => ['39', '38', '37', '36', '35'].includes(b.id))
+    .map((b) => {
+      const list = byBatch.get(b.id) ?? [];
+      if (list.length === 0) return '';
+      return `
+        <h2>${esc(b.labelBn)} — ${esc(b.examDateBn)} (${bn(list.length)}টি যাচাইকৃত প্রশ্ন)</h2>
+        ${list
+          .map((q, idx) => {
+            const subj = subjectById.get(q.subjectId);
+            return `<div class="card">
+              <div>
+                <span class="badge">${bn(idx + 1)}</span>
+                ${subj ? `<span class="badge soft">${esc(subj.nameBn)}</span>` : ''}
+              </div>
+              <h3 style="margin-top:4px">${esc(q.promptBn)}</h3>
+              <div class="opts">
+                ${q.options
+                  .map(
+                    (opt, oi) =>
+                      `<div class="opt ${oi === q.correctOptionIndex ? 'correct' : ''}">${OPTION_BN[oi]}) ${esc(opt.bn)}${oi === q.correctOptionIndex ? ' ✓' : ''}</div>`,
+                  )
+                  .join('')}
+              </div>
+              <div class="explain"><strong>ব্যাখ্যা:</strong> ${esc(q.explanationBn)}</div>
+              <div class="src">সূত্র: ${esc(q.sourceLabel)}</div>
+            </div>`;
+          })
+          .join('')}`;
+    })
+    .join('');
+
+  renderPdf(
+    '23-bcs-previous-years-35th-39th.pdf',
+    wrapDoc(
+      'বিসিএস বিগত বছরের প্রশ্ন ও উত্তর ব্যাংক (৩৫তম–৩৯তম)',
+      `মোট ${bn(LEGACY_PREVIOUS_YEAR_QUESTIONS.length)}টি যাচাইকৃত প্রিলিমিনারি প্রশ্ন, সঠিক উত্তর ও বিস্তারিত ব্যাখ্যা`,
+      'বিগত প্রশ্ন আর্কাইভ PDF',
+      sections,
+      'ব্যাচ: ৩৫, ৩৬, ৩৭, ৩৮ ও ৩৯তম বিশেষ',
+    ),
+  );
+}

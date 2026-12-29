@@ -41,6 +41,7 @@ import {
   SEED_WRITTEN_PROMPTS,
 } from './contentSeed';
 import { PREVIOUS_YEAR_QUESTIONS } from './previousYearsSeed';
+import { LEGACY_PREVIOUS_YEAR_QUESTIONS } from './previousYearsLegacySeed';
 import {
   EXTRA_FLASHCARDS,
   EXTRA_STUDY_NOTES,
@@ -144,6 +145,7 @@ function createInitialUserState(): PersistedUserState {
     noteAnnotations: {},
     questions: [
       ...PREVIOUS_YEAR_QUESTIONS,
+      ...LEGACY_PREVIOUS_YEAR_QUESTIONS,
       ...SUPER_QUESTIONS,
       ...ALL_SUBJ_QUESTIONS,
       ...DEEP_PRACTICE_QUESTIONS,
@@ -181,6 +183,7 @@ function loadUserState(userId: string | null): PersistedUserState {
     const merged = { ...createInitialUserState(), ...parsed };
     merged.questions = mergeById(merged.questions, [
       ...PREVIOUS_YEAR_QUESTIONS,
+      ...LEGACY_PREVIOUS_YEAR_QUESTIONS,
       ...SUPER_QUESTIONS,
       ...ALL_SUBJ_QUESTIONS,
       ...DEEP_PRACTICE_QUESTIONS,

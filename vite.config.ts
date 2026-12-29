@@ -21,6 +21,24 @@ export default defineConfig({
               return 'vendor';
             }
           }
+          if (id.includes('/src/data/previousYears')) {
+            return 'content-pyq';
+          }
+          if (
+            id.includes('/src/data/allSubjectsExpansionPack') ||
+            id.includes('/src/data/megaExpansionPack') ||
+            id.includes('/src/data/superRevisionPack')
+          ) {
+            return 'content-expansion';
+          }
+          if (
+            id.includes('/src/data/deepNotesLibrary') ||
+            id.includes('/src/data/deepPracticeQuestions') ||
+            id.includes('/src/data/masterLibrary') ||
+            id.includes('/src/data/contentSeed')
+          ) {
+            return 'content-core';
+          }
           return undefined;
         },
       },
