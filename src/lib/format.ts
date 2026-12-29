@@ -80,6 +80,33 @@ export function computeExamCountdown(
   return { status: 'past', days: Math.abs(diffDays) };
 }
 
+export type GreetingKey =
+  | 'dash.greetingDawn'
+  | 'dash.greetingMorning'
+  | 'dash.greetingNoon'
+  | 'dash.greetingAfternoon'
+  | 'dash.greetingEvening'
+  | 'dash.greetingNight';
+
+/**
+ * Returns a natural Bangladeshi time-of-day greeting key (pure & deterministic).
+ * - 04:00–05:59: Dawn (শুভ ভোর)
+ * - 06:00–11:59: Morning (সুপ্রভাত)
+ * - 12:00–14:59: Noon (শুভ দুপুর)
+ * - 15:00–17:59: Afternoon (শুভ বিকেল)
+ * - 18:00–20:59: Evening (শুভ সন্ধ্যা)
+ * - 21:00–03:59: Night (শুভ রাত্রি)
+ */
+export function getGreetingKey(referenceDate: Date = new Date()): GreetingKey {
+  const hour = referenceDate.getHours();
+  if (hour >= 4 && hour < 6) return 'dash.greetingDawn';
+  if (hour >= 6 && hour < 12) return 'dash.greetingMorning';
+  if (hour >= 12 && hour < 15) return 'dash.greetingNoon';
+  if (hour >= 15 && hour < 18) return 'dash.greetingAfternoon';
+  if (hour >= 18 && hour < 21) return 'dash.greetingEvening';
+  return 'dash.greetingNight';
+}
+
 export function formatShortDate(isoDate: string | null | undefined, lang: Language): string {
   if (!isoDate) return '';
   const parsed = new Date(isoDate.length === 10 ? `${isoDate}T00:00:00` : isoDate);

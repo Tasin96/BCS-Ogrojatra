@@ -20,7 +20,7 @@ import { useAuth } from '../auth/AuthContext';
 import { useLanguage } from '../i18n/LanguageContext';
 import { usePlatformData } from '../data/platformStore';
 import { createDashboardRepository } from '../data/repositories';
-import { formatNumber, formatPercent } from '../lib/format';
+import { formatNumber, formatPercent, getGreetingKey } from '../lib/format';
 import { GlassCard } from '../components/ui/GlassCard';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { Skeleton } from '../components/ui/Skeleton';
@@ -34,22 +34,26 @@ import { DailyTasksCard } from '../components/dashboard/DailyTasksCard';
 import { NoticesPreviewCard } from '../components/dashboard/NoticesPreviewCard';
 import { NextStudyCard } from '../components/dashboard/NextStudyCard';
 
-function getGreetingKey(): 'dash.greetingMorning' | 'dash.greetingAfternoon' | 'dash.greetingEvening' {
-  const hour = new Date().getHours();
-  if (hour < 12) return 'dash.greetingMorning';
-  if (hour < 17) return 'dash.greetingAfternoon';
-  return 'dash.greetingEvening';
-}
-
 export function DashboardPage() {
   const { user, updateProfile } = useAuth();
   const { lang, t } = useLanguage();
   const { showToast } = useToast();
   const platform = usePlatformData();
 
+  const [greetingKey, setGreetingKey] = useState(() => getGreetingKey());
   const [tasks, setTasks] = useState<DailyTask[]>([]);
   const [loadingTasks, setLoadingTasks] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
+
+  // Refresh greeting automatically whenever the local time bracket changes
+  useEffect(() => {
+    const syncGreeting = () => {
+      const next = getGreetingKey();
+      setGreetingKey((prev) => (prev === next ? prev : next));
+    };
+    const id = window.setInterval(syncGreeting, 60_000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const repository = useMemo(() => {
     try {
@@ -224,7 +228,7 @@ export function DashboardPage() {
     <div className="space-y-6 animate-fade-in-up">
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-bold tracking-tight text-heading sm:text-3xl">
-          {t(getGreetingKey())}, {displayName}
+          {t(greetingKey)}, {displayName}
         </h1>
         <p className="text-sm text-ink-muted">{t('dash.subtitle')}</p>
       </div>

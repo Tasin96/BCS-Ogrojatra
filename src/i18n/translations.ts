@@ -79,9 +79,12 @@ export const translations = {
     'auth.errTargetMax': '৬০ অক্ষরের মধ্যে লিখুন।',
 
     // Dashboard
+    'dash.greetingDawn': 'শুভ ভোর',
     'dash.greetingMorning': 'সুপ্রভাত',
-    'dash.greetingAfternoon': 'শুভ অপরাহ্ণ',
+    'dash.greetingNoon': 'শুভ দুপুর',
+    'dash.greetingAfternoon': 'শুভ বিকেল',
     'dash.greetingEvening': 'শুভ সন্ধ্যা',
+    'dash.greetingNight': 'শুভ রাত্রি',
     'dash.defaultName': 'পরীক্ষার্থী',
     'dash.subtitle': 'আজকের ছোট প্রতিটি পদক্ষেপ আপনাকে ক্যাডার লক্ষ্যের কাছাকাছি নিয়ে যাবে।',
     'dash.sampleBannerTitle': 'নমুনা ও ডেমো তথ্য প্রদর্শিত হচ্ছে',
@@ -286,9 +289,12 @@ export const translations = {
     'auth.errTargetMax': 'Keep this label under 60 characters.',
 
     // Dashboard
+    'dash.greetingDawn': 'Good early morning',
     'dash.greetingMorning': 'Good morning',
+    'dash.greetingNoon': 'Good afternoon',
     'dash.greetingAfternoon': 'Good afternoon',
     'dash.greetingEvening': 'Good evening',
+    'dash.greetingNight': 'Good night',
     'dash.defaultName': 'Candidate',
     'dash.subtitle': 'Every focused step today moves you closer to your cadre goal.',
     'dash.sampleBannerTitle': 'Showing sample & demo preview data',
