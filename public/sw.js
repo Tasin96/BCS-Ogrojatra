@@ -1,5 +1,5 @@
-/* BCS Ogrojatra — Offline-first Service Worker for App Shell & Bundled Fonts */
-const CACHE_NAME = 'bcs-ogrojatra-v3';
+/* BCS Ogrojatra — Offline-first Service Worker for App Shell, Fonts & Auto-Feed */
+const CACHE_NAME = 'bcs-ogrojatra-v4';
 const APP_SHELL = ['/', '/index.html', '/theme-init.js', '/manifest.webmanifest', '/icons/app-mark.svg'];
 
 self.addEventListener('install', (event) => {
@@ -32,7 +32,7 @@ self.addEventListener('fetch', (event) => {
   // Skip cross-origin API requests (e.g., Supabase live API calls)
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for HTML navigations, cache-first for immutable hashed assets/fonts
+  // Network-first for HTML navigations & live auto-feed JSON so updates arrive promptly online
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
@@ -42,6 +42,21 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() => caches.match('/index.html')),
+    );
+    return;
+  }
+
+  if (url.pathname === '/data/auto-feed.json') {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.status === 200 && response.type === 'basic') {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request)),
     );
     return;
   }

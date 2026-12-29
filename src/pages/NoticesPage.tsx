@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
-import { Bell, ExternalLink, Search } from 'lucide-react';
-import type { NoticeCategory } from '../types/domain';
+import { useEffect, useMemo, useState } from 'react';
+import { Bell, ExternalLink, RefreshCw, Search } from 'lucide-react';
+import type { NoticeCategory, NoticeItem } from '../types/domain';
 import { useLanguage } from '../i18n/LanguageContext';
 import { usePlatformData } from '../data/platformStore';
+import { fetchAutoFeed, mapAutoFeedToNotices } from '../lib/autoFeed';
 import type { TranslationKey } from '../i18n/translations';
 import { formatShortDate } from '../lib/format';
 import { GlassCard } from '../components/ui/GlassCard';
@@ -21,17 +22,34 @@ export function NoticesPage() {
   const { notices } = usePlatformData();
   const [category, setCategory] = useState<'all' | NoticeCategory>('all');
   const [search, setSearch] = useState('');
+  const [autoNotices, setAutoNotices] = useState<NoticeItem[]>([]);
+  const [autoUpdatedAt, setAutoUpdatedAt] = useState<string | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchAutoFeed(controller.signal).then((payload) => {
+      if (!payload) return;
+      setAutoUpdatedAt(payload.generatedAt);
+      setAutoNotices(mapAutoFeedToNotices(payload));
+    });
+    return () => controller.abort();
+  }, []);
+
+  const mergedNotices = useMemo(() => {
+    const seen = new Set(notices.map((n) => n.id));
+    return [...notices, ...autoNotices.filter((n) => !seen.has(n.id))];
+  }, [notices, autoNotices]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return notices.filter((n) => {
+    return mergedNotices.filter((n) => {
       if (category !== 'all' && n.category !== category) return false;
       if (q && !n.titleBn.toLowerCase().includes(q) && !n.titleEn.toLowerCase().includes(q)) {
         return false;
       }
       return true;
     });
-  }, [notices, category, search]);
+  }, [mergedNotices, category, search]);
 
   return (
     <div className="space-y-5 animate-fade-in-up">
@@ -64,6 +82,7 @@ export function NoticesPage() {
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-ink-muted" />
           <input
             id="notices-search"
+            name="noticesSearch"
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -73,6 +92,8 @@ export function NoticesPage() {
           />
         </div>
         <select
+          id="notices-category"
+          name="noticesCategory"
           aria-label={lang === 'bn' ? 'বিভাগ' : 'Category'}
           value={category}
           onChange={(e) => setCategory(e.target.value as typeof category)}
@@ -85,6 +106,39 @@ export function NoticesPage() {
           <option value="result">{t('notice.result')}</option>
           <option value="announcement">{t('notice.announcement')}</option>
         </select>
+      </GlassCard>
+
+      <GlassCard variant="compact" padding="sm" className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-bold text-heading">
+            {lang === 'bn' ? 'অফিশিয়াল সরাসরি লিংক:' : 'Official Quick Links:'}
+          </span>
+          {[
+            { label: 'BPSC Portal', url: 'https://www.bpsc.gov.bd' },
+            { label: 'Teletalk Apply', url: 'https://bpsc.teletalk.com.bd' },
+            { label: 'Bangladesh Portal', url: 'https://bangladesh.gov.bd' },
+            { label: 'Laws of Bangladesh', url: 'https://bdlaws.minlaw.gov.bd/' },
+          ].map((link) => (
+            <a
+              key={link.url}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass-btn-secondary inline-flex min-h-8 items-center gap-1 px-3 text-xs font-semibold"
+            >
+              {link.label}
+              <ExternalLink className="h-3 w-3 text-[#A65F70]" aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+        {autoUpdatedAt ? (
+          <Badge variant="success">
+            <RefreshCw className="h-3 w-3" aria-hidden="true" />
+            {lang === 'bn'
+              ? `ফিড যাচাই: ${formatShortDate(autoUpdatedAt, lang)}`
+              : `Feed checked: ${formatShortDate(autoUpdatedAt, lang)}`}
+          </Badge>
+        ) : null}
       </GlassCard>
 
       <div className="space-y-3">

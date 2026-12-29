@@ -1,7 +1,9 @@
-import { useMemo, useState } from 'react';
-import { ExternalLink, Newspaper } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { ExternalLink, Newspaper, RefreshCw } from 'lucide-react';
+import type { CurrentAffairsItem } from '../../types/domain';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { usePlatformData } from '../../data/platformStore';
+import { fetchAutoFeed, mapAutoFeedToCurrentAffairs } from '../../lib/autoFeed';
 import { formatShortDate } from '../../lib/format';
 import { GlassCard } from '../ui/GlassCard';
 import { Badge, SampleDataBadge } from '../ui/Badge';
@@ -13,13 +15,31 @@ export function CurrentAffairsSection() {
   const { currentAffairs, questions } = usePlatformData();
   const [period, setPeriod] = useState<'all' | 'daily' | 'monthly'>('all');
   const [answers, setAnswers] = useState<Record<string, number>>({});
+  const [autoItems, setAutoItems] = useState<CurrentAffairsItem[]>([]);
+  const [autoUpdatedAt, setAutoUpdatedAt] = useState<string | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void fetchAutoFeed(controller.signal).then((payload) => {
+      if (!payload) return;
+      setAutoUpdatedAt(payload.generatedAt);
+      setAutoItems(mapAutoFeedToCurrentAffairs(payload));
+    });
+    return () => controller.abort();
+  }, []);
+
+  const mergedItems = useMemo(() => {
+    const seen = new Set(currentAffairs.map((item) => item.id));
+    const extras = autoItems.filter((item) => !seen.has(item.id));
+    return [...currentAffairs, ...extras];
+  }, [currentAffairs, autoItems]);
 
   const filtered = useMemo(
     () =>
       period === 'all'
-        ? currentAffairs
-        : currentAffairs.filter((item) => item.periodType === period),
-    [currentAffairs, period],
+        ? mergedItems
+        : mergedItems.filter((item) => item.periodType === period),
+    [mergedItems, period],
   );
 
   const caQuiz = useMemo(
@@ -30,11 +50,19 @@ export function CurrentAffairsSection() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Newspaper className="h-5 w-5 text-[#A65F70]" aria-hidden="true" />
           <h2 className="text-lg font-bold text-heading">
             {lang === 'bn' ? 'সাম্প্রতিক বিষয়াবলি (দৈনিক ও মাসিক)' : 'Current Affairs (Daily & Monthly)'}
           </h2>
+          {autoUpdatedAt ? (
+            <Badge variant="success">
+              <RefreshCw className="h-3 w-3" aria-hidden="true" />
+              {lang === 'bn'
+                ? `অটো-আপডেট: ${formatShortDate(autoUpdatedAt, lang)}`
+                : `Auto-updated: ${formatShortDate(autoUpdatedAt, lang)}`}
+            </Badge>
+          ) : null}
         </div>
         <Tabs
           ariaLabel={lang === 'bn' ? 'সময়কাল' : 'Period'}

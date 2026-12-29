@@ -1,0 +1,56 @@
+name: Auto-Feed Updater
+
+on:
+  schedule:
+    # Runs twice daily (02:17 UTC / 08:17 BST and 14:17 UTC / 20:17 BST)
+    - cron: '17 2,14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-feed
+  cancel-in-progress: false
+
+jobs:
+  update-feed:
+    name: Fetch Official Public RSS Feeds
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch & validate official RSS headlines
+        run: node scripts/fetch-auto-feed.mjs
+
+      - name: Run integrity tests if feed changed
+        id: check_diff
+        run: |
+          if git diff --quiet public/data/auto-feed.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            npm test
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit & push updated feed
+        if: steps.check_diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/auto-feed.json
+          git commit -m "chore(auto-feed): refresh verified daily current affairs feed"
+          git push origin main

@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-29T22:23:45.793Z",
+  "sources": [
+    "bbc-bangla",
+    "daily-star",
+    "un-news",
+    "bbc-world"
+  ],
+  "notices": [],
+  "currentAffairs": [
+    {
+      "id": "auto-bbc-bangla-29de1f8ed544",
+      "title": "সারা দেশে 'অল ফোর্স অল আউট অপারেশন' চলছে: স্বরাষ্ট্রমন্ত্রী",
+      "summary": "শেখ হাসিনার পেট্রাপোলে যাওয়া নিয়ে ভারতের অবস্থান ব্যাখ্যা করেছেন দেশটির পররাষ্ট্র মন্ত্রণালয়ের মুখপাত্র। এদিকে, সারাদেশে সন্ত্রাস নির্মূলে সব বাহিনীর অংশগ্রহণে ‘অলআউট অপারেশন’ শুরু হয়েছে এবং কিছু জেলায় সেনা মোতায়েন হয়েছে বলে জানিয়েছেন বাংলাদেশের স্বরাষ্ট্রমন্…",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.co.uk/bengali/live/c60qq112gww9t?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-29T22:23:45.789Z"
+    },
+    {
+      "id": "auto-bbc-world-a3cc4686b234",
+      "title": "Cubans tell of anxiety and fears over what could follow US strikes",
+      "summary": "The US strike on a Havana shipyard has left Cubans feeling uncertain about what will happen next.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/crx22gw8891wo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-29T21:34:32.000Z"
+    },
+    {
+      "id": "auto-bbc-world-3451b9868d5d",
+      "title": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
+      "summary": "UN Secretary General António Guterres accused the US of breaching international law with the strike.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-29T20:40:58.000Z"
+    },
+    {
+      "id": "auto-bbc-world-e0bd4df9d559",
+      "title": "One dead and five injured after California Sikh temple shooting",
+      "summary": "Police say Sunday's incident appears to have been isolated and there is currently nothing to indicate the Sikh community was intentionally targeted.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c63ee4ne5k4wo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-29T14:27:41.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-fa222f0d96a3",
+      "title": "তুরস্ক থেকে কোন ধরনের সামরিক হেলিকপ্টার কিনছে বাংলাদেশ?",
+      "summary": "তুরস্কের কাছ থেকে টি-১২৯ (T129 ATAK) অ্যাটাক হেলিকপ্টার কেনার চুক্তি করেছে বাংলাদেশ, যেই হেলিকপ্টার তুর্কি সশস্ত্র বাহিনীর অ্যাটাক হেলিকপ্টারের প্রয়োজনীয়তা পূরণের লক্ষ্যে তৈরি করা হয়েছিল।",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/c6kggz3ympx1o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-29T13:31:32.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-160a7aa3012c",
+      "title": "বেনাপোল ও গোপালগঞ্জের পরিস্থিতি এখন কেমন?",
+      "summary": "বাংলাদেশে ক্ষমতাচ্যুত সাবেক প্রধানমন্ত্রী শেখ হাসিনার দেশে ফেরার চেষ্টা ঘিরে সংঘাত, অবরোধ ও হতাহতের ঘটনার পরদিন গোপালগঞ্জ এবং বেনাপোলের পরিস্থিতি কী? পদ্মা সেতু হয়ে দেশের দক্ষিণ ও দক্ষিণ-পশ্চিমাঞ্চলের জেলাগুলোতে যান চলাচলের কী অবস্থা?",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/c6grr2x08zejo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-29T13:05:05.000Z"
+    },
+    {
+      "id": "auto-un-news-784fb157d7e9",
+      "title": "Sudan: WFP reaches fewer people as funding falls short",
+      "summary": "Funding shortfalls forced the UN World Food Programme (WFP) to slash assistance to 900,000 people in wartorn Sudan last month, including in areas at risk of famine, it said on Tuesday.&nbsp;",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "un-news",
+      "sourceLabel": "UN News (Official)",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169086",
+      "publishedAt": "2026-12-29T12:00:00.000Z"
+    },
+    {
+      "id": "auto-un-news-7706597ccd0d",
+      "title": "Security Council LIVE: US attack on Cuba",
+      "summary": "The “force of law must prevail over the law of force.” That’s what the UN Secretary-General António Guterres told the Security Council on Tuesday as it held an emergency debate on the missile attack by the United States on Cuba.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "un-news",
+      "sourceLabel": "UN News (Official)",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169085",
+      "publishedAt": "2026-12-29T12:00:00.000Z"
+    },
+    {
+      "id": "auto-un-news-e1908a489055",
+      "title": "Haitians want ‘future with hope’: UN deputy chief",
+      "summary": "The United Nations Deputy Secretary-General has reaffirmed UN solidarity with Haiti and called for stability following a visit to the Caribbean country which continues to face a compounding security, political and humanitarian crisis.&nbsp;",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "un-news",
+      "sourceLabel": "UN News (Official)",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169084",
+      "publishedAt": "2026-12-29T12:00:00.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-49e687685adf",
+      "title": "শেখ হাসিনাকে নিয়ে ভারত এতো বড় জুয়া কেন খেলতে গেল?",
+      "summary": "২৮শে ডিসেম্বর পুরোপুরি স্পষ্ট হয়ে গেল শেখ হাসিনার দেশে ফেরার ঘোষণায় ভারতের শুধু সায়ই ছিল না – তারা এ পদক্ষেপে সব ধরনের সক্রিয় সমর্থনও জুগিয়েছে। এখন প্রশ্ন হলো, বাংলাদেশের সঙ্গে দ্বিপাক্ষিক সম্পর্কে খুবই বিরূপ প্রভাব পড়তে পারে, এটা জেনেও ভারত কেন এত বড় একটা পদ…",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cq7778nrj60go?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-29T08:30:48.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-81208fcf1125",
+      "title": "কিউবায় মার্কিন হামলার প্রতিবাদে বিশ্বজুড়ে বিক্ষোভ, জরুরি বৈঠক ডেকেছে জাতিসংঘ",
+      "summary": "ক্যারিবীয় অঞ্চলের দ্বীপরাষ্ট্র কিউবার সামরিক স্থাপনার ওপর যুক্তরাষ্ট্রের হামলার প্রতিবাদে ইউরোপের বিভিন্ন শহরসহ বিশ্বের অনেক দেশে বিক্ষোভ হতে দেখা যাচ্ছে। এর মধ্যেই কিউবায় ফের হামলার হুমকি দিয়েছেন মার্কিন প্রেসিডেন্ট ডোনাল্ড ট্রাম্প।",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/c9zrrnle8zn8o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-29T06:02:01.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-8181f55cf829",
+      "title": "পত্রিকা: 'সর্বদলীয় বৈঠকে আওয়ামী লীগকে প্রতিরোধের ডাক'",
+      "summary": "ক্ষমতাচ্যুত প্রধানমন্ত্রী শেখ হাসিনা ভারতের পেট্রাপোল সীমান্ত থেকে দিল্লি ফেরত গেছেন, তার দেশে ফেরার চেষ্টাকে ঘিরে দেশের বিভিন্ন স্থানে সহিংসতা, শেখ হাসিনা ও আওয়ামী লীগকে প্রতিহত করতে সর্বদলীয় ঐক্যের ডাক - এসব খবর প্রাধান্য পেয়েছে আজকের সংবাদপত্রগুলোতে।",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cr0qq1dx11n0o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-29T02:43:15.000Z"
+    },
+    {
+      "id": "auto-bbc-world-a247bfb63603",
+      "title": "Democrats push war powers measure after Trump's strikes on Cuba",
+      "summary": "Top Democrats say they are unsatisfied with the Trump administration's justification for the strikes and threatened to curb military funding.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-29T01:41:10.000Z"
+    },
+    {
+      "id": "auto-un-news-e40245bf563f",
+      "title": "Afghanistan faces deepening humanitarian crisis in 2027",
+      "summary": "More than 16 million people in Afghanistan are expected to need humanitarian assistance in 2027, 7.5 million of them with extreme, overlapping needs, the UN aid coordination office (OCHA) has warned.&nbsp;",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "un-news",
+      "sourceLabel": "UN News (Official)",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169082",
+      "publishedAt": "2026-12-28T12:00:00.000Z"
+    },
+    {
+      "id": "auto-un-news-fcaf9561ccac",
+      "title": "US military attack on Cuba violates international law says UN chief",
+      "summary": "The US military attack on Cuba during the early hours on Monday has been condemned by the UN Secretary-General, António Guterres, as a violation of international law.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "un-news",
+      "sourceLabel": "UN News (Official)",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169081",
+      "publishedAt": "2026-12-28T12:00:00.000Z"
+    },
+    {
+      "id": "auto-un-news-6389182d7b71",
+      "title": "Increasing attacks against LGBTIQ+ people harm us all: UN rights chief",
+      "summary": "Increasing persecution of lesbian, gay, bisexual, transgender, queer and intersex people (LGBTIQ+) is a danger to all people, the UN High Commissioner for Human Rights said on Monday.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "un-news",
+      "sourceLabel": "UN News (Official)",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169080",
+      "publishedAt": "2026-12-28T12:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-be504a72878c",
+      "title": "CU admin identifies 2 molesters",
+      "summary": "The administration of Chittagong University yesterday claimed to have identified two persons who sexually assaulted a female student on the campus on Sunday night.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/youth/education/campus/news/cu-admin-identifies-2-molesters-3076956",
+      "publishedAt": "2022-07-22T12:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-caa7893ee8f4",
+      "title": "Rohingya genocide case to proceed",
+      "summary": "The World Court yesterday rejected Myanmar’s objections to a genocide case over its treatment of the Muslim Rohingya minority, paving the way for the case to be heard in full.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/rohingya-influx/news/rohingya-genocide-case-proceed-3076971",
+      "publishedAt": "2022-07-22T12:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-d64340da5ade",
+      "title": "Need 1 week to assess situation",
+      "summary": "Admitting that the Power Division could not impose schedule-wise power cuts across the country, State Minister for Power, Energy and Mineral Resources Nasrul Hamid yesterday sought one week’s time to address the issue.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/need-1-week-assess-situation-3076976",
+      "publishedAt": "2022-07-22T12:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-f0f294dfd17a",
+      "title": "Wasfia 1st Bangladeshi to conquer K2",
+      "summary": "Renowned Bangladeshi mountaineer Wasfia Nazreen conquered the treacherous K2 in Pakistan, becoming the first person from Bangladesh to summit the second-tallest mountain in the world.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/wasfia-first-bangladeshi-conquer-k2-3076981",
+      "publishedAt": "2022-07-22T12:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-94320893a9e9",
+      "title": "CU sexual assault: Fingers pointed at BCL men",
+      "summary": "Those who sexually assaulted a female student on Chittagong University campus on July 17 night are members of Bangladesh Chhatra League, said police sources and CU BCL insiders.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/crime-justice/news/cu-sexual-assault-fingers-pointed-bcl-men-3076216",
+      "publishedAt": "2022-07-21T21:00:00.000Z"
+    }
+  ]
+}
