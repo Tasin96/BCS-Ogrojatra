@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-29T22:33:06.258Z",
+  "generatedAt": "2026-12-30T09:23:02.478Z",
   "sources": [
     "bbc-bangla",
     "daily-star",
@@ -9,6 +9,83 @@
   ],
   "notices": [],
   "currentAffairs": [
+    {
+      "id": "auto-bbc-bangla-da68d859c77e",
+      "title": "হামলার পর কিউবার সঙ্গে 'প্রতিদিনই' যুক্তরাষ্ট্রের আলোচনা চলছে: ট্রাম্প",
+      "summary": "কিউবায় যুক্তরাষ্ট্রের হামলার দুই দিন পর ডোনাল্ড ট্রাম্প বলেছেন, দেশটির কর্মকর্তাদের সঙ্গে যুক্তরাষ্ট্র নিয়মিত যোগাযোগ রাখছে। মার্কিন পররাষ্ট্রমন্ত্রী মার্কো রুবিও কিউবার প্রতিনিধিদের সঙ্গে যুক্তরাষ্ট্রের শর্তগুলো নিয়ে আলোচনা করছেন। বিস্তারিত বিবিসি বাংলার লাই…",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.co.uk/bengali/live/c6x22gwen2vjt?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-30T09:23:02.477Z"
+    },
+    {
+      "id": "auto-bbc-world-3451b9868d5d",
+      "title": "Trump says US talking to Cuba 'on daily basis' after strikes",
+      "summary": "The strikes have drawn fierce international criticism, with UN chief Guterres saying they were in \"violation of international law\".",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-30T07:34:28.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-70704ae41b32",
+      "title": "জাতিসংঘের বৈঠকে চীন-রাশিয়ার তোপের মুখে যুক্তরাষ্ট্র",
+      "summary": "কিউবায় যুক্তরাষ্ট্রের সামরিক হামলার প্রেক্ষিতে মঙ্গলবার অনুষ্ঠিত জাতিসংঘ নিরাপত্তা পরিষদের জরুরি বৈঠকে মহাসচিব আন্তোনিও গুতেরেস ছাড়াও নিরাপত্তা পরিষদের ১৫টি সদস্য রাষ্ট্রের প্রতিনিধি উপস্থিত ছিলেন। সেখানে বেশিরভাগ দেশ কিউবার ওপর মার্কিন হামলার বিপক্ষে অবস্থা…",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cmy55ndr372wo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-30T05:08:43.000Z"
+    },
+    {
+      "id": "auto-bbc-world-ca8471ef9069",
+      "title": "Google says cutting-edge AI code stolen in Christmas hack",
+      "summary": "The breach adds to a wave of cyber-attacks that have been linked to the rise of advanced new AI systems.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-30T03:43:45.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-a2d56295d8c7",
+      "title": "পত্রিকা: 'শেখ হাসিনার দেশে ফেরার ঘোষণায় ঝরল ৪২ প্রাণ'",
+      "summary": "শেখ হাসিনা দেশে ফেরার ঘোষণা দেয়ার পর থেকে সোমবার পর্যন্ত ৪২ দিনে দেশে নিহত হয়েছেন ৪২ জন, জননিরাপত্তা নিশ্চিতে সারা দেশে শুরু হয়েছে 'যৌথ অপারেশন', আজ খালেদা জিয়ার প্রথম মৃত্যুবার্ষিকী - ঢাকা থেকে প্রকাশিত বুধবারের সংবাদপত্রগুলোর শিরোনামে প্রাধান্য পেয়েছে এসব…",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cmwyyd2gxw1no?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-30T03:03:43.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-dab047b73c14",
+      "title": "কিউবার ড্রোন কি আসলেই যুক্তরাষ্ট্রের জন্য হুমকি?",
+      "summary": "কিছু বিশেষজ্ঞ প্রশ্ন তুলেছেন যে মার্কিন যুক্তরাষ্ট্রের মূল ভূখণ্ডকে হুমকি দেওয়ার মতো প্রযুক্তিগত সক্ষমতা কিউবার সামরিক বাহিনীর আছে কি না।",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/c65yy04v8d8ro?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-30T01:38:45.000Z"
+    },
+    {
+      "id": "auto-bbc-world-74acf5842a4d",
+      "title": "Cuba backlash puts distance between US and European allies",
+      "summary": "The BBC's Tom Bateman explains how the emergency UN meeting seemed to put distance between US and its European allies.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/videos/cvgll0pk1pzzo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-30T01:33:11.000Z"
+    },
     {
       "id": "auto-bbc-bangla-29de1f8ed544",
       "title": "সারা দেশে 'অল ফোর্স অল আউট অপারেশন' চলছে: স্বরাষ্ট্রমন্ত্রী",
@@ -32,15 +109,26 @@
       "publishedAt": "2026-12-29T21:34:32.000Z"
     },
     {
-      "id": "auto-bbc-world-3451b9868d5d",
-      "title": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
-      "summary": "UN Secretary General António Guterres accused the US of breaching international law with the strike.",
-      "category": "international",
+      "id": "auto-daily-star-0c0543793df3",
+      "title": "Bangladesh has until 2055 to tap youth potential",
+      "summary": "A new government study says Bangladesh has nearly three decades to harness its demographic dividend, but immediate investment in education, healthcare, skills development and job creation is needed to turn its growing working-age population into a productive…",
+      "category": "bangladesh",
       "lang": "en",
-      "sourceId": "bbc-world",
-      "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-29T20:40:58.000Z"
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/bangladesh-has-until-2055-tap-youth-potential-4373311",
+      "publishedAt": "2026-12-29T18:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-89810000572e",
+      "title": "Folk traditions come alive at Zainul festival",
+      "summary": "The festival, which began on Monday, was organised to mark the 112th birth anniversary of Shilpacharya Zainul Abedin, observed on December 29. It brings together artisans from different regions and students from the faculty’s eight departments.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/folk-traditions-come-alive-zainul-festival-4373291",
+      "publishedAt": "2026-12-29T18:00:00.000Z"
     },
     {
       "id": "auto-daily-star-36d4125b5cfe",
@@ -74,61 +162,6 @@
       "sourceLabel": "The Daily Star",
       "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/joint-forces-curb-violence-4373256",
       "publishedAt": "2026-12-29T18:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-5af3eac34c1e",
-      "title": "Hasina’s voluntary return ‘obvious course to pursue’",
-      "summary": "India has said ousted prime minister Sheikh Hasina’s return depends on Dhaka.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/diplomacy/news/hasinas-voluntary-return-obvious-course-pursue-4373251",
-      "publishedAt": "2026-12-29T18:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-975acf4eea98",
-      "title": "Bir Protik Sitara Begum no more",
-      "summary": "Bir Protik Captain (retd) Dr Sitara Begum, who made outstanding contributions to the treatment of wounded freedom fighters during the Liberation War, died at a hospital in Washington of the United States yesterday. She was 80.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/obituary/news/bir-protik-sitara-begum-no-more-4373266",
-      "publishedAt": "2026-12-29T18:00:00.000Z"
-    },
-    {
-      "id": "auto-bbc-world-e0bd4df9d559",
-      "title": "One dead and five injured after California Sikh temple shooting",
-      "summary": "Police say Sunday's incident appears to have been isolated and there is currently nothing to indicate the Sikh community was intentionally targeted.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "bbc-world",
-      "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/c63ee4ne5k4wo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-29T14:27:41.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-fa222f0d96a3",
-      "title": "তুরস্ক থেকে কোন ধরনের সামরিক হেলিকপ্টার কিনছে বাংলাদেশ?",
-      "summary": "তুরস্কের কাছ থেকে টি-১২৯ (T129 ATAK) অ্যাটাক হেলিকপ্টার কেনার চুক্তি করেছে বাংলাদেশ, যেই হেলিকপ্টার তুর্কি সশস্ত্র বাহিনীর অ্যাটাক হেলিকপ্টারের প্রয়োজনীয়তা পূরণের লক্ষ্যে তৈরি করা হয়েছিল।",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/c6kggz3ympx1o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-29T13:31:32.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-160a7aa3012c",
-      "title": "বেনাপোল ও গোপালগঞ্জের পরিস্থিতি এখন কেমন?",
-      "summary": "বাংলাদেশে ক্ষমতাচ্যুত সাবেক প্রধানমন্ত্রী শেখ হাসিনার দেশে ফেরার চেষ্টা ঘিরে সংঘাত, অবরোধ ও হতাহতের ঘটনার পরদিন গোপালগঞ্জ এবং বেনাপোলের পরিস্থিতি কী? পদ্মা সেতু হয়ে দেশের দক্ষিণ ও দক্ষিণ-পশ্চিমাঞ্চলের জেলাগুলোতে যান চলাচলের কী অবস্থা?",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/c6grr2x08zejo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-29T13:05:05.000Z"
     },
     {
       "id": "auto-un-news-784fb157d7e9",
@@ -173,39 +206,6 @@
       "sourceLabel": "BBC News বাংলা",
       "sourceUrl": "https://www.bbc.com/bengali/articles/cq7778nrj60go?at_medium=RSS&at_campaign=rss",
       "publishedAt": "2026-12-29T08:30:48.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-81208fcf1125",
-      "title": "কিউবায় মার্কিন হামলার প্রতিবাদে বিশ্বজুড়ে বিক্ষোভ, জরুরি বৈঠক ডেকেছে জাতিসংঘ",
-      "summary": "ক্যারিবীয় অঞ্চলের দ্বীপরাষ্ট্র কিউবার সামরিক স্থাপনার ওপর যুক্তরাষ্ট্রের হামলার প্রতিবাদে ইউরোপের বিভিন্ন শহরসহ বিশ্বের অনেক দেশে বিক্ষোভ হতে দেখা যাচ্ছে। এর মধ্যেই কিউবায় ফের হামলার হুমকি দিয়েছেন মার্কিন প্রেসিডেন্ট ডোনাল্ড ট্রাম্প।",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/c9zrrnle8zn8o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-29T06:02:01.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-8181f55cf829",
-      "title": "পত্রিকা: 'সর্বদলীয় বৈঠকে আওয়ামী লীগকে প্রতিরোধের ডাক'",
-      "summary": "ক্ষমতাচ্যুত প্রধানমন্ত্রী শেখ হাসিনা ভারতের পেট্রাপোল সীমান্ত থেকে দিল্লি ফেরত গেছেন, তার দেশে ফেরার চেষ্টাকে ঘিরে দেশের বিভিন্ন স্থানে সহিংসতা, শেখ হাসিনা ও আওয়ামী লীগকে প্রতিহত করতে সর্বদলীয় ঐক্যের ডাক - এসব খবর প্রাধান্য পেয়েছে আজকের সংবাদপত্রগুলোতে।",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/cr0qq1dx11n0o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-29T02:43:15.000Z"
-    },
-    {
-      "id": "auto-bbc-world-a247bfb63603",
-      "title": "Democrats push war powers measure after Trump's strikes on Cuba",
-      "summary": "Top Democrats say they are unsatisfied with the Trump administration's justification for the strikes and threatened to curb military funding.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "bbc-world",
-      "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-29T01:41:10.000Z"
     },
     {
       "id": "auto-un-news-e40245bf563f",
