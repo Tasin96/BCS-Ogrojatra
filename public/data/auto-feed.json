@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-30T09:23:02.478Z",
+  "generatedAt": "2026-12-30T20:47:33.331Z",
   "sources": [
     "bbc-bangla",
     "daily-star",
@@ -10,26 +10,191 @@
   "notices": [],
   "currentAffairs": [
     {
+      "id": "auto-bbc-world-227353d98591",
+      "title": "Analysis: Vance and Rubio navigate 2028 election tightrope after Cuba attack",
+      "summary": "The two potential presidential contenders have to balance Trump’s legacy-defining ambitions with a frustrated Republican base.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c9gkkg7pr32no?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-30T18:49:24.000Z"
+    },
+    {
+      "id": "auto-daily-star-8c03b7bcec32",
+      "title": "Tk 423cr public money for bureaucrats’ luxury",
+      "summary": "A luxury club for senior bureaucrats, built with Tk 423.45 crore in taxpayers’ money under the previous government, is seeking another Tk 48 crore, even as the government resorts to bank borrowing to meet its financial needs.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/tk-423cr-public-money-bureaucrats-luxury-4374201",
+      "publishedAt": "2026-12-30T18:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-46c4d461b5c9",
+      "title": "Break poisonous teeth of those threatening our sovereignty",
+      "summary": "Prime Minister Tarique Rahman yesterday urged all to pledge to remain united against any attempt to undermine Bangladesh’s independence and sovereignty.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/break-poisonous-teeth-those-threatening-our-sovereignty-4374171",
+      "publishedAt": "2026-12-30T18:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-8d80b992f408",
+      "title": "Troops on patrol, police step up raids",
+      "summary": "Joint forces launched a nationwide drive yesterday to curb violence and strengthen public security, with troops patrolling streets and highways in several southwestern districts.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/troops-patrol-police-step-raids-4374166",
+      "publishedAt": "2026-12-30T18:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-91d4b3045a8c",
+      "title": "Two held over killing of SI Babla Das",
+      "summary": "The Special Response Battalion (SRB) has arrested two people on suspicion of involvement in the killing of police Sub-Inspector Babla Das in Jashore.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/crime-justice/news/two-held-over-killing-si-babla-das-4374141",
+      "publishedAt": "2026-12-30T18:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-1f294dafd545",
+      "title": "Declare Dinesh Trivedi persona non grata: Nahid",
+      "summary": "Opposition Chief Whip and National Citizen Party (NCP) Convener Nahid Islam yesterday demanded that the government declare Indian High Commissioner Dinesh Trivedi persona non grata over his alleged involvement in a plot against Bangladesh’s sovereignty.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/politics/news/declare-dinesh-trivedi-persona-non-grata-nahid-4374116",
+      "publishedAt": "2026-12-30T18:00:00.000Z"
+    },
+    {
+      "id": "auto-bbc-world-e9bc3d9cf916",
+      "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
+      "summary": "The attacks took place as a large prisoner exchange between Moscow and Kyiv was due to be carried out.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-30T17:46:28.000Z"
+    },
+    {
+      "id": "auto-bbc-world-b8a6f79d5347",
+      "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
+      "summary": "Kering told media outlets the comments \"do not reflect the substance or spirit of the discussion\".",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c68jj04n48meo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-30T16:27:31.000Z"
+    },
+    {
+      "id": "auto-bbc-world-e8a826c17cd7",
+      "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+      "summary": "The Cuban president strikes a defiant note two days after the US military launched an attack against a shipyard in Havana.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-30T16:12:12.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-4a4d2f9dd95d",
+      "title": "শেখ হাসিনার ফেরার চেষ্টার দিনে কুষ্টিয়া কারাগারে কী ঘটেছিল?",
+      "summary": "কুষ্টিয়া সদর থানার ভারপ্রাপ্ত কর্মকর্তা জাকির হোসেন বিবিসি বাংলাকে বলেছেন, মামলায় জেলা কারাগারের ১০ জন কয়েদির নাম উল্লেখ করে এবং অজ্ঞাতনামা আরও প্রায় এক হাজার বন্দিকে আসামি করা হয়েছে। এ ঘটনার তদন্ত করছে কারা অধিদপ্তর ও জেলা প্রশাসনের গঠিত দুটি তদন্ত কমিটি।",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cwrkkxmnek60o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-30T15:23:59.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-940ed6c3e393",
+      "title": "সেনা-পুলিশের যৌথ অভিযানের 'টার্গেট' কারা, চলবে কতদিন?",
+      "summary": "বাংলাদেশে অবৈধ অস্ত্র উদ্ধারসহ সব ধরনের অপরাধ দমনে দেশজুড়ে যৌথ অভিযান শুরু করেছে বিএনপি সরকার। সেনাবাহিনী, বর্ডার গার্ড বাংলাদেশ (বিজিবি), পুলিশ, স্পেশাল রেসপন্স ব্যাটালিয়ন (এসআরবি) এবং গোয়েন্দা সংস্থাগুলোর সমন্বয়ে পরিচালিত এই অভিযানের আওতায় ইতোমধ্যেই বিভ…",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/crgjj5j331lwo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-30T14:46:47.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-8f3df31a2200",
+      "title": "শাহরুখ খানের 'কিং': দুর্গাপূজার প্যান্ডেল আর বোরকা সংক্রান্ত দুটি দৃশ্য নিয়ে কেন বিতর্ক",
+      "summary": "শাহরুখ খান অভিনীত ‘কিং’ ছবির দুটি দৃশ্যে হিন্দু আর মুসলমান - দুই ধর্মের ভাবাবেগে আঘাত দেওয়ার অভিযোগ উঠেছে।",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/c3lyyd7erj9do?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-30T13:37:57.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-0d8bbe922a78",
+      "title": "কীভাবে ট্রাম্পের কিউবা কৌশলের কেন্দ্রীয় চরিত্রে পরিণত হলেন কিউবান অভিবাসীদের সন্তান মার্কো রুবিও",
+      "summary": "কিউবান অভিবাসীদের সন্তান মার্কো রুবিও একসময় প্রেসিডেন্ট ট্রাম্পের অন্যতম প্রধান সমালোচক ছিলেন। এখন পররাষ্ট্রমন্ত্রী হিসেবে তাকে কিউবার সঙ্গে আলোচনার দায়িত্ব দেওয়া হয়েছে।",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/c6qxx05rd51eo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-30T12:11:57.000Z"
+    },
+    {
+      "id": "auto-un-news-47aa49cbd502",
+      "title": "Ebola outbreak surpasses 14,000 cases and 7,000 deaths in DR Congo",
+      "summary": "More than 14,000 confirmed Ebola cases and 7,184 deaths have been recorded across eight provinces of the Democratic Republic of the Congo (DRC) since the latest outbreak of the virus according to the Congolese health authorities.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "un-news",
+      "sourceLabel": "UN News (Official)",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169090",
+      "publishedAt": "2026-12-30T12:00:00.000Z"
+    },
+    {
+      "id": "auto-un-news-0057ef84423c",
+      "title": "UN agencies assist 240 people rescued off southern Thailand amid trafficking concerns",
+      "summary": "Some 240 people who were recently found on several islands off southern Thailand amid concerns that some may have been trafficked are receiving support from two UN agencies.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "un-news",
+      "sourceLabel": "UN News (Official)",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169089",
+      "publishedAt": "2026-12-30T12:00:00.000Z"
+    },
+    {
+      "id": "auto-un-news-38b3bde88980",
+      "title": "UN upholds commitment to Lebanon as peacekeeping force prepares to withdraw",
+      "summary": "The United Nations will continue to support Lebanon after the upcoming departure of its decades-long peacekeeping mission there, a senior official with the world body said in an end of year message.&nbsp;",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "un-news",
+      "sourceLabel": "UN News (Official)",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169088",
+      "publishedAt": "2026-12-30T12:00:00.000Z"
+    },
+    {
       "id": "auto-bbc-bangla-da68d859c77e",
-      "title": "হামলার পর কিউবার সঙ্গে 'প্রতিদিনই' যুক্তরাষ্ট্রের আলোচনা চলছে: ট্রাম্প",
-      "summary": "কিউবায় যুক্তরাষ্ট্রের হামলার দুই দিন পর ডোনাল্ড ট্রাম্প বলেছেন, দেশটির কর্মকর্তাদের সঙ্গে যুক্তরাষ্ট্র নিয়মিত যোগাযোগ রাখছে। মার্কিন পররাষ্ট্রমন্ত্রী মার্কো রুবিও কিউবার প্রতিনিধিদের সঙ্গে যুক্তরাষ্ট্রের শর্তগুলো নিয়ে আলোচনা করছেন। বিস্তারিত বিবিসি বাংলার লাই…",
+      "title": "প্রত্যাহারের পর যশোরের সেই পুলিশ সুপার এবার সাময়িক বরখাস্ত",
+      "summary": "কিউবায় যুক্তরাষ্ট্রের হামলার দুই দিন পর ডোনাল্ড ট্রাম্প বলেছেন, দেশটির কর্মকর্তাদের সঙ্গে যুক্তরাষ্ট্র নিয়মিত যোগাযোগ রাখছে। এদিকে, লালমনিরহাটে ভারত-বাংলাদেশ সীমান্তে বিএসএফের গুলিতে একজন বাংলাদেশি নিহত হয়েছেন।",
       "category": "bangladesh",
       "lang": "bn",
       "sourceId": "bbc-bangla",
       "sourceLabel": "BBC News বাংলা",
       "sourceUrl": "https://www.bbc.co.uk/bengali/live/c6x22gwen2vjt?at_medium=RSS&at_campaign=rss",
       "publishedAt": "2026-12-30T09:23:02.477Z"
-    },
-    {
-      "id": "auto-bbc-world-3451b9868d5d",
-      "title": "Trump says US talking to Cuba 'on daily basis' after strikes",
-      "summary": "The strikes have drawn fierce international criticism, with UN chief Guterres saying they were in \"violation of international law\".",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "bbc-world",
-      "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-30T07:34:28.000Z"
     },
     {
       "id": "auto-bbc-bangla-70704ae41b32",
@@ -43,125 +208,15 @@
       "publishedAt": "2026-12-30T05:08:43.000Z"
     },
     {
-      "id": "auto-bbc-world-ca8471ef9069",
-      "title": "Google says cutting-edge AI code stolen in Christmas hack",
-      "summary": "The breach adds to a wave of cyber-attacks that have been linked to the rise of advanced new AI systems.",
+      "id": "auto-un-news-875877349a0c",
+      "title": "World News in Brief: More people displaced in Yemen, ‘dire’ conditions in rain-hit Gaza, WHO reports funding crisis",
+      "summary": "The number of people displaced across Yemen since the beginning of August has risen to more than 450,000, an increase of over 53,000 in the past three weeks, according to the UN migration agency (IOM).&nbsp;",
       "category": "international",
       "lang": "en",
-      "sourceId": "bbc-world",
-      "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-30T03:43:45.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-a2d56295d8c7",
-      "title": "পত্রিকা: 'শেখ হাসিনার দেশে ফেরার ঘোষণায় ঝরল ৪২ প্রাণ'",
-      "summary": "শেখ হাসিনা দেশে ফেরার ঘোষণা দেয়ার পর থেকে সোমবার পর্যন্ত ৪২ দিনে দেশে নিহত হয়েছেন ৪২ জন, জননিরাপত্তা নিশ্চিতে সারা দেশে শুরু হয়েছে 'যৌথ অপারেশন', আজ খালেদা জিয়ার প্রথম মৃত্যুবার্ষিকী - ঢাকা থেকে প্রকাশিত বুধবারের সংবাদপত্রগুলোর শিরোনামে প্রাধান্য পেয়েছে এসব…",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/cmwyyd2gxw1no?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-30T03:03:43.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-dab047b73c14",
-      "title": "কিউবার ড্রোন কি আসলেই যুক্তরাষ্ট্রের জন্য হুমকি?",
-      "summary": "কিছু বিশেষজ্ঞ প্রশ্ন তুলেছেন যে মার্কিন যুক্তরাষ্ট্রের মূল ভূখণ্ডকে হুমকি দেওয়ার মতো প্রযুক্তিগত সক্ষমতা কিউবার সামরিক বাহিনীর আছে কি না।",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/c65yy04v8d8ro?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-30T01:38:45.000Z"
-    },
-    {
-      "id": "auto-bbc-world-74acf5842a4d",
-      "title": "Cuba backlash puts distance between US and European allies",
-      "summary": "The BBC's Tom Bateman explains how the emergency UN meeting seemed to put distance between US and its European allies.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "bbc-world",
-      "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/videos/cvgll0pk1pzzo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-30T01:33:11.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-29de1f8ed544",
-      "title": "সারা দেশে 'অল ফোর্স অল আউট অপারেশন' চলছে: স্বরাষ্ট্রমন্ত্রী",
-      "summary": "শেখ হাসিনার পেট্রাপোলে যাওয়া নিয়ে ভারতের অবস্থান ব্যাখ্যা করেছেন দেশটির পররাষ্ট্র মন্ত্রণালয়ের মুখপাত্র। এদিকে, সারাদেশে সন্ত্রাস নির্মূলে সব বাহিনীর অংশগ্রহণে ‘অলআউট অপারেশন’ শুরু হয়েছে এবং কিছু জেলায় সেনা মোতায়েন হয়েছে বলে জানিয়েছেন বাংলাদেশের স্বরাষ্ট্রমন্…",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.co.uk/bengali/live/c60qq112gww9t?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-29T22:23:45.789Z"
-    },
-    {
-      "id": "auto-bbc-world-a3cc4686b234",
-      "title": "Cubans tell of anxiety and fears over what could follow US strikes",
-      "summary": "The US strike on a Havana shipyard has left Cubans feeling uncertain about what will happen next.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "bbc-world",
-      "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/crx22gw8891wo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-29T21:34:32.000Z"
-    },
-    {
-      "id": "auto-daily-star-0c0543793df3",
-      "title": "Bangladesh has until 2055 to tap youth potential",
-      "summary": "A new government study says Bangladesh has nearly three decades to harness its demographic dividend, but immediate investment in education, healthcare, skills development and job creation is needed to turn its growing working-age population into a productive…",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/bangladesh-has-until-2055-tap-youth-potential-4373311",
-      "publishedAt": "2026-12-29T18:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-89810000572e",
-      "title": "Folk traditions come alive at Zainul festival",
-      "summary": "The festival, which began on Monday, was organised to mark the 112th birth anniversary of Shilpacharya Zainul Abedin, observed on December 29. It brings together artisans from different regions and students from the faculty’s eight departments.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/folk-traditions-come-alive-zainul-festival-4373291",
-      "publishedAt": "2026-12-29T18:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-36d4125b5cfe",
-      "title": "Star journo Jamil Khan gets CRAB reporting award",
-      "summary": "Mohammad Jamil Khan, head of the crime desk at The Daily Star, was among five journalists who received the All Crime.TV-Crime Reporters Association of Bangladesh (CRAB) Best Reporting Award 2026 yesterday.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/star-journo-jamil-khan-gets-crab-reporting-award-4373276",
-      "publishedAt": "2026-12-29T18:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-9c966cd20bd7",
-      "title": "Cultural org’s office occupied at DU",
-      "summary": "Activists of pro-NCP Jatiya Chhatra Shakti allegedly occupied the office of Pragati’r Paribrajok Dal (Prapad), a cultural and voluntary organisation at Dhaka University (DU), and locked it on Monday night.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/cultural-orgs-office-occupied-du-4373271",
-      "publishedAt": "2026-12-29T18:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-df2a7743591d",
-      "title": "Joint forces to curb violence",
-      "summary": "The government yesterday launched a nationwide “joint operation” to curb violence and strengthen public security, deploying the army in five districts.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/joint-forces-curb-violence-4373256",
-      "publishedAt": "2026-12-29T18:00:00.000Z"
+      "sourceId": "un-news",
+      "sourceLabel": "UN News (Official)",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169087",
+      "publishedAt": "2026-12-29T12:00:00.000Z"
     },
     {
       "id": "auto-un-news-784fb157d7e9",
@@ -184,61 +239,6 @@
       "sourceLabel": "UN News (Official)",
       "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169085",
       "publishedAt": "2026-12-29T12:00:00.000Z"
-    },
-    {
-      "id": "auto-un-news-e1908a489055",
-      "title": "Haitians want ‘future with hope’: UN deputy chief",
-      "summary": "The United Nations Deputy Secretary-General has reaffirmed UN solidarity with Haiti and called for stability following a visit to the Caribbean country which continues to face a compounding security, political and humanitarian crisis.&nbsp;",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "un-news",
-      "sourceLabel": "UN News (Official)",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169084",
-      "publishedAt": "2026-12-29T12:00:00.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-49e687685adf",
-      "title": "শেখ হাসিনাকে নিয়ে ভারত এতো বড় জুয়া কেন খেলতে গেল?",
-      "summary": "২৮শে ডিসেম্বর পুরোপুরি স্পষ্ট হয়ে গেল শেখ হাসিনার দেশে ফেরার ঘোষণায় ভারতের শুধু সায়ই ছিল না – তারা এ পদক্ষেপে সব ধরনের সক্রিয় সমর্থনও জুগিয়েছে। এখন প্রশ্ন হলো, বাংলাদেশের সঙ্গে দ্বিপাক্ষিক সম্পর্কে খুবই বিরূপ প্রভাব পড়তে পারে, এটা জেনেও ভারত কেন এত বড় একটা পদ…",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/cq7778nrj60go?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-29T08:30:48.000Z"
-    },
-    {
-      "id": "auto-un-news-e40245bf563f",
-      "title": "Afghanistan faces deepening humanitarian crisis in 2027",
-      "summary": "More than 16 million people in Afghanistan are expected to need humanitarian assistance in 2027, 7.5 million of them with extreme, overlapping needs, the UN aid coordination office (OCHA) has warned.&nbsp;",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "un-news",
-      "sourceLabel": "UN News (Official)",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169082",
-      "publishedAt": "2026-12-28T12:00:00.000Z"
-    },
-    {
-      "id": "auto-un-news-fcaf9561ccac",
-      "title": "US military attack on Cuba violates international law says UN chief",
-      "summary": "The US military attack on Cuba during the early hours on Monday has been condemned by the UN Secretary-General, António Guterres, as a violation of international law.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "un-news",
-      "sourceLabel": "UN News (Official)",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169081",
-      "publishedAt": "2026-12-28T12:00:00.000Z"
-    },
-    {
-      "id": "auto-un-news-6389182d7b71",
-      "title": "Increasing attacks against LGBTIQ+ people harm us all: UN rights chief",
-      "summary": "Increasing persecution of lesbian, gay, bisexual, transgender, queer and intersex people (LGBTIQ+) is a danger to all people, the UN High Commissioner for Human Rights said on Monday.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "un-news",
-      "sourceLabel": "UN News (Official)",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169080",
-      "publishedAt": "2026-12-28T12:00:00.000Z"
     }
   ]
 }
