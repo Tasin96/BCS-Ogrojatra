@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-30T20:47:33.331Z",
+  "generatedAt": "2026-12-31T09:29:07.904Z",
   "sources": [
     "bbc-bangla",
     "daily-star",
@@ -10,114 +10,147 @@
   "notices": [],
   "currentAffairs": [
     {
-      "id": "auto-bbc-world-227353d98591",
-      "title": "Analysis: Vance and Rubio navigate 2028 election tightrope after Cuba attack",
-      "summary": "The two potential presidential contenders have to balance Trump’s legacy-defining ambitions with a frustrated Republican base.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "bbc-world",
-      "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/c9gkkg7pr32no?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-30T18:49:24.000Z"
-    },
-    {
-      "id": "auto-daily-star-8c03b7bcec32",
-      "title": "Tk 423cr public money for bureaucrats’ luxury",
-      "summary": "A luxury club for senior bureaucrats, built with Tk 423.45 crore in taxpayers’ money under the previous government, is seeking another Tk 48 crore, even as the government resorts to bank borrowing to meet its financial needs.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/tk-423cr-public-money-bureaucrats-luxury-4374201",
-      "publishedAt": "2026-12-30T18:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-46c4d461b5c9",
-      "title": "Break poisonous teeth of those threatening our sovereignty",
-      "summary": "Prime Minister Tarique Rahman yesterday urged all to pledge to remain united against any attempt to undermine Bangladesh’s independence and sovereignty.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/break-poisonous-teeth-those-threatening-our-sovereignty-4374171",
-      "publishedAt": "2026-12-30T18:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-8d80b992f408",
-      "title": "Troops on patrol, police step up raids",
-      "summary": "Joint forces launched a nationwide drive yesterday to curb violence and strengthen public security, with troops patrolling streets and highways in several southwestern districts.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/troops-patrol-police-step-raids-4374166",
-      "publishedAt": "2026-12-30T18:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-91d4b3045a8c",
-      "title": "Two held over killing of SI Babla Das",
-      "summary": "The Special Response Battalion (SRB) has arrested two people on suspicion of involvement in the killing of police Sub-Inspector Babla Das in Jashore.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/crime-justice/news/two-held-over-killing-si-babla-das-4374141",
-      "publishedAt": "2026-12-30T18:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-1f294dafd545",
-      "title": "Declare Dinesh Trivedi persona non grata: Nahid",
-      "summary": "Opposition Chief Whip and National Citizen Party (NCP) Convener Nahid Islam yesterday demanded that the government declare Indian High Commissioner Dinesh Trivedi persona non grata over his alleged involvement in a plot against Bangladesh’s sovereignty.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/politics/news/declare-dinesh-trivedi-persona-non-grata-nahid-4374116",
-      "publishedAt": "2026-12-30T18:00:00.000Z"
-    },
-    {
-      "id": "auto-bbc-world-e9bc3d9cf916",
-      "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
-      "summary": "The attacks took place as a large prisoner exchange between Moscow and Kyiv was due to be carried out.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "bbc-world",
-      "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-30T17:46:28.000Z"
-    },
-    {
-      "id": "auto-bbc-world-b8a6f79d5347",
-      "title": "Boss of Gucci owner apologises after saying they 'milk' big spenders like cows",
-      "summary": "Kering told media outlets the comments \"do not reflect the substance or spirit of the discussion\".",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "bbc-world",
-      "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/c68jj04n48meo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-30T16:27:31.000Z"
-    },
-    {
-      "id": "auto-bbc-world-e8a826c17cd7",
-      "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
-      "summary": "The Cuban president strikes a defiant note two days after the US military launched an attack against a shipyard in Havana.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "bbc-world",
-      "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-30T16:12:12.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-4a4d2f9dd95d",
-      "title": "শেখ হাসিনার ফেরার চেষ্টার দিনে কুষ্টিয়া কারাগারে কী ঘটেছিল?",
-      "summary": "কুষ্টিয়া সদর থানার ভারপ্রাপ্ত কর্মকর্তা জাকির হোসেন বিবিসি বাংলাকে বলেছেন, মামলায় জেলা কারাগারের ১০ জন কয়েদির নাম উল্লেখ করে এবং অজ্ঞাতনামা আরও প্রায় এক হাজার বন্দিকে আসামি করা হয়েছে। এ ঘটনার তদন্ত করছে কারা অধিদপ্তর ও জেলা প্রশাসনের গঠিত দুটি তদন্ত কমিটি।",
+      "id": "auto-bbc-bangla-1b4d47c695ee",
+      "title": "বাংলাদেশে মব সহিংসতায় প্রাণহানি দ্বিগুণেরও বেশি বেড়েছে, বলছে মানবাধিকার সংস্কৃতি ফাউন্ডেশন",
+      "summary": "বাংলাদেশে গত এক বছরে মব সহিংসতায় প্রাণহানির সংখ্যা দ্বিগুণেরও বেশি বেড়েছে বলে জানাচ্ছে মানবাধিকার সংস্কৃতি ফাউন্ডেশন (এমএসএফ)। এদিকে, ভারতশাসিত কাশ্মীরের একটি প্রত্যন্ত গ্রামে ভয়াবহ তুষারধসের ঘটনায় বহু মানুষের মৃত্যুর আশঙ্কা করা হচ্ছে। বিস্তারিত বিবিসি বাংলার…",
       "category": "bangladesh",
       "lang": "bn",
       "sourceId": "bbc-bangla",
       "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/cwrkkxmnek60o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-30T15:23:59.000Z"
+      "sourceUrl": "https://www.bbc.co.uk/bengali/live/cm622xl2j9l4t?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-31T09:29:06.261Z"
+    },
+    {
+      "id": "auto-daily-star-2ad4d57fe6c8",
+      "title": "Girls outperform boys again in HSC supplementary exams",
+      "summary": "66.59% girls passed, compared to 64.40% boys",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/education/news/girls-outperform-boys-again-hsc-supplementary-exams-4374416",
+      "publishedAt": "2026-12-31T09:07:46.000Z"
+    },
+    {
+      "id": "auto-bbc-world-ada96f44d1c5",
+      "title": "Dozens feared dead after avalanche buries Kashmir village",
+      "summary": "Rescue teams are trying to reach the area and the death toll has not yet been confirmed.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-31T09:06:05.000Z"
+    },
+    {
+      "id": "auto-daily-star-c3c7ccc3ee51",
+      "title": "231,829 pass HSC supplementary exams; 23 get GPA-5",
+      "summary": "Pass rate jumps from 52.12% to 72.67% after supplementary exams",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/education/news/231829-pass-hsc-supplementary-exams-23-get-gpa-5-4374396",
+      "publishedAt": "2026-12-31T08:52:14.000Z"
+    },
+    {
+      "id": "auto-bbc-world-3461cff3f5e5",
+      "title": "Exhausted Cubans want lives to improve but question whether US strikes will help",
+      "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-31T08:35:33.000Z"
+    },
+    {
+      "id": "auto-daily-star-285bb3791df6",
+      "title": "US ambassador meets PM, discuss DFC financing, trade and defence investment",
+      "summary": "Says US delegation expected in Dhaka early in the new year",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/diplomacy/news/us-ambassador-meets-pm-discuss-dfc-financing-trade-and-defence-investment-4374351",
+      "publishedAt": "2026-12-31T07:57:17.000Z"
+    },
+    {
+      "id": "auto-bbc-world-d67f178c42ae",
+      "title": "Trump signs legislation to ban Chinese cars from US market",
+      "summary": "The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and jobs.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-31T07:20:23.000Z"
+    },
+    {
+      "id": "auto-bbc-world-4ac98e530067",
+      "title": "New year ceasefire between Russia and Ukraine appears to be holding",
+      "summary": "The truce, which is due to remain in place until the evening of 1 January, follows deadly strikes from both sides.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-31T06:49:42.000Z"
+    },
+    {
+      "id": "auto-daily-star-e3da0a0ca452",
+      "title": "HSC supplementary results today: How to check online or by SMS",
+      "summary": "Over 422,000 students were eligible to retake the examinations",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/education/news/hsc-supplementary-results-today-how-check-online-or-sms-4374306",
+      "publishedAt": "2026-12-31T06:01:31.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-be0219ecbe59",
+      "title": "ইউক্রেন-রাশিয়ার মধ্যে দ্বিতীয় দফায় ৪৮ ঘণ্টার যুদ্ধবিরতি কার্যকর",
+      "summary": "রাশিয়া এবং ইউক্রেনের মধ্যে দ্বিতীয় দফায় যুদ্ধবিরতি কার্যকর হয়েছে এবং এটি পহেলা জানুয়ারি সন্ধ্যা পর্যন্ত চলবে। যদিও এই যুদ্ধবিরতিগুলো কতটা সুফল দিতে পারবে, সেটি নিয়ে প্রশ্ন উঠছে। কারণ, প্রথম দফার যুদ্ধবিরতি শেষ হতেই পাল্টাপাল্টি হামলা চালিয়েছিল দুই দেশ।",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cmg441rl10zzo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-31T05:22:36.000Z"
+    },
+    {
+      "id": "auto-daily-star-50fdc33601e8",
+      "title": "Pakistan says no country should be used to destabilise another state",
+      "summary": "Pakistan has backed Bangladesh’s position that no country should allow its territory to be used to destabilise another sovereign state.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/diplomacy/news/pakistan-says-no-country-should-be-used-destabilise-another-state-4374271",
+      "publishedAt": "2026-12-31T04:08:37.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-25715fe10140",
+      "title": "পত্রিকা: 'সহিংসতায় যুক্তদের শিগগির গ্রেপ্তার, সীমান্তেও নজরদারি'",
+      "summary": "আজ বৃহস্পতিবার, ৩১শে ডিসেম্বর ঢাকা থেকে প্রকাশিত পত্রিকাগুলোয় সাম্প্রতিক সময়ের বিক্ষোভ-সহিংসতায় জড়িতদের গ্রেফতারের যৌথ অভিযানের খবর প্রাধান্য পেয়েছে। এছাড়া ইংরেজি বছরের শেষে সালতামামি ও বিভিন্ন খবর গুরুত্ব পেয়েছে।",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cw5yyggj30dvo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-31T03:04:48.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-eebbfc36f9fb",
+      "title": "দিল্লিকে এখন ঢাকা কীভাবে দেখছে?",
+      "summary": "বাংলাদেশের ক্ষমতাচ্যুত প্রধানমন্ত্রী শেখ হাসিনা সীমান্তের শূন্যরেখা পর্যন্ত যে আসতে পেরেছিলেন, সেই ঘটনার প্রেক্ষাপটে ভারতের প্রতি বাংলাদেশের সন্দেহ-অবিশ্বাস আরও গভীর হয়েছে। ভারতের সক্রিয় সহযোগিতা বা সমর্থনের বিষয়টি বাংলাদেশ সরকারের কাছে কাঙ্ক্ষিত ছিল না বলে…",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/c6eqqrnxj2ddo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-31T02:03:47.000Z"
     },
     {
       "id": "auto-bbc-bangla-940ed6c3e393",
@@ -131,26 +164,15 @@
       "publishedAt": "2026-12-30T14:46:47.000Z"
     },
     {
-      "id": "auto-bbc-bangla-8f3df31a2200",
-      "title": "শাহরুখ খানের 'কিং': দুর্গাপূজার প্যান্ডেল আর বোরকা সংক্রান্ত দুটি দৃশ্য নিয়ে কেন বিতর্ক",
-      "summary": "শাহরুখ খান অভিনীত ‘কিং’ ছবির দুটি দৃশ্যে হিন্দু আর মুসলমান - দুই ধর্মের ভাবাবেগে আঘাত দেওয়ার অভিযোগ উঠেছে।",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/c3lyyd7erj9do?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-30T13:37:57.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-0d8bbe922a78",
-      "title": "কীভাবে ট্রাম্পের কিউবা কৌশলের কেন্দ্রীয় চরিত্রে পরিণত হলেন কিউবান অভিবাসীদের সন্তান মার্কো রুবিও",
-      "summary": "কিউবান অভিবাসীদের সন্তান মার্কো রুবিও একসময় প্রেসিডেন্ট ট্রাম্পের অন্যতম প্রধান সমালোচক ছিলেন। এখন পররাষ্ট্রমন্ত্রী হিসেবে তাকে কিউবার সঙ্গে আলোচনার দায়িত্ব দেওয়া হয়েছে।",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/c6qxx05rd51eo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-30T12:11:57.000Z"
+      "id": "auto-un-news-7fe6cec9eca6",
+      "title": "UN chief lays wreath in honour of fallen UN personnel and bids farewell to staff at the close of his tenure",
+      "summary": "The outgoing UN Secretary-General has paid tribute to United Nations personnel who lost their lives in the line of duty and said goodbye to staff, as he prepared to end a decade at the helm of the Organization.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "un-news",
+      "sourceLabel": "UN News (Official)",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169091",
+      "publishedAt": "2026-12-30T12:00:00.000Z"
     },
     {
       "id": "auto-un-news-47aa49cbd502",
@@ -197,17 +219,6 @@
       "publishedAt": "2026-12-30T09:23:02.477Z"
     },
     {
-      "id": "auto-bbc-bangla-70704ae41b32",
-      "title": "জাতিসংঘের বৈঠকে চীন-রাশিয়ার তোপের মুখে যুক্তরাষ্ট্র",
-      "summary": "কিউবায় যুক্তরাষ্ট্রের সামরিক হামলার প্রেক্ষিতে মঙ্গলবার অনুষ্ঠিত জাতিসংঘ নিরাপত্তা পরিষদের জরুরি বৈঠকে মহাসচিব আন্তোনিও গুতেরেস ছাড়াও নিরাপত্তা পরিষদের ১৫টি সদস্য রাষ্ট্রের প্রতিনিধি উপস্থিত ছিলেন। সেখানে বেশিরভাগ দেশ কিউবার ওপর মার্কিন হামলার বিপক্ষে অবস্থা…",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/cmy55ndr372wo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-30T05:08:43.000Z"
-    },
-    {
       "id": "auto-un-news-875877349a0c",
       "title": "World News in Brief: More people displaced in Yemen, ‘dire’ conditions in rain-hit Gaza, WHO reports funding crisis",
       "summary": "The number of people displaced across Yemen since the beginning of August has risen to more than 450,000, an increase of over 53,000 in the past three weeks, according to the UN migration agency (IOM).&nbsp;",
@@ -227,17 +238,6 @@
       "sourceId": "un-news",
       "sourceLabel": "UN News (Official)",
       "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169086",
-      "publishedAt": "2026-12-29T12:00:00.000Z"
-    },
-    {
-      "id": "auto-un-news-7706597ccd0d",
-      "title": "Security Council LIVE: US attack on Cuba",
-      "summary": "The “force of law must prevail over the law of force.” That’s what the UN Secretary-General António Guterres told the Security Council on Tuesday as it held an emergency debate on the missile attack by the United States on Cuba.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "un-news",
-      "sourceLabel": "UN News (Official)",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169085",
       "publishedAt": "2026-12-29T12:00:00.000Z"
     }
   ]
