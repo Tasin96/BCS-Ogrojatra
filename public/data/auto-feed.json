@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T09:29:07.904Z",
+  "generatedAt": "2026-12-31T20:56:52.436Z",
   "sources": [
     "bbc-bangla",
     "daily-star",
@@ -10,9 +10,174 @@
   "notices": [],
   "currentAffairs": [
     {
+      "id": "auto-bbc-world-4ac98e530067",
+      "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire under way",
+      "summary": "The 48-hour truce appears to be largely holding despite claims of violations from both sides, as Ukraine says three people were killed in the first day. The mayor of Ukraine's Kharkiv city said a drone attack had killed a 16-year-old boy and injured two other…",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-31T20:15:31.000Z"
+    },
+    {
+      "id": "auto-daily-star-5269e816921d",
+      "title": "Normalcy returns to Gopalganj, other dists",
+      "summary": "With the joint forces’ drives intensifying, normalcy returned to Gopalganj and its adjoining districts, which had witnessed a series of violent incidents over the past few weeks.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/normalcy-returns-gopalganj-other-dists-4374961",
+      "publishedAt": "2026-12-31T18:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-d9da66d1a1c7",
+      "title": "Hope against all odds",
+      "summary": "No year ends cleanly. Its debts and griefs have crossed midnight with us, and still we greet the new year with hope. People have always needed one moment in the year when they can believe that what was broken can be mended and what was neglected can be begun.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/hope-against-all-odds-4374956",
+      "publishedAt": "2026-12-31T18:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-eb3e5a9080d0",
+      "title": "Padma Bank to be liquidated, a first in Bangladesh",
+      "summary": "Bangladesh Bank yesterday decided to liquidate crisis-hit Padma Bank, setting the stage for the first bank liquidation in the country’s history.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/padma-bank-be-liquidated-first-bangladesh-4374951",
+      "publishedAt": "2026-12-31T18:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-9d890ae7bd37",
+      "title": "Khaleda never compromised on sovereignty",
+      "summary": "Former prime minister and BNP Chairperson Khaleda Zia laid the foundations for institutionalising democracy and introducing economic reforms in Bangladesh, President Mirza Fakhrul Islam Alamgir said yesterday.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/khaleda-never-compromised-sovereignty-4374946",
+      "publishedAt": "2026-12-31T18:00:00.000Z"
+    },
+    {
+      "id": "auto-bbc-world-ada96f44d1c5",
+      "title": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
+      "summary": "Search and rescue operations are continuing after a massive avalanche struck a remote Kashmir valley.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-31T17:53:40.000Z"
+    },
+    {
+      "id": "auto-daily-star-2c28d8733cbc",
+      "title": "Rights coalition seeks justice over nine-year-old girl’s death in Habiganj",
+      "summary": "Calls for protection of victim’s family and witnesses",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/rights/news/rights-coalition-seeks-justice-over-nine-year-old-girls-death-habiganj-4374736",
+      "publishedAt": "2026-12-31T16:48:57.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-715db314b0f3",
+      "title": "সেনা মোতায়েন, অভিযান: গোপালগঞ্জসহ দক্ষিণাঞ্চলের পরিস্থিতি এখন কেমন?",
+      "summary": "বাংলাদেশের ক্ষমতাচ্যুত সাবেক প্রধানমন্ত্রী শেখ হাসিনার দেশে ফেরার চেষ্টা ঘিরে কয়েক দিনের সংঘাতের পর বাংলাদেশের দক্ষিণ ও দক্ষিণাঞ্চলের জেলাগুলোতে এখন কী অবস্থা, সরকারের ঘোষিত যৌথ অভিযানই বা কতটা বিস্তৃত হয়েছে?",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cqkggxzlnr86o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-31T13:43:37.000Z"
+    },
+    {
+      "id": "auto-bbc-world-8dd6e856996f",
+      "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
+      "summary": "Oil prices jump more than 6% on the reports that the US president discussed resuming major combat operations at a meeting on Wednesday.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-31T12:33:17.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-e82eafeea88e",
+      "title": "বছরের আলোচিত ১০টি আন্তর্জাতিক খবর",
+      "summary": "আন্তর্জাতিক দিক থেকে ২০২৬ সাল ছিল অনেক ঘটনাবহুল। বছরটি ছিল বিশ্বের অনেক হিসেব নিকেশ পাল্টে দেওয়ার মতো। তেমন ১০টি আলোচিত ঘটনা কী ছিল?",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cqvggxzrjg7lo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-31T12:20:21.000Z"
+    },
+    {
+      "id": "auto-un-news-69d91dd01d7a",
+      "title": "Gaza and West Bank: Palestinians still facing death and violence",
+      "summary": "The UN human rights office denounced on Thursday the ongoing killings, forced displacement and rights violations in the Occupied Palestinian Territory, covering war-ravaged Gaza and the restive West Bank.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "un-news",
+      "sourceLabel": "UN News (Official)",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169096",
+      "publishedAt": "2026-12-31T12:00:00.000Z"
+    },
+    {
+      "id": "auto-un-news-4e2e9cc1a2d7",
+      "title": "Gaza farmers slowly return to damaged fields",
+      "summary": "Farmers in the Gaza Strip are gradually bringing small areas of damaged cropland back to production despite extensive destruction of agricultural infrastructure during the Israel-Hamas war and continued restrictions on access to their land.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "un-news",
+      "sourceLabel": "UN News (Official)",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169094",
+      "publishedAt": "2026-12-31T12:00:00.000Z"
+    },
+    {
+      "id": "auto-un-news-c3a78f14193e",
+      "title": "General Assembly adopts trimmed $3.39 billion budget for 2027",
+      "summary": "Amid continued reform efforts and financial constraints, the UN General Assembly adopted late Wednesday night a trimmed $3.39 billion budget for 2027 after its&nbsp;budget committee reached consensus following many late nights and “gruelling negotiations”.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "un-news",
+      "sourceLabel": "UN News (Official)",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169093",
+      "publishedAt": "2026-12-31T12:00:00.000Z"
+    },
+    {
+      "id": "auto-un-news-6ea5a0301bd2",
+      "title": "Refugee and migrant deaths at sea rise despite fewer crossings",
+      "summary": "At least 4,400 refugees and migrants were reported dead or missing across six major maritime routes this year, equivalent to almost 90 people a week, the UN refugee agency, UNHCR, said&nbsp;in a fresh call for action to save lives at sea.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "un-news",
+      "sourceLabel": "UN News (Official)",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169092",
+      "publishedAt": "2026-12-31T12:00:00.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-8ffdee699bf5",
+      "title": "হাঁটুর ক্ষতি না করেই কীভাবে হাঁটবেন, দৌড়াবেন বা ট্রেকিং করবেন?",
+      "summary": "আপনি কি ফিট থাকার জন্য প্রতিদিন হাঁটেন বা দৌড়ান, অথবা সপ্তাহান্তে ট্রেকিংয়ে যান? কিন্তু আপনি কি কখনো ভেবে দেখেছেন, এই শারীরিক কার্যকলাপের সময়ে আপনার হাঁটুতে কতটা চাপ পড়ে?",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/c61mddvv4v7do?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-31T09:51:24.000Z"
+    },
+    {
       "id": "auto-bbc-bangla-1b4d47c695ee",
-      "title": "বাংলাদেশে মব সহিংসতায় প্রাণহানি দ্বিগুণেরও বেশি বেড়েছে, বলছে মানবাধিকার সংস্কৃতি ফাউন্ডেশন",
-      "summary": "বাংলাদেশে গত এক বছরে মব সহিংসতায় প্রাণহানির সংখ্যা দ্বিগুণেরও বেশি বেড়েছে বলে জানাচ্ছে মানবাধিকার সংস্কৃতি ফাউন্ডেশন (এমএসএফ)। এদিকে, ভারতশাসিত কাশ্মীরের একটি প্রত্যন্ত গ্রামে ভয়াবহ তুষারধসের ঘটনায় বহু মানুষের মৃত্যুর আশঙ্কা করা হচ্ছে। বিস্তারিত বিবিসি বাংলার…",
+      "title": "আতশবাজি, ঘণ্টা, ড্রোন শো: বর্ণিল আয়োজনে নতুন বছরকে বরণ করছে বিশ্ব",
+      "summary": "বিশ্বের বিভিন্ন অঞ্চল ইংরেজি নতুন বছর ২০২৭ সালকে স্বাগত জানাচ্ছে নানা আয়োজনে। অন্যান্য অঞ্চলের তুলনায় বেশ কয়েক ঘণ্টা আগে নতুন বছরকে স্বাগত জানিয়েছেন প্রশান্ত মহাসাগরের পূর্ব দিকের ছোটো দ্বীপগুলোর বাসিন্দারা।",
       "category": "bangladesh",
       "lang": "bn",
       "sourceId": "bbc-bangla",
@@ -21,41 +186,8 @@
       "publishedAt": "2026-12-31T09:29:06.261Z"
     },
     {
-      "id": "auto-daily-star-2ad4d57fe6c8",
-      "title": "Girls outperform boys again in HSC supplementary exams",
-      "summary": "66.59% girls passed, compared to 64.40% boys",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/education/news/girls-outperform-boys-again-hsc-supplementary-exams-4374416",
-      "publishedAt": "2026-12-31T09:07:46.000Z"
-    },
-    {
-      "id": "auto-bbc-world-ada96f44d1c5",
-      "title": "Dozens feared dead after avalanche buries Kashmir village",
-      "summary": "Rescue teams are trying to reach the area and the death toll has not yet been confirmed.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "bbc-world",
-      "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-31T09:06:05.000Z"
-    },
-    {
-      "id": "auto-daily-star-c3c7ccc3ee51",
-      "title": "231,829 pass HSC supplementary exams; 23 get GPA-5",
-      "summary": "Pass rate jumps from 52.12% to 72.67% after supplementary exams",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/education/news/231829-pass-hsc-supplementary-exams-23-get-gpa-5-4374396",
-      "publishedAt": "2026-12-31T08:52:14.000Z"
-    },
-    {
       "id": "auto-bbc-world-3461cff3f5e5",
-      "title": "Exhausted Cubans want lives to improve but question whether US strikes will help",
+      "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
       "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
       "category": "international",
       "lang": "en",
@@ -63,83 +195,6 @@
       "sourceLabel": "BBC World News",
       "sourceUrl": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
       "publishedAt": "2026-12-31T08:35:33.000Z"
-    },
-    {
-      "id": "auto-daily-star-285bb3791df6",
-      "title": "US ambassador meets PM, discuss DFC financing, trade and defence investment",
-      "summary": "Says US delegation expected in Dhaka early in the new year",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/diplomacy/news/us-ambassador-meets-pm-discuss-dfc-financing-trade-and-defence-investment-4374351",
-      "publishedAt": "2026-12-31T07:57:17.000Z"
-    },
-    {
-      "id": "auto-bbc-world-d67f178c42ae",
-      "title": "Trump signs legislation to ban Chinese cars from US market",
-      "summary": "The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and jobs.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "bbc-world",
-      "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-31T07:20:23.000Z"
-    },
-    {
-      "id": "auto-bbc-world-4ac98e530067",
-      "title": "New year ceasefire between Russia and Ukraine appears to be holding",
-      "summary": "The truce, which is due to remain in place until the evening of 1 January, follows deadly strikes from both sides.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "bbc-world",
-      "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-31T06:49:42.000Z"
-    },
-    {
-      "id": "auto-daily-star-e3da0a0ca452",
-      "title": "HSC supplementary results today: How to check online or by SMS",
-      "summary": "Over 422,000 students were eligible to retake the examinations",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/education/news/hsc-supplementary-results-today-how-check-online-or-sms-4374306",
-      "publishedAt": "2026-12-31T06:01:31.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-be0219ecbe59",
-      "title": "ইউক্রেন-রাশিয়ার মধ্যে দ্বিতীয় দফায় ৪৮ ঘণ্টার যুদ্ধবিরতি কার্যকর",
-      "summary": "রাশিয়া এবং ইউক্রেনের মধ্যে দ্বিতীয় দফায় যুদ্ধবিরতি কার্যকর হয়েছে এবং এটি পহেলা জানুয়ারি সন্ধ্যা পর্যন্ত চলবে। যদিও এই যুদ্ধবিরতিগুলো কতটা সুফল দিতে পারবে, সেটি নিয়ে প্রশ্ন উঠছে। কারণ, প্রথম দফার যুদ্ধবিরতি শেষ হতেই পাল্টাপাল্টি হামলা চালিয়েছিল দুই দেশ।",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/cmg441rl10zzo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-31T05:22:36.000Z"
-    },
-    {
-      "id": "auto-daily-star-50fdc33601e8",
-      "title": "Pakistan says no country should be used to destabilise another state",
-      "summary": "Pakistan has backed Bangladesh’s position that no country should allow its territory to be used to destabilise another sovereign state.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/diplomacy/news/pakistan-says-no-country-should-be-used-destabilise-another-state-4374271",
-      "publishedAt": "2026-12-31T04:08:37.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-25715fe10140",
-      "title": "পত্রিকা: 'সহিংসতায় যুক্তদের শিগগির গ্রেপ্তার, সীমান্তেও নজরদারি'",
-      "summary": "আজ বৃহস্পতিবার, ৩১শে ডিসেম্বর ঢাকা থেকে প্রকাশিত পত্রিকাগুলোয় সাম্প্রতিক সময়ের বিক্ষোভ-সহিংসতায় জড়িতদের গ্রেফতারের যৌথ অভিযানের খবর প্রাধান্য পেয়েছে। এছাড়া ইংরেজি বছরের শেষে সালতামামি ও বিভিন্ন খবর গুরুত্ব পেয়েছে।",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/cw5yyggj30dvo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-31T03:04:48.000Z"
     },
     {
       "id": "auto-bbc-bangla-eebbfc36f9fb",
@@ -184,61 +239,6 @@
       "sourceLabel": "UN News (Official)",
       "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169090",
       "publishedAt": "2026-12-30T12:00:00.000Z"
-    },
-    {
-      "id": "auto-un-news-0057ef84423c",
-      "title": "UN agencies assist 240 people rescued off southern Thailand amid trafficking concerns",
-      "summary": "Some 240 people who were recently found on several islands off southern Thailand amid concerns that some may have been trafficked are receiving support from two UN agencies.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "un-news",
-      "sourceLabel": "UN News (Official)",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169089",
-      "publishedAt": "2026-12-30T12:00:00.000Z"
-    },
-    {
-      "id": "auto-un-news-38b3bde88980",
-      "title": "UN upholds commitment to Lebanon as peacekeeping force prepares to withdraw",
-      "summary": "The United Nations will continue to support Lebanon after the upcoming departure of its decades-long peacekeeping mission there, a senior official with the world body said in an end of year message.&nbsp;",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "un-news",
-      "sourceLabel": "UN News (Official)",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169088",
-      "publishedAt": "2026-12-30T12:00:00.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-da68d859c77e",
-      "title": "প্রত্যাহারের পর যশোরের সেই পুলিশ সুপার এবার সাময়িক বরখাস্ত",
-      "summary": "কিউবায় যুক্তরাষ্ট্রের হামলার দুই দিন পর ডোনাল্ড ট্রাম্প বলেছেন, দেশটির কর্মকর্তাদের সঙ্গে যুক্তরাষ্ট্র নিয়মিত যোগাযোগ রাখছে। এদিকে, লালমনিরহাটে ভারত-বাংলাদেশ সীমান্তে বিএসএফের গুলিতে একজন বাংলাদেশি নিহত হয়েছেন।",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.co.uk/bengali/live/c6x22gwen2vjt?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-30T09:23:02.477Z"
-    },
-    {
-      "id": "auto-un-news-875877349a0c",
-      "title": "World News in Brief: More people displaced in Yemen, ‘dire’ conditions in rain-hit Gaza, WHO reports funding crisis",
-      "summary": "The number of people displaced across Yemen since the beginning of August has risen to more than 450,000, an increase of over 53,000 in the past three weeks, according to the UN migration agency (IOM).&nbsp;",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "un-news",
-      "sourceLabel": "UN News (Official)",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169087",
-      "publishedAt": "2026-12-29T12:00:00.000Z"
-    },
-    {
-      "id": "auto-un-news-784fb157d7e9",
-      "title": "Sudan: WFP reaches fewer people as funding falls short",
-      "summary": "Funding shortfalls forced the UN World Food Programme (WFP) to slash assistance to 900,000 people in wartorn Sudan last month, including in areas at risk of famine, it said on Tuesday.&nbsp;",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "un-news",
-      "sourceLabel": "UN News (Official)",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169086",
-      "publishedAt": "2026-12-29T12:00:00.000Z"
     }
   ]
 }
