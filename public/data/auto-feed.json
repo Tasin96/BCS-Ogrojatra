@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T20:56:52.436Z",
+  "generatedAt": "2027-01-01T09:49:25.147Z",
   "sources": [
     "bbc-bangla",
     "daily-star",
@@ -10,15 +10,147 @@
   "notices": [],
   "currentAffairs": [
     {
-      "id": "auto-bbc-world-4ac98e530067",
-      "title": "Russia and Ukraine swap hundreds more prisoners as new year ceasefire under way",
-      "summary": "The 48-hour truce appears to be largely holding despite claims of violations from both sides, as Ukraine says three people were killed in the first day. The mayor of Ukraine's Kharkiv city said a drone attack had killed a 16-year-old boy and injured two other…",
+      "id": "auto-bbc-bangla-9a5210aad3d0",
+      "title": "আওয়ামী লীগের ভবিষ্যৎ এখন কী?",
+      "summary": "বাংলাদেশের ক্ষমতাচ্যুত প্রধানমন্ত্রী শেখ হাসিনা দেশে ফিরতে পারবেন- তার সমর্থকরা এমন আশা করলেও সেটা বাস্তব হয়নি। অন্যদিকে, যৌথ বাহিনীর অভিযান শুরু হওয়ায় নতুন করে চাপে পড়েছেন দেশে থাকা নেতা-কর্মীরা। এমন অবস্থায় কার্যক্রম নিষিদ্ধ আওয়ামী লীগের ভবিষ্যত কী? দলটির ন…",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/crx22y81e0zeo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-01T09:08:03.000Z"
+    },
+    {
+      "id": "auto-bbc-world-174385392d96",
+      "title": "More than 30 dead and dozens missing in Kashmir avalanche that buried village",
+      "summary": "The death toll is expected to go up as rescue operations at the remote village in Gurez valley enter the second day.",
       "category": "international",
       "lang": "en",
       "sourceId": "bbc-world",
       "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-31T20:15:31.000Z"
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-01T07:50:49.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-6882882d68b8",
+      "title": "ভারত-শাসিত কাশ্মীরে তুষারধসে ৬৫ জনের মৃত্যু, বিপর্যয়ের খবর পেতে কেন এত দেরি?",
+      "summary": "২৬ ও ২৭শে ডিসেম্বরের মধ্যবর্তী রাতে এই দুর্ঘটনা ঘটেছিল। কিন্তু যোগাযোগ ব্যবস্থা বিচ্ছিন্ন হয়ে যাওয়ায় বৃহস্পতিবার এই বিপর্যয়ের খবর সামনে আসে।",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cqn00w05yg52o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-01T07:24:21.000Z"
+    },
+    {
+      "id": "auto-bbc-world-759557194f50",
+      "title": "'Nothing imminent' planned against Iran, Trump says after reports he was weighing strikes",
+      "summary": "President Trump accuses Iran of \"misbehaving\" after Tehran said it was \"locked and loaded\" to confront any new aggression.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/ckeqqr4qwpv7o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-01T06:13:43.000Z"
+    },
+    {
+      "id": "auto-bbc-world-15372f75db46",
+      "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+      "summary": "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-01T04:10:27.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-d8c79ed369f6",
+      "title": "কানাডার গাড়ির ওপর কেন শুল্ক বাড়ালেন ট্রাম্প?",
+      "summary": "কানাডায় তৈরি যানবাহনের ওপর যুক্তরাষ্ট্রের নতুন করে ১০ শতাংশ শুল্ক বৃদ্ধির পর প্রতিবেশী দুই দেশের মধ্যে বাণিজ্যযুদ্ধ আরও তীব্র হওয়ার ইঙ্গিত মিলেছে। এই সিদ্ধান্ত কার্যকর হলে, সমগ্র উত্তর আমেরিকার অটোমোবাইল শিল্পের ব্যাপক ক্ষতি হবে বলেও মনে করা হচ্ছে।",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/c64gg9nl25g7o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-01T03:37:21.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-e701eff37e19",
+      "title": "পত্রিকা: 'দিল্লির সঙ্গে টানাপোড়েনের মাঝে নতুন বন্ধু বাড়াচ্ছে ঢাকা'",
+      "summary": "শুধু একটি দেশের ওপর নির্ভর না করে বিশ্বের অন্যান্য দেশের সঙ্গেও সম্পর্ক বাড়াচ্ছে বাংলাদেশ; গোপালগঞ্জ হয়ে ১১ জেলার যান চলাচল স্বাভাবিক হয়েছে; রাঙ্গামাটিতে অপহরণের প্রায় এক মাস পরও উদ্ধার হয়নি বিজিবি সদস্যসহ অপহৃত তিনজন- ঢাকা থেকে প্রকাশিত আজকের সংবাদপত্রে এসব…",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cm5yy4nx2lngo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-01T02:55:59.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-09f9ffd1d928",
+      "title": "করাচির রাম বাগ যেভাবে হয়ে উঠল আরাম বাগ",
+      "summary": "পাকিস্তানের করাচির ব্যস্ত ও বিখ্যাত এলাকাগুলোর মধ্যে অন্যতম আরাম বাগ। স্থানীয় এক বাগান থেকেই এলাকার এই না নামকরণ। তবে একসময় এই এলাকার নাম ছিল রাম বাগ।",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cmlyyvr2zkgyo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-01T01:53:07.000Z"
+    },
+    {
+      "id": "auto-bbc-world-7f0306afe879",
+      "title": "'The toughest year for Cubans' - BBC reports from Havana",
+      "summary": "The BBC's Will Grant reports from the streets of Havana, Cuba, where tensions remain high following US strikes.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/videos/crx22yjz8q5eo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2026-12-31T21:09:02.000Z"
+    },
+    {
+      "id": "auto-daily-star-aeca0d5c6be3",
+      "title": "Impunity for mob violence fuelling a culture of fear",
+      "summary": "A culture of impunity and the lack of justice for mob violence have fostered a violent mindset that could pose a bigger challenge in 2027 than the economy or foreign policy, speakers warned yesterday.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/impunity-mob-violence-fuelling-culture-fear-4375046",
+      "publishedAt": "2026-12-31T18:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-456a75d8eb5d",
+      "title": "Hasina now irrelevant",
+      "summary": "State Minister for Foreign Affairs Humaiun Kobir yesterday said ousted prime minister Sheikh Hasina was politically dead and had become irrelevant.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/hasina-now-irrelevant-4375001",
+      "publishedAt": "2026-12-31T18:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-b8b332a66ccb",
+      "title": "Grim year for human rights",
+      "summary": "Political violence, deaths in jail and violence against women and children increased in Bangladesh in 2026 compared with the previous year, according to annual assessments released by three human rights organisations yesterday.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/grim-year-human-rights-4374976",
+      "publishedAt": "2026-12-31T18:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-f1ee7ae798e7",
+      "title": "Kamal Ahmed appointed Star acting editor",
+      "summary": "Mahfuz Anam, editor and publisher of The Daily Star, yesterday announced the appointment of Kamal Ahmed as acting editor of the newspaper.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/kamal-ahmed-appointed-star-acting-editor-4374971",
+      "publishedAt": "2026-12-31T18:00:00.000Z"
     },
     {
       "id": "auto-daily-star-5269e816921d",
@@ -32,92 +164,15 @@
       "publishedAt": "2026-12-31T18:00:00.000Z"
     },
     {
-      "id": "auto-daily-star-d9da66d1a1c7",
-      "title": "Hope against all odds",
-      "summary": "No year ends cleanly. Its debts and griefs have crossed midnight with us, and still we greet the new year with hope. People have always needed one moment in the year when they can believe that what was broken can be mended and what was neglected can be begun.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/hope-against-all-odds-4374956",
-      "publishedAt": "2026-12-31T18:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-eb3e5a9080d0",
-      "title": "Padma Bank to be liquidated, a first in Bangladesh",
-      "summary": "Bangladesh Bank yesterday decided to liquidate crisis-hit Padma Bank, setting the stage for the first bank liquidation in the country’s history.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/padma-bank-be-liquidated-first-bangladesh-4374951",
-      "publishedAt": "2026-12-31T18:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-9d890ae7bd37",
-      "title": "Khaleda never compromised on sovereignty",
-      "summary": "Former prime minister and BNP Chairperson Khaleda Zia laid the foundations for institutionalising democracy and introducing economic reforms in Bangladesh, President Mirza Fakhrul Islam Alamgir said yesterday.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/khaleda-never-compromised-sovereignty-4374946",
-      "publishedAt": "2026-12-31T18:00:00.000Z"
-    },
-    {
-      "id": "auto-bbc-world-ada96f44d1c5",
-      "title": "At least 31 dead and dozens missing after avalanche buries Kashmir village",
-      "summary": "Search and rescue operations are continuing after a massive avalanche struck a remote Kashmir valley.",
+      "id": "auto-un-news-8bf1f959fbb5",
+      "title": "World News in Brief: Escalating violence in Sudan’s Gedaref state, ‘Gruesome killings’ in Mozambique, UN peacekeepers in Lebanon begin withdrawal",
+      "summary": "Escalating violence in Gedaref state, in the eastern part of Sudan, is taking a devastating toll on civilians and driving further displacement, the UN humanitarian coordination office, OCHA, said on Thursday.",
       "category": "international",
       "lang": "en",
-      "sourceId": "bbc-world",
-      "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-31T17:53:40.000Z"
-    },
-    {
-      "id": "auto-daily-star-2c28d8733cbc",
-      "title": "Rights coalition seeks justice over nine-year-old girl’s death in Habiganj",
-      "summary": "Calls for protection of victim’s family and witnesses",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/rights/news/rights-coalition-seeks-justice-over-nine-year-old-girls-death-habiganj-4374736",
-      "publishedAt": "2026-12-31T16:48:57.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-715db314b0f3",
-      "title": "সেনা মোতায়েন, অভিযান: গোপালগঞ্জসহ দক্ষিণাঞ্চলের পরিস্থিতি এখন কেমন?",
-      "summary": "বাংলাদেশের ক্ষমতাচ্যুত সাবেক প্রধানমন্ত্রী শেখ হাসিনার দেশে ফেরার চেষ্টা ঘিরে কয়েক দিনের সংঘাতের পর বাংলাদেশের দক্ষিণ ও দক্ষিণাঞ্চলের জেলাগুলোতে এখন কী অবস্থা, সরকারের ঘোষিত যৌথ অভিযানই বা কতটা বিস্তৃত হয়েছে?",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/cqkggxzlnr86o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-31T13:43:37.000Z"
-    },
-    {
-      "id": "auto-bbc-world-8dd6e856996f",
-      "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
-      "summary": "Oil prices jump more than 6% on the reports that the US president discussed resuming major combat operations at a meeting on Wednesday.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "bbc-world",
-      "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-31T12:33:17.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-e82eafeea88e",
-      "title": "বছরের আলোচিত ১০টি আন্তর্জাতিক খবর",
-      "summary": "আন্তর্জাতিক দিক থেকে ২০২৬ সাল ছিল অনেক ঘটনাবহুল। বছরটি ছিল বিশ্বের অনেক হিসেব নিকেশ পাল্টে দেওয়ার মতো। তেমন ১০টি আলোচিত ঘটনা কী ছিল?",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/cqvggxzrjg7lo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-31T12:20:21.000Z"
+      "sourceId": "un-news",
+      "sourceLabel": "UN News (Official)",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169098",
+      "publishedAt": "2026-12-31T12:00:00.000Z"
     },
     {
       "id": "auto-un-news-69d91dd01d7a",
@@ -164,19 +219,8 @@
       "publishedAt": "2026-12-31T12:00:00.000Z"
     },
     {
-      "id": "auto-bbc-bangla-8ffdee699bf5",
-      "title": "হাঁটুর ক্ষতি না করেই কীভাবে হাঁটবেন, দৌড়াবেন বা ট্রেকিং করবেন?",
-      "summary": "আপনি কি ফিট থাকার জন্য প্রতিদিন হাঁটেন বা দৌড়ান, অথবা সপ্তাহান্তে ট্রেকিংয়ে যান? কিন্তু আপনি কি কখনো ভেবে দেখেছেন, এই শারীরিক কার্যকলাপের সময়ে আপনার হাঁটুতে কতটা চাপ পড়ে?",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/c61mddvv4v7do?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-31T09:51:24.000Z"
-    },
-    {
       "id": "auto-bbc-bangla-1b4d47c695ee",
-      "title": "আতশবাজি, ঘণ্টা, ড্রোন শো: বর্ণিল আয়োজনে নতুন বছরকে বরণ করছে বিশ্ব",
+      "title": "আতশবাজি, ঘণ্টা, ড্রোন শো: বর্ণিল আয়োজনে নতুন বছরকে বরণ করলো বিশ্ব",
       "summary": "বিশ্বের বিভিন্ন অঞ্চল ইংরেজি নতুন বছর ২০২৭ সালকে স্বাগত জানাচ্ছে নানা আয়োজনে। অন্যান্য অঞ্চলের তুলনায় বেশ কয়েক ঘণ্টা আগে নতুন বছরকে স্বাগত জানিয়েছেন প্রশান্ত মহাসাগরের পূর্ব দিকের ছোটো দ্বীপগুলোর বাসিন্দারা।",
       "category": "bangladesh",
       "lang": "bn",
@@ -184,39 +228,6 @@
       "sourceLabel": "BBC News বাংলা",
       "sourceUrl": "https://www.bbc.co.uk/bengali/live/cm622xl2j9l4t?at_medium=RSS&at_campaign=rss",
       "publishedAt": "2026-12-31T09:29:06.261Z"
-    },
-    {
-      "id": "auto-bbc-world-3461cff3f5e5",
-      "title": "Cubans tell BBC in Havana they want lives to improve but question whether US strikes will help",
-      "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "bbc-world",
-      "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-31T08:35:33.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-eebbfc36f9fb",
-      "title": "দিল্লিকে এখন ঢাকা কীভাবে দেখছে?",
-      "summary": "বাংলাদেশের ক্ষমতাচ্যুত প্রধানমন্ত্রী শেখ হাসিনা সীমান্তের শূন্যরেখা পর্যন্ত যে আসতে পেরেছিলেন, সেই ঘটনার প্রেক্ষাপটে ভারতের প্রতি বাংলাদেশের সন্দেহ-অবিশ্বাস আরও গভীর হয়েছে। ভারতের সক্রিয় সহযোগিতা বা সমর্থনের বিষয়টি বাংলাদেশ সরকারের কাছে কাঙ্ক্ষিত ছিল না বলে…",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/c6eqqrnxj2ddo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-31T02:03:47.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-940ed6c3e393",
-      "title": "সেনা-পুলিশের যৌথ অভিযানের 'টার্গেট' কারা, চলবে কতদিন?",
-      "summary": "বাংলাদেশে অবৈধ অস্ত্র উদ্ধারসহ সব ধরনের অপরাধ দমনে দেশজুড়ে যৌথ অভিযান শুরু করেছে বিএনপি সরকার। সেনাবাহিনী, বর্ডার গার্ড বাংলাদেশ (বিজিবি), পুলিশ, স্পেশাল রেসপন্স ব্যাটালিয়ন (এসআরবি) এবং গোয়েন্দা সংস্থাগুলোর সমন্বয়ে পরিচালিত এই অভিযানের আওতায় ইতোমধ্যেই বিভ…",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/crgjj5j331lwo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-30T14:46:47.000Z"
     },
     {
       "id": "auto-un-news-7fe6cec9eca6",
@@ -227,17 +238,6 @@
       "sourceId": "un-news",
       "sourceLabel": "UN News (Official)",
       "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169091",
-      "publishedAt": "2026-12-30T12:00:00.000Z"
-    },
-    {
-      "id": "auto-un-news-47aa49cbd502",
-      "title": "Ebola outbreak surpasses 14,000 cases and 7,000 deaths in DR Congo",
-      "summary": "More than 14,000 confirmed Ebola cases and 7,184 deaths have been recorded across eight provinces of the Democratic Republic of the Congo (DRC) since the latest outbreak of the virus according to the Congolese health authorities.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "un-news",
-      "sourceLabel": "UN News (Official)",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169090",
       "publishedAt": "2026-12-30T12:00:00.000Z"
     }
   ]
