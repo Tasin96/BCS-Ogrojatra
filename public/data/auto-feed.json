@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2027-01-01T21:21:19.852Z",
+  "generatedAt": "2027-01-02T09:12:53.672Z",
   "sources": [
     "bbc-bangla",
     "daily-star",
@@ -10,15 +10,81 @@
   "notices": [],
   "currentAffairs": [
     {
-      "id": "auto-bbc-world-0f1d1b94c6bd",
-      "title": "Israeli attacks kill 18 Palestinians in Gaza, medics and witnesses say",
-      "summary": "There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule.",
+      "id": "auto-bbc-world-0c5681c962db",
+      "title": "What we know about US and Israel's latest strikes on Iran",
+      "summary": "US says it dropped the 'Mother of All Bombs' on Iran, reported to be their most powerful non-nuclear munition.",
       "category": "international",
       "lang": "en",
       "sourceId": "bbc-world",
       "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2027-01-01T20:09:27.000Z"
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-02T08:23:17.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-d248e6efe2e2",
+      "title": "বিশ্লেষণ: ট্রাম্প কেন আবার ইরান যুদ্ধ শুরু করলেন?",
+      "summary": "ট্রাম্পের এই বড় ধরনের সংঘাত পুনরায় শুরু করার সিদ্ধান্তটি এমন এক সময়ে এলো, যখন নভেম্বরে হাউস ও সিনেট উভয় কক্ষেই সংখ্যাগরিষ্ঠতা পাওয়ার পর ডেমোক্র্যাটরা কংগ্রেসের নিয়ন্ত্রণ নেওয়ার মাত্র দুই দিন বাকি। এই সময়টা হয়তো কোনো কাকতালীয় ঘটনা নয়।",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cj3vv573q3gzo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-02T08:19:59.000Z"
+    },
+    {
+      "id": "auto-bbc-world-e60b0ab21842",
+      "title": "Watch: Moment strikes hit Iran, sending clouds of smoke into sky",
+      "summary": "The US and Israel launched missile and drone strikes on Friday night against Iran.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/videos/cw622nvrj0r2o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-02T06:53:12.000Z"
+    },
+    {
+      "id": "auto-bbc-world-6f7d3211d5f6",
+      "title": "Analysis: Trump reignites Iran war and readies for fight with Congress",
+      "summary": "The president has launched major military actions in Cuba and Iran just days before Democrats take control of Congress, writes Anthony Zurcher.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmkggry0lkxgo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-02T03:28:53.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-b2fe0d90266e",
+      "title": "ইরানজুড়ে ব্যাপক হামলা যুক্তরাষ্ট্র ও ইসরায়েলের, মোজতবা খামেনি প্রধান লক্ষ্য",
+      "summary": "যুক্তরাষ্ট্র ও ইসরায়েল ইরানের বিরুদ্ধে ক্ষেপণাস্ত্র ও ড্রোন হামলা চালিয়েছে, এতে তেহরানসহ প্রধান শহরগুলোতে বিস্ফোরণের শব্দ শোনা গেছে। এই হামলার অন্যতম লক্ষ্যবস্তু ছিলেন ইরানের সর্বোচ্চ নেতা মোজতবা খামেনি। মার্কিন প্রেসিডেন্ট ট্রাম্প বলেছেন, এই হামলা বেশ কয়ে…",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/c6m223l83173o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-02T03:17:34.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-8ffc6c90cdb1",
+      "title": "পত্রিকা: 'আলোচিত 'যশোর ষড়যন্ত্র'; কী ঘটেছিল পর্দার আড়ালে'",
+      "summary": "আজ শনিবার, দোসরা জানুয়ারি ঢাকা থেকে প্রকাশিত পত্রিকার পাতাজুড়ে গোপালগঞ্জের টুঙ্গিপাড়ায় কার্যক্রম নিষিদ্ধ আওয়ামী লীগের নেতাকর্মীদের সঙ্গে যৌথবাহিনীর সংঘর্ষের খবর গুরুত্ব পেয়েছে। অভিযানের পাশাপাশি মাঠ প্রশাসন পুনগর্ঠন; সংসদের জমি ভাড়া দিয়ে কোটি টাকা আয় করতে…",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cjg44v203yd5o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-02T02:59:37.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-2a62087bb21c",
+      "title": "'বাংলাদেশের রাজনীতি চব্বিশের গণ-অভ্যুত্থানের পক্ষ-বিপক্ষ শক্তির দ্বন্দ্বে আবর্তিত'",
+      "summary": "ক্ষমতাচ্যুত আওয়ামী লীগের একটি সমর্থকগোষ্ঠী রয়েছে এবং দলটি আবারও রাজনৈতিক অবস্থান ফিরে পেতে চাইবে বলে মনে করেন মহিউদ্দিন আহমদ। অন্যদিকে যারা আওয়ামী লীগকে ক্ষমতাচ্যুত করেছে, তারাও নিজেদের রাজনৈতিক অবস্থান ধরে রাখতে চাইবে।",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/ck200xzw651vo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-02T02:33:29.000Z"
     },
     {
       "id": "auto-bbc-bangla-e5267cb0db72",
@@ -43,6 +109,50 @@
       "publishedAt": "2027-01-01T18:18:02.000Z"
     },
     {
+      "id": "auto-daily-star-f7e818e0f963",
+      "title": "Abira’s letter paves the way for a bridge",
+      "summary": "It was a difficult journey to hospital with a family member that prompted young Abira Binte Mahmud to write to Prime Minister Tarique Rahman, asking for a bridge over the Lohalia river.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/abiras-letter-paves-the-way-bridge-4375746",
+      "publishedAt": "2027-01-01T18:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-2df914f4fdb9",
+      "title": "Coast Guard rescues six fishermen from sinking trawler",
+      "summary": "The Coast Guard rescued six fishermen from a sinking fishing trawler in the deep sea off St Martin’s Island in Cox’s Bazar on Thursday.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/coast-guard-rescues-six-fishermen-sinking-trawler-4375721",
+      "publishedAt": "2027-01-01T18:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-47624324ee11",
+      "title": "Trains back on Padma Bridge route after 17 days",
+      "summary": "Train services on the Padma Bridge route resumed yesterday after a 17-day suspension over security concerns.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/trains-back-padma-bridge-route-after-17-days-4375551",
+      "publishedAt": "2027-01-01T18:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-f63229cdb134",
+      "title": "Two clubs eye crores in rent from JS land",
+      "summary": "Two influential clubs are seeking to pocket around Tk 58 crore in rent by leasing out state-owned land within the Jatiya Sangsad premises for 30 years, in a move parliament officials say has no legal basis.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/two-clubs-eye-crores-rent-js-land-4375546",
+      "publishedAt": "2027-01-01T18:00:00.000Z"
+    },
+    {
       "id": "auto-daily-star-a327bb0b0d3d",
       "title": "Reform rift shows no sign of easing",
       "summary": "Disagreements between the ruling BNP and the opposition over constitutional reforms are set to deepen this year, with both sides showing no signs of compromise.",
@@ -52,72 +162,6 @@
       "sourceLabel": "The Daily Star",
       "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/reform-rift-shows-no-sign-easing-4375541",
       "publishedAt": "2027-01-01T18:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-95be65ceda41",
-      "title": "Tarique, Modi exchange New Year greetings",
-      "summary": "Prime Minister Tarique Rahman has called for a fresh start in Bangladesh-India relations and closer cooperation with other South Asian neighbours in his New Year messages to six regional leaders.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/diplomacy/news/tarique-modi-exchange-new-year-greetings-4375536",
-      "publishedAt": "2027-01-01T18:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-b225717e7eb7",
-      "title": "New Year’s Eve: 999 receives 689 calls over noise, fireworks and fires",
-      "summary": "The national emergency service 999 received 689 calls nationwide over noise pollution, fireworks, loud music and fires caused by sky lanterns during New Year’s Eve celebrations. Of these, 267 came from Dhaka alone.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/new-years-eve-999-receives-689-calls-over-noise-fireworks-and-fires-4375521",
-      "publishedAt": "2027-01-01T18:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-afcbe7016727",
-      "title": "Winter to remain relatively mild despite multiple cold waves",
-      "summary": "Bangladesh Meteorological Department (BMD) has predicted two to three countrywide cold waves in January, including potentially moderate to severe ones.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/winter-remain-relatively-mild-despite-multiple-cold-waves-4375516",
-      "publishedAt": "2027-01-01T18:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-f517857eb9ad",
-      "title": "2 Dhaka Central Jail inmates die at DMCH",
-      "summary": "Two inmates of Dhaka Central Jail in Keraniganj died at Dhaka Medical College Hospital (DMCH) yesterday.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/2-dhaka-central-jail-inmates-die-dmch-4375501",
-      "publishedAt": "2027-01-01T18:00:00.000Z"
-    },
-    {
-      "id": "auto-bbc-world-6dd555cc3a30",
-      "title": "Kashmir villagers tell BBC they dug for avalanche survivors for days",
-      "summary": "Local people were left to search for survivors on their own as mobile networks were down and roads blocked.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "bbc-world",
-      "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2027-01-01T17:37:50.000Z"
-    },
-    {
-      "id": "auto-bbc-world-0f6c73c34578",
-      "title": "Inside Havana shipyard targeted by US strikes",
-      "summary": "BBC correspondent Will Grant sees inside the destroyed Cuban military facility and naval shipyard, days after a US strike.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "bbc-world",
-      "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/videos/c6pww7z5782ko?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2027-01-01T17:12:38.000Z"
     },
     {
       "id": "auto-bbc-bangla-f93c6b024840",
@@ -131,37 +175,15 @@
       "publishedAt": "2027-01-01T14:55:41.000Z"
     },
     {
-      "id": "auto-bbc-bangla-e98736731d8e",
-      "title": "এমন কোনো খাবার আছে যা মেজাজ ভালো রাখতে পারে?",
-      "summary": "আমাদের মন এবং পরিপাকতন্ত্রের মধ্যে একটি গভীর সংযোগ রয়েছে - তাহলে সঠিক খাবার কি আমাদের মানসিক স্বাস্থ্যের উন্নতি ঘটাতে পারে?",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/cmlyyv4kqjl2o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2027-01-01T10:20:24.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-9a5210aad3d0",
-      "title": "আওয়ামী লীগের ভবিষ্যৎ এখন কী?",
-      "summary": "বাংলাদেশের ক্ষমতাচ্যুত প্রধানমন্ত্রী শেখ হাসিনা দেশে ফিরতে পারবেন- তার সমর্থকরা এমন আশা করলেও সেটা বাস্তব হয়নি। অন্যদিকে, যৌথ বাহিনীর অভিযান শুরু হওয়ায় নতুন করে চাপে পড়েছেন দেশে থাকা নেতা-কর্মীরা। এমন অবস্থায় কার্যক্রম নিষিদ্ধ আওয়ামী লীগের ভবিষ্যত কী? দলটির ন…",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/crx22y81e0zeo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2027-01-01T09:08:03.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-6882882d68b8",
-      "title": "ভারত-শাসিত কাশ্মীরে তুষারধসে ৬৫ জনের মৃত্যু, বিপর্যয়ের খবর পেতে কেন এত দেরি?",
-      "summary": "২৬ ও ২৭শে ডিসেম্বরের মধ্যবর্তী রাতে এই দুর্ঘটনা ঘটেছিল। কিন্তু যোগাযোগ ব্যবস্থা বিচ্ছিন্ন হয়ে যাওয়ায় বৃহস্পতিবার এই বিপর্যয়ের খবর সামনে আসে।",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/cqn00w05yg52o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2027-01-01T07:24:21.000Z"
+      "id": "auto-un-news-fdfdde4bb5de",
+      "title": "The tour guides who open the UN’s doors to the world",
+      "summary": "In 1962, a visitor to the UN Headquarters named Ray sent a postcard from New York to Freddie Harrington in Massachusetts, writing “This is the United Nations, where people from all over the world come together to keep the peace and do good for needy children…",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "un-news",
+      "sourceLabel": "UN News (Official)",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2027/01/1169095",
+      "publishedAt": "2027-01-01T12:00:00.000Z"
     },
     {
       "id": "auto-un-news-8bf1f959fbb5",
@@ -217,28 +239,6 @@
       "sourceLabel": "UN News (Official)",
       "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169092",
       "publishedAt": "2026-12-31T12:00:00.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-eebbfc36f9fb",
-      "title": "দিল্লিকে এখন ঢাকা কীভাবে দেখছে?",
-      "summary": "বাংলাদেশের ক্ষমতাচ্যুত প্রধানমন্ত্রী শেখ হাসিনা সীমান্তের শূন্যরেখা পর্যন্ত যে আসতে পেরেছিলেন, সেই ঘটনার প্রেক্ষাপটে ভারতের প্রতি বাংলাদেশের সন্দেহ-অবিশ্বাস আরও গভীর হয়েছে। ভারতের সক্রিয় সহযোগিতা বা সমর্থনের বিষয়টি বাংলাদেশ সরকারের কাছে কাঙ্ক্ষিত ছিল না বলে…",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/c6eqqrnxj2ddo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2026-12-31T02:03:47.000Z"
-    },
-    {
-      "id": "auto-un-news-7fe6cec9eca6",
-      "title": "UN chief lays wreath in honour of fallen UN personnel and bids farewell to staff at the close of his tenure",
-      "summary": "The outgoing UN Secretary-General has paid tribute to United Nations personnel who lost their lives in the line of duty and said goodbye to staff, as he prepared to end a decade at the helm of the Organization.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "un-news",
-      "sourceLabel": "UN News (Official)",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169091",
-      "publishedAt": "2026-12-30T12:00:00.000Z"
     }
   ]
 }
