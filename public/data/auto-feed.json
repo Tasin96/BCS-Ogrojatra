@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2027-01-02T09:12:53.672Z",
+  "generatedAt": "2027-01-02T19:29:03.306Z",
   "sources": [
     "bbc-bangla",
     "daily-star",
@@ -10,15 +10,158 @@
   "notices": [],
   "currentAffairs": [
     {
+      "id": "auto-bbc-bangla-4562c55e8260",
+      "title": "ইরানে ‘সামরিক লক্ষ্য অর্জন’ পর্যন্ত হামলা চলবে: ট্রাম্প, ‘এটা কেবল শুরু’: ইসরায়েলের প্রধানমন্ত্রী",
+      "summary": "ইরানের ১৫৯টি স্থানে হামলার অবস্থান চিহ্নিত করে একটি মানচিত্র প্রকাশ করেছেন ডোনাল্ড ট্রাম্প। এদিকে, যুক্তরাষ্ট্র ও ইসরায়েলের হামলার ‘কঠোর ও বিধ্বংসী’ জবাব দেওয়া হবে বলে মন্তব্য করেছেন ইরানের প্রেসিডেন্ট মাসুদ পেজেশকিয়ান।",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.co.uk/bengali/live/cwe8814zym08t?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-02T19:29:03.305Z"
+    },
+    {
       "id": "auto-bbc-world-0c5681c962db",
       "title": "What we know about US and Israel's latest strikes on Iran",
-      "summary": "US says it dropped the 'Mother of All Bombs' on Iran, reported to be their most powerful non-nuclear munition.",
+      "summary": "US President Donald Trump accuses Tehran of assassination plots, and of developing chemical and biological weapons.",
       "category": "international",
       "lang": "en",
       "sourceId": "bbc-world",
       "sourceLabel": "BBC World News",
       "sourceUrl": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2027-01-02T08:23:17.000Z"
+      "publishedAt": "2027-01-02T19:24:44.000Z"
+    },
+    {
+      "id": "auto-bbc-world-726f18018beb",
+      "title": "Jeremy Bowen: Successful wars have clear strategic objectives - this one hasn't",
+      "summary": "The United States and Israel have reignited their war against Iran. But what is the objective of this conflict?",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/c5399x2vlkvwo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-02T19:14:51.000Z"
+    },
+    {
+      "id": "auto-daily-star-818dd876b920",
+      "title": "Bangladesh urges immediate ceasefire amid renewed Gulf hostilities",
+      "summary": "Dhaka warns of threats to civilians, expatriates and global trade",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/diplomacy/news/bangladesh-urges-immediate-ceasefire-amid-renewed-gulf-hostilities-4376211",
+      "publishedAt": "2027-01-02T18:41:31.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-77c1815ff254",
+      "title": "মোজতবা খামেনি মারা গেছেন - বলছে যুক্তরাষ্ট্র ও ইসরায়েল",
+      "summary": "যুক্তরাষ্ট্রের প্রেসিডেন্ট ডোনাল্ড ট্রাম্প দাবি করেছেন, ইরানের সর্বোচ্চ নেতা মোজতবা খামেনি মারা গেছেন এবং তার সাথে নিহত হয়েছেন তার অনেক শীর্ষস্থানীয় জেনারেলও।",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/c3ewwdekppn5o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-02T18:32:36.000Z"
+    },
+    {
+      "id": "auto-daily-star-807b7aed5c79",
+      "title": "A tough year looms for energy sector",
+      "summary": "Bangladesh’s hopes of an easier year on the energy front suffered a blow yesterday as the US and Israel resumed major attacks on Iran, putting at risk the Gulf fuel supplies the country relies on to run its power plants and factories.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/tough-year-looms-energy-sector-4376166",
+      "publishedAt": "2027-01-02T18:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-196d74c28492",
+      "title": "Nationwide vaccine coverage took a hit in 2025",
+      "summary": "Bangladesh’s routine immunisation coverage fell significantly in 2025 compared with previous years, with uptake of several major childhood vaccines dropping by three to seven percentage points, according to data from WHO and Unicef.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/nationwide-vaccine-coverage-took-hit-2025-4376161",
+      "publishedAt": "2027-01-02T18:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-d7dc05edd020",
+      "title": "July charter, referendum: Won’t give govt indefinite time",
+      "summary": "Opposition Leader and Jamaat-e-Islami Ameer Shafiqur Rahman yesterday warned that the 11-party alliance would set a deadline for the government to implement the July National Charter and the referendum verdict.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/politics/news/july-charter-referendum-wont-give-govt-indefinite-time-4376151",
+      "publishedAt": "2027-01-02T18:00:00.000Z"
+    },
+    {
+      "id": "auto-daily-star-2d0e95ebec4f",
+      "title": "Biman cancels flight to Kuwait, returns flight to Dammam",
+      "summary": "Biman yesterday canceled its Dhaka-Kuwait flight and brought back its flight to Dammam due to safety concerns after US and Israel reignited their war on Iran.",
+      "category": "bangladesh",
+      "lang": "en",
+      "sourceId": "daily-star",
+      "sourceLabel": "The Daily Star",
+      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/biman-cancels-flight-kuwait-returns-flight-dammam-4376146",
+      "publishedAt": "2027-01-02T18:00:00.000Z"
+    },
+    {
+      "id": "auto-bbc-world-53cd2ca41b33",
+      "title": "What is the 'Mother of All Bombs' and how powerful is this US weapon?",
+      "summary": "The US says it has struck Iran's Farsi island using a bomb thought to be one of the most powerful non-nuclear weapons in its arsenal.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "bbc-world",
+      "sourceLabel": "BBC World News",
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cx7vv79ge32yo?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-02T15:20:32.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-7555f3b0817c",
+      "title": "গোপালগঞ্জে নিহত বেড়ে ৯ জন, টুঙ্গিপাড়ায় শুক্রবার কী ঘটেছিল?",
+      "summary": "বাংলাদেশের গোপালগঞ্জের টুঙ্গিপাড়ায় যৌথ বাহিনী ও কার্যক্রম নিষিদ্ধ আওয়ামী লীগের মধ্যে সংঘর্ষে নিহতের সংখ্যা বেড়ে নয়জনে দাঁড়িয়েছে। এই ঘটনায় স্থানীয় প্রশাসনের ১৪৪ ধারা জারি ও আওয়ামী লীগের পাল্টা হরতাল কর্মসূচিকে ঘিরে এখনও থমথমে পরিস্থিতি লক্ষ্য করা গেছে পুরো জ…",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/credd2p7yx8go?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-02T12:52:16.000Z"
+    },
+    {
+      "id": "auto-un-news-3b10659d8e64",
+      "title": "Iran: Civilians face ‘further death, destruction and suffering’ as war reignites, warns Türk",
+      "summary": "Civilians across the Middle East face more death and destruction “on a shocking scale” following renewed US and Israeli strikes on Iran and retaliatory strikes by Tehran, the UN human rights chief warned on Saturday, urging all sides to step back from the bri…",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "un-news",
+      "sourceLabel": "UN News (Official)",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2027/01/1169100",
+      "publishedAt": "2027-01-02T12:00:00.000Z"
+    },
+    {
+      "id": "auto-un-news-1df44c824deb",
+      "title": "Ghana’s unwanted textiles find new life as acoustic panels and speakers",
+      "summary": "In Ghana, textiles that are not selling are being turned into acoustic panels and speakers, showing how this West African country’s mounting clothing waste can become a resource.",
+      "category": "international",
+      "lang": "en",
+      "sourceId": "un-news",
+      "sourceLabel": "UN News (Official)",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2027/01/1169097",
+      "publishedAt": "2027-01-02T12:00:00.000Z"
+    },
+    {
+      "id": "auto-bbc-bangla-8348249f8053",
+      "title": "ইরানে হামলায় যুক্তরাষ্ট্রের ব্যবহার করা 'মাদার অব অল বম্বস' কী?",
+      "summary": "ইরানে সাম্প্রতিক হামলায় 'মাদার অব অল বম্বস' নামে পরিচিত বোমা ব্যবহারের কথা নিশ্চিত করেছে যুক্তরাষ্ট্রের সেন্ট্রাল কমান্ড (সেন্টকম)। এটি একটি অ-পারমাণবিক অস্ত্র, যা এর আগে মাত্র একবারই যুদ্ধে ব্যবহার করা হয়েছিল।",
+      "category": "bangladesh",
+      "lang": "bn",
+      "sourceId": "bbc-bangla",
+      "sourceLabel": "BBC News বাংলা",
+      "sourceUrl": "https://www.bbc.com/bengali/articles/cwe8814xz6d5o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-02T09:20:13.000Z"
     },
     {
       "id": "auto-bbc-bangla-d248e6efe2e2",
@@ -32,28 +175,6 @@
       "publishedAt": "2027-01-02T08:19:59.000Z"
     },
     {
-      "id": "auto-bbc-world-e60b0ab21842",
-      "title": "Watch: Moment strikes hit Iran, sending clouds of smoke into sky",
-      "summary": "The US and Israel launched missile and drone strikes on Friday night against Iran.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "bbc-world",
-      "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/videos/cw622nvrj0r2o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2027-01-02T06:53:12.000Z"
-    },
-    {
-      "id": "auto-bbc-world-6f7d3211d5f6",
-      "title": "Analysis: Trump reignites Iran war and readies for fight with Congress",
-      "summary": "The president has launched major military actions in Cuba and Iran just days before Democrats take control of Congress, writes Anthony Zurcher.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "bbc-world",
-      "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/cmkggry0lkxgo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2027-01-02T03:28:53.000Z"
-    },
-    {
       "id": "auto-bbc-bangla-b2fe0d90266e",
       "title": "ইরানজুড়ে ব্যাপক হামলা যুক্তরাষ্ট্র ও ইসরায়েলের, মোজতবা খামেনি প্রধান লক্ষ্য",
       "summary": "যুক্তরাষ্ট্র ও ইসরায়েল ইরানের বিরুদ্ধে ক্ষেপণাস্ত্র ও ড্রোন হামলা চালিয়েছে, এতে তেহরানসহ প্রধান শহরগুলোতে বিস্ফোরণের শব্দ শোনা গেছে। এই হামলার অন্যতম লক্ষ্যবস্তু ছিলেন ইরানের সর্বোচ্চ নেতা মোজতবা খামেনি। মার্কিন প্রেসিডেন্ট ট্রাম্প বলেছেন, এই হামলা বেশ কয়ে…",
@@ -65,114 +186,26 @@
       "publishedAt": "2027-01-02T03:17:34.000Z"
     },
     {
-      "id": "auto-bbc-bangla-8ffc6c90cdb1",
-      "title": "পত্রিকা: 'আলোচিত 'যশোর ষড়যন্ত্র'; কী ঘটেছিল পর্দার আড়ালে'",
-      "summary": "আজ শনিবার, দোসরা জানুয়ারি ঢাকা থেকে প্রকাশিত পত্রিকার পাতাজুড়ে গোপালগঞ্জের টুঙ্গিপাড়ায় কার্যক্রম নিষিদ্ধ আওয়ামী লীগের নেতাকর্মীদের সঙ্গে যৌথবাহিনীর সংঘর্ষের খবর গুরুত্ব পেয়েছে। অভিযানের পাশাপাশি মাঠ প্রশাসন পুনগর্ঠন; সংসদের জমি ভাড়া দিয়ে কোটি টাকা আয় করতে…",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/cjg44v203yd5o?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2027-01-02T02:59:37.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-2a62087bb21c",
-      "title": "'বাংলাদেশের রাজনীতি চব্বিশের গণ-অভ্যুত্থানের পক্ষ-বিপক্ষ শক্তির দ্বন্দ্বে আবর্তিত'",
-      "summary": "ক্ষমতাচ্যুত আওয়ামী লীগের একটি সমর্থকগোষ্ঠী রয়েছে এবং দলটি আবারও রাজনৈতিক অবস্থান ফিরে পেতে চাইবে বলে মনে করেন মহিউদ্দিন আহমদ। অন্যদিকে যারা আওয়ামী লীগকে ক্ষমতাচ্যুত করেছে, তারাও নিজেদের রাজনৈতিক অবস্থান ধরে রাখতে চাইবে।",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/ck200xzw651vo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2027-01-02T02:33:29.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-e5267cb0db72",
-      "title": "গোপালগঞ্জে যৌথবাহিনী-আওয়ামী লীগ সংঘর্ষে নিহত ছয়, ১৪৪ ধারা জারি",
-      "summary": "বাংলাদেশের গোপালগঞ্জের টুঙ্গিপাড়া উপজেলায় কার্যক্রম নিষিদ্ধ আওয়ামী লীগের নেতা-কর্মীদের সাথে যৌথ বাহিনীর সদস্যদের সংঘর্ষ হয়েছে। এতে গুলিবিদ্ধ হয়ে একজন নিহত হয়েছে বলে জানা গেছে। শুক্রবার সন্ধ্যার এই ঘটনার প্রেক্ষাপটে স্থানীয় প্রশাসন জেলায় ১৪৪ ধারা জারি করেছে।",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/crwyy67lde4do?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2027-01-01T18:47:02.000Z"
-    },
-    {
-      "id": "auto-bbc-world-4761c0f5fb6e",
-      "title": "Cuba says drones targeted in US strikes were for 'defensive' use",
-      "summary": "The head of the military complex said it housed up to 30 aerial and 50 naval drones, none of which were intended for offensive use.",
+      "id": "auto-bbc-world-8b578f75cf3c",
+      "title": "Rose Bowl halted for first time as tornado and heavy rain slam LA",
+      "summary": "Flooding, evacuations and a tornado threat forced the first-ever postponement of the New Year's Day game in its more than 100-year history.",
       "category": "international",
       "lang": "en",
       "sourceId": "bbc-world",
       "sourceLabel": "BBC World News",
-      "sourceUrl": "https://www.bbc.co.uk/news/articles/c94ggked2rzjo?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2027-01-01T18:18:02.000Z"
+      "sourceUrl": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o?at_medium=RSS&at_campaign=rss",
+      "publishedAt": "2027-01-01T21:48:47.000Z"
     },
     {
-      "id": "auto-daily-star-f7e818e0f963",
-      "title": "Abira’s letter paves the way for a bridge",
-      "summary": "It was a difficult journey to hospital with a family member that prompted young Abira Binte Mahmud to write to Prime Minister Tarique Rahman, asking for a bridge over the Lohalia river.",
-      "category": "bangladesh",
+      "id": "auto-un-news-e67ecbb83c29",
+      "title": "DR Congo: UN chief urges all sides to honour one-month ‘humanitarian pause’",
+      "summary": "The UN’s new Caretaker Secretary-General, Catherine Pollard, on Friday welcomed a one-month “humanitarian pause” in fighting in the Democratic Republic of the Congo (DRC), urging the warring parties and their allies to respect the truce on every active front.…",
+      "category": "international",
       "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/abiras-letter-paves-the-way-bridge-4375746",
-      "publishedAt": "2027-01-01T18:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-2df914f4fdb9",
-      "title": "Coast Guard rescues six fishermen from sinking trawler",
-      "summary": "The Coast Guard rescued six fishermen from a sinking fishing trawler in the deep sea off St Martin’s Island in Cox’s Bazar on Thursday.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/coast-guard-rescues-six-fishermen-sinking-trawler-4375721",
-      "publishedAt": "2027-01-01T18:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-47624324ee11",
-      "title": "Trains back on Padma Bridge route after 17 days",
-      "summary": "Train services on the Padma Bridge route resumed yesterday after a 17-day suspension over security concerns.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/trains-back-padma-bridge-route-after-17-days-4375551",
-      "publishedAt": "2027-01-01T18:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-f63229cdb134",
-      "title": "Two clubs eye crores in rent from JS land",
-      "summary": "Two influential clubs are seeking to pocket around Tk 58 crore in rent by leasing out state-owned land within the Jatiya Sangsad premises for 30 years, in a move parliament officials say has no legal basis.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/two-clubs-eye-crores-rent-js-land-4375546",
-      "publishedAt": "2027-01-01T18:00:00.000Z"
-    },
-    {
-      "id": "auto-daily-star-a327bb0b0d3d",
-      "title": "Reform rift shows no sign of easing",
-      "summary": "Disagreements between the ruling BNP and the opposition over constitutional reforms are set to deepen this year, with both sides showing no signs of compromise.",
-      "category": "bangladesh",
-      "lang": "en",
-      "sourceId": "daily-star",
-      "sourceLabel": "The Daily Star",
-      "sourceUrl": "https://www.thedailystar.net/news/bangladesh/news/reform-rift-shows-no-sign-easing-4375541",
-      "publishedAt": "2027-01-01T18:00:00.000Z"
-    },
-    {
-      "id": "auto-bbc-bangla-f93c6b024840",
-      "title": "অবৈধ আগ্নেয়াস্ত্র উদ্ধার কতটা সম্ভব, চ্যালেঞ্জ কোথায়?",
-      "summary": "বাংলাদেশে রাজনৈতিক কর্মসূচিতে প্রকাশ্যে আগ্নেয়াস্ত্রের প্রদর্শন কিংবা ব্যবহারের ঘটনা সাধারণ মানুষের মধ্যে উদ্বেগ তৈরি করেছে। আইনশৃঙ্খলা বাহিনীর পক্ষ থেকে বারবার অবৈধ অস্ত্র উদ্ধারে অভিযানের বার্তা দেওয়া হলেও, এত অস্ত্র আসছে কিভাবে, এমন প্রশ্নও তুলেছেন অনেকে?",
-      "category": "bangladesh",
-      "lang": "bn",
-      "sourceId": "bbc-bangla",
-      "sourceLabel": "BBC News বাংলা",
-      "sourceUrl": "https://www.bbc.com/bengali/articles/cqn44gxw1d2ko?at_medium=RSS&at_campaign=rss",
-      "publishedAt": "2027-01-01T14:55:41.000Z"
+      "sourceId": "un-news",
+      "sourceLabel": "UN News (Official)",
+      "sourceUrl": "https://news.un.org/feed/view/en/story/2027/01/1169099",
+      "publishedAt": "2027-01-01T12:00:00.000Z"
     },
     {
       "id": "auto-un-news-fdfdde4bb5de",
@@ -205,39 +238,6 @@
       "sourceId": "un-news",
       "sourceLabel": "UN News (Official)",
       "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169096",
-      "publishedAt": "2026-12-31T12:00:00.000Z"
-    },
-    {
-      "id": "auto-un-news-4e2e9cc1a2d7",
-      "title": "Gaza farmers slowly return to damaged fields",
-      "summary": "Farmers in the Gaza Strip are gradually bringing small areas of damaged cropland back to production despite extensive destruction of agricultural infrastructure during the Israel-Hamas war and continued restrictions on access to their land.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "un-news",
-      "sourceLabel": "UN News (Official)",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169094",
-      "publishedAt": "2026-12-31T12:00:00.000Z"
-    },
-    {
-      "id": "auto-un-news-c3a78f14193e",
-      "title": "General Assembly adopts trimmed $3.39 billion budget for 2027",
-      "summary": "Amid continued reform efforts and financial constraints, the UN General Assembly adopted late Wednesday night a trimmed $3.39 billion budget for 2027 after its&nbsp;budget committee reached consensus following many late nights and “gruelling negotiations”.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "un-news",
-      "sourceLabel": "UN News (Official)",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169093",
-      "publishedAt": "2026-12-31T12:00:00.000Z"
-    },
-    {
-      "id": "auto-un-news-6ea5a0301bd2",
-      "title": "Refugee and migrant deaths at sea rise despite fewer crossings",
-      "summary": "At least 4,400 refugees and migrants were reported dead or missing across six major maritime routes this year, equivalent to almost 90 people a week, the UN refugee agency, UNHCR, said&nbsp;in a fresh call for action to save lives at sea.",
-      "category": "international",
-      "lang": "en",
-      "sourceId": "un-news",
-      "sourceLabel": "UN News (Official)",
-      "sourceUrl": "https://news.un.org/feed/view/en/story/2026/12/1169092",
       "publishedAt": "2026-12-31T12:00:00.000Z"
     }
   ]
